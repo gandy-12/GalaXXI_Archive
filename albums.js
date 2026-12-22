@@ -370,7 +370,7 @@ var albums = [
             link:"https://drive.google.com/drive/folders/15n2HrIIj1ZZ2yH0Y-yqVEByrFyUJFqr3",
             },
             {
-                title::"Pelantikan OSIS 27",
+                title: "Pelantikan OSIS 27",
                 link:"https://drive.google.com/drive/folders/1Ynvi0gho9Y8NYR87-Q1Rxn1iw7w1RipS",
             }
             ]
