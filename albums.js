@@ -342,7 +342,7 @@ var albums = [
     },
     {
     id: 17,
-        title: "Pemilos",
+        title: "Pemilos dan Pelantikan OSIS",
         category: "Organisasi",
         description: "One voice, one vote, shaping the next chapter of our school.",
         date: " November 2026",
@@ -355,9 +355,25 @@ var albums = [
             "assets/covers/os2.JPG",
             "assets/covers/os3.JPG",
             "assets/covers/os4.JPG",
-            "assets/covers/os5.JPG"
+            "assets/covers/os5.JPG",
+            "assets/covers/os6.JPG",
+            "assets/covers/os7.JPG",
+            "assets/covers/os8.JPG",
+            "assets/covers/os9.JPG",
+            "assets/covers/os10.JPG",
+            "assets/covers/os11.JPG",
+            "assets/covers/os12.JPG"
              ],
-        link: "https://drive.google.com/drive/folders/15n2HrIIj1ZZ2yH0Y-yqVEByrFyUJFqr3",
+        links:[
+            {
+            title:"Pemilos",
+            link:"https://drive.google.com/drive/folders/15n2HrIIj1ZZ2yH0Y-yqVEByrFyUJFqr3",
+            },
+            {
+                title::"Pelantikan OSIS 27",
+                link:"https://drive.google.com/drive/folders/1Ynvi0gho9Y8NYR87-Q1Rxn1iw7w1RipS",
+            }
+            ]
     },
     
 ];
