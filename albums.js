@@ -322,7 +322,44 @@ var albums = [
              ],
         link: "https://drive.google.com/drive/folders/1NSlyeq5FH2sM-glNiYy_y-BPNDK4Y79g",
         access: "public"
-    }
+    },
+    {
+      id: 16,
+        title: "Sertijab MPK x Debat OSIS",
+        category: "Organisasi",
+        description: "Passing the torch of leadership and sparking bold visions for the future.",
+        date: "?? November 2026",
+        photos: 374,
+        unlimited: false,
+        featured: false,
+        cover: "assets/covers/mpk1.JPG",
+        covers: [
+            "assets/covers/mpk1.JPG",
+            "assets/covers/mpk2.JPG",
+            "assets/covers/mpk3.JPG"
+             ],
+        link: "https://drive.google.com/drive/folders/1rrVse3MOzL0SWsEoAZwbV86wKfuaAiK4",
+    },
+    {
+    id: 18,
+        title: "Pemilos",
+        category: "Organisasi",
+        description: "One voice, one vote, shaping the next chapter of our school.",
+        date: "?? November 2026",
+        photos: 374,
+        unlimited: false,
+        featured: false,
+        cover: "assets/covers/os1.JPG",
+        covers: [
+            "assets/covers/os1.JPG",
+            "assets/covers/os2.JPG",
+            "assets/covers/os3.JPG",
+            "assets/covers/os4.JPG",
+            "assets/covers/os5.JPG"
+             ],
+        link: "https://drive.google.com/drive/folders/15n2HrIIj1ZZ2yH0Y-yqVEByrFyUJFqr3",
+    },
+    
 ];
 window.albums = albums;
 (function () {
