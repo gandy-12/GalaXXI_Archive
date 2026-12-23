@@ -35,3 +35,44 @@
 .memory-ornament-orbit{margin-top:110px;width:76px;height:76px;border:1px solid #d9c28e;border-radius:50%;font:700 19px 'DM Serif Display',serif;color:#f2dfb4}
 .memory-ornament-orbit:after{content:"";position:absolute;inset:9px -8px;border:1px solid #d9c28e;border-radius:50%;transform:rotate(-28deg)}
 .memory-note{transition:left .25s ease,top .25s ease,transform .25s ease}
+
+
+/* Desktop room: fixed-height wall with a wooden floor and horizontal exploration */
+.memory-wall-section{width:96%;max-width:1800px;margin:12px auto 28px}
+.memory-wall-heading{margin-bottom:14px}
+.memory-room{height:calc(100svh - 178px);min-height:520px;max-height:850px;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:3px;background:#6d1018;box-shadow:0 22px 55px #0008}
+.memory-room-top{flex:0 0 48px;min-height:48px;padding:8px 18px;background:#211713;border-bottom:3px solid #b18b50}
+.memory-viewport{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;background:#6f111b}
+.memory-canvas{height:100%;min-height:0;width:4200px;min-width:4200px;position:relative;overflow:hidden;
+ background-color:#76131d;
+ background-image:
+  radial-gradient(ellipse at center,rgba(255,190,160,.11) 0 2px,transparent 3px),
+  radial-gradient(ellipse at center,transparent 0 22px,rgba(226,166,145,.12) 23px 25px,transparent 26px),
+  repeating-linear-gradient(0deg,transparent 0 74px,rgba(40,0,5,.12) 75px 77px);
+ background-size:92px 92px,92px 92px,100% 92px;
+}
+.memory-canvas:before{content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:112px;
+ background:linear-gradient(90deg,#e7e0d1,#fff9e9 18%,#d5cbb7 94%,#9b896c);
+ border-right:7px double #b29a76;box-shadow:5px 0 12px #1c0808aa}
+.memory-canvas:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:118px;
+ background-color:#68402b;
+ background-image:
+  linear-gradient(90deg,transparent 0 98%,rgba(24,10,5,.52) 98% 100%),
+  linear-gradient(0deg,rgba(20,8,4,.28),transparent 35%,rgba(255,220,165,.08)),
+  repeating-linear-gradient(0deg,transparent 0 56px,rgba(27,12,6,.72) 57px 60px),
+  repeating-linear-gradient(90deg,#805333 0 170px,#684128 171px 174px,#95643d 175px 340px);
+ background-size:180px 100%,100% 100%,100% 60px,350px 100%;
+ border-top:9px solid #c0a276;box-shadow:0 -8px 22px #1b0808aa;pointer-events:none}
+.memory-wall-label{top:16px;z-index:2;color:#e8c6a4;text-shadow:0 2px 5px #33060a}
+.memory-photo{z-index:3}
+.memory-note{z-index:4}
+.memory-ornament{z-index:2}
+.memory-add-note{bottom:14px;z-index:8}
+@media(max-width:650px){
+ .memory-wall-section{width:calc(100% - 20px);margin:12px auto 24px}
+ .memory-room{height:calc(100svh - 150px);min-height:480px}
+ .memory-room-top{flex-basis:44px;min-height:44px}
+ .memory-canvas{height:100%;min-height:0;width:3000px;min-width:3000px}
+ .memory-canvas:before{width:48px}
+ .memory-canvas:after{height:90px}
+}
