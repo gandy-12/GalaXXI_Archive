@@ -31,3 +31,4 @@ with check (
   id = 'homepage'
   and exists (select 1 from public.archive_admins a where a.user_id = auth.uid())
 );
+\n-- Explicit API grants (RLS above still controls which rows can be changed).\ngrant select on public.archive_site_settings to anon, authenticated;\ngrant insert, update on public.archive_site_settings to authenticated;\n
