@@ -131,3 +131,34 @@
 .memory-admin-board:after{content:"LANTAI KAYU";display:flex;align-items:center;justify-content:center;color:#f4dfc1;font:700 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.22em}
 .memory-admin-board:before{bottom:64px}
 .memory-admin-note{max-width:16%;z-index:4}
+
+
+/* Final Hall layout: batik wall, horizontal cream wainscot, timber floor */
+.memory-room{height:auto;min-height:0;overflow:hidden}
+.memory-viewport{overflow-x:auto;overflow-y:hidden}
+.memory-canvas{height:1080px!important;min-height:1080px!important;width:4200px;min-width:4200px;overflow:hidden;
+ background-color:#74151e;
+ background-image:
+ radial-gradient(ellipse 12px 23px at 50% 23%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(ellipse 12px 23px at 50% 77%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(ellipse 23px 12px at 23% 50%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(ellipse 23px 12px at 77% 50%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(circle at 50% 50%,rgba(244,199,164,.17) 0 4px,transparent 5px);
+ background-size:112px 112px}
+.memory-canvas:before{content:"";position:absolute;z-index:2;left:0;right:0;top:auto;bottom:150px;width:auto;height:74px;
+ background:linear-gradient(180deg,#fffaf0 0%,#e9dfce 14%,#f8f1e5 48%,#d2c2a7 100%);
+ border:0;border-top:6px solid #b59a72;border-bottom:8px double #9c825e;
+ box-shadow:0 -4px 12px #18070788,0 5px 14px #18070799}
+.memory-canvas:after{z-index:3;height:150px;border-top:10px solid #d0b58a;
+ background-color:#70472f;
+ background-image:linear-gradient(90deg,transparent 0 98%,rgba(24,10,5,.45) 98% 100%),repeating-linear-gradient(0deg,transparent 0 69px,rgba(35,16,8,.72) 70px 73px),repeating-linear-gradient(90deg,#936443 0 174px,#68432c 175px 179px,#805536 180px 348px);
+ background-size:350px 100%,100% 73px,350px 100%}
+.memory-photo{width:auto;max-width:360px;min-width:210px;padding:11px 11px 36px;z-index:4}
+.memory-photo img{display:block;width:auto;height:auto;max-width:338px;max-height:250px;object-fit:contain;margin:0 auto}
+.memory-photo figcaption{left:8px;right:8px}
+.memory-note{z-index:5}
+.memory-ornament{z-index:4}
+.memory-floor-vase{position:absolute;z-index:4;bottom:28px;width:62px;height:92px;border-radius:42% 42% 30% 30%;background:linear-gradient(90deg,#8b603e,#d0ad79 45%,#70452e);box-shadow:inset -8px 0 12px #422719,0 7px 12px #1a0b07aa}
+.memory-floor-vase:before{content:"";position:absolute;left:19px;top:-42px;width:24px;height:48px;border-radius:45% 45% 8px 8px;background:linear-gradient(90deg,#496a42,#8ba36b,#304b35);transform:rotate(-10deg)}
+.memory-floor-vase:after{content:"✿";position:absolute;left:13px;top:-57px;color:#d9a7a4;font-size:25px;text-shadow:14px -9px #e4c28b,-8px -11px #b76c75}
+@media(max-width:650px){.memory-canvas{height:900px!important;min-height:900px!important;width:3000px;min-width:3000px}.memory-canvas:before{bottom:120px;height:56px}.memory-canvas:after{height:120px}.memory-photo{min-width:170px;max-width:260px}.memory-photo img{max-width:238px;max-height:190px}}
