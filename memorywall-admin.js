@@ -13,11 +13,12 @@ async function savePosition(id,x,y){
 }
 function renderBoard(notes){
  board.replaceChildren();
+ [{x:5,y:13},{x:26,y:13},{x:47,y:13},{x:68,y:13},{x:15,y:47},{x:57,y:47}].forEach((p,i)=>{const slot=document.createElement("div");slot.className="memory-admin-photo-slot";slot.style.left=p.x+"%";slot.style.top=p.y+"%";slot.textContent="FOTO "+(i+1);board.append(slot);});
  notes.filter(n=>n.status==="approved").forEach((note,i)=>{
   const el=document.createElement("div");el.className="memory-admin-note";
   el.style.background=colors[note.color]||colors.vanilla;
-  const x=Number(note.position_x??(260+(i%4)*690)),y=Number(note.position_y??(700+Math.floor(i/4)*260));
-  el.style.left=(x/3.3)+"%";el.style.top=(y/1500*100)+"%";
+  const x=Number(note.position_x??(420+(i%6)*620)),y=Number(note.position_y??(360+Math.floor(i/6)*110));
+  el.style.left=(x/4200*100)+"%";el.style.top=(Math.max(0,Math.min(1000,y))/1000*70)+"%";
   el.style.transform="rotate("+Number(note.rotation||0)+"deg)";
   el.textContent=note.message;
   if(note.name){const small=document.createElement("small");small.textContent="— "+note.name;el.append(small);}
