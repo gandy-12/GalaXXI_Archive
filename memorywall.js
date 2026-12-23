@@ -19,7 +19,7 @@ function makePhoto(album,index){
 }
 function makeNote(note,index){
  const el=document.createElement("article");el.className="memory-note memory-note-"+(colors.includes(note.color)?note.color:"yellow");
- const spots=[{x:285,y:420},{x:790,y:390},{x:1330,y:420},{x:1830,y:410},{x:2250,y:390},{x:620,y:165},{x:1690,y:160}];
+ const spots=[{x:205,y:565},{x:655,y:565},{x:1105,y:565},{x:1555,y:565},{x:2005,y:565}];
  const p=spots[index%spots.length];el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",rand(-5,5)+"deg");
  const pin=document.createElement("i");pin.className="memory-note-pin";
  const message=document.createElement("div");message.textContent=note.message||"";
@@ -34,7 +34,7 @@ async function loadPhotos(){
   if(res.ok){const albums=await res.json();for(const a of albums){if(a.cover_url)items.push({src:a.cover_url,title:a.title});}}
  }catch(e){console.info("Memory Wall: album tambahan belum tersedia.");}
  const unique=[...new Map(items.map(x=>[x.src,x])).values()];
- return shuffle(unique).slice(0,14);
+ return shuffle(unique).slice(0,8);
 }
 async function loadNotes(){
  const res=await fetch(API+"/archive_memory_notes?select=id,name,message,color,created_at&status=eq.approved&order=created_at.desc&limit=40",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
