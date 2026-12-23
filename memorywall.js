@@ -19,7 +19,7 @@ function makePhoto(album,index){
 }
 function makeNote(note,index){
  const el=document.createElement("article");el.className="memory-note memory-note-"+(colors.includes(note.color)?note.color:"vanilla");
- const p={x:Number(note.position_x??(260+(index%4)*690)),y:Number(note.position_y??(420+Math.floor(index/6)*105))};el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",Number(note.rotation??rand(-5,5))+"deg");
+ const p={x:Number(note.position_x??(420+(index%6)*620)),y:Number(note.position_y??(360+Math.floor(index/6)*110))};el.style.left=p.x+"px";el.style.top=(Math.max(0,Math.min(1000,p.y))/1000*Math.max(0,canvas.clientHeight-150))+"px";el.style.setProperty("--tilt",Number(note.rotation??rand(-5,5))+"deg");
  const pin=document.createElement("i");pin.className="memory-note-pin";
  const message=document.createElement("div");message.textContent=note.message||"";
  const name=document.createElement("small");name.textContent=note.name?"— "+note.name:"";
@@ -55,13 +55,13 @@ root.querySelectorAll("[data-memory-close]").forEach(b=>b.addEventListener("clic
 function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");status.textContent="";}
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
 form.addEventListener("submit",async e=>{
- e.preventDefault();const button=form.querySelector('[type="submit"]');const name=form.elements.name.value.trim().slice(0,40)||null;const message=form.elements.message.value.trim();const color=form.elements.color.value;
+ e.preventDefault();const button=form.querySelector('[type="submit"]');const name=form.elements.name.value.trim().slice(0,40)||null;const message=form.elements.message.value.trim();const color=form.elements.color.value;const placement=form.elements.placement.value;const positions={left:{x:420,y:420},center:{x:1900,y:420},right:{x:3300,y:420},upper:{x:1900,y:180},lower:{x:1900,y:650}};const chosen=positions[placement]||positions.center;
  if(!message){status.textContent="Tulis sedikit kenanganmu terlebih dahulu.";return;}
  button.disabled=true;status.textContent="Menerbitkan catatan...";
  try{
-  const res=await fetch(API+"/archive_memory_notes",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,message,color,status:"approved"})});
+  const res=await fetch(API+"/archive_memory_notes",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,message,color,status:"approved",position_x:chosen.x+rand(-140,140),position_y:chosen.y+rand(-55,55)})});
   if(!res.ok)throw new Error("Catatan gagal dikirim. Periksa pengaturan database.");
-  form.reset();status.textContent="Catatanmu sudah terpajang di dinding. Terima kasih! ✨";
+  form.reset();status.textContent="Catatanmu sudah terpajang di dinding. Terima kasih! ✨";await render();
  }catch(err){status.textContent=err.message||"Ada kendala saat mengirim catatan.";}
  finally{button.disabled=false;}
 });
