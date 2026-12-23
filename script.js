@@ -472,4 +472,5 @@ const App = {
     }
 };
 
+window.GalaXXIApp = App;
 document.addEventListener("DOMContentLoaded", () => App.init());
