@@ -10,10 +10,10 @@ const App = {
     totalPhotosUnlimited: true,
     dom: {},
 
-    init() {
+    async init() {
         this.cacheDOM();
         this.recordVisit();
-        this.loadAlbums();
+        await this.loadAlbums();
         this.renderCategories();
         this.bindEvents();
         this.render();
@@ -60,15 +60,54 @@ const App = {
         }
     },
 
-    loadAlbums() {
-        if (typeof albums === "undefined" || !Array.isArray(albums)) {
-            console.error("albums.js tidak ditemukan atau format datanya tidak valid.");
-            this.state.albums = [];
-            this.state.filteredAlbums = [];
-            return;
+    async loadAlbums() {
+        const localAlbums = (typeof albums !== "undefined" && Array.isArray(albums)) ? [...albums] : [];
+        let remoteAlbums = [];
+        const supabaseUrl = "https://jtrhxphcjkczrdsquycp.supabase.co/rest/v1";
+        const supabaseKey = "sb_publishable_Y1m4gNHjiiS6SVwBVpfmng_NRA8uO_7";
+        try {
+            const headers = { apikey: supabaseKey, Authorization: "Bearer " + supabaseKey };
+            const response = await fetch(supabaseUrl + "/archive_albums?select=id,title,category,description,event_date,photo_count,drive_url,cover_url,created_at&is_published=eq.true&order=event_date.desc.nullslast", { headers });
+            if (!response.ok) throw new Error(await response.text());
+            const rows = await response.json();
+            let photosByAlbum = {};
+            if (rows.length) {
+                const ids = rows.map(row => row.id).join(",");
+                const photoResponse = await fetch(supabaseUrl + "/archive_album_photos?select=album_id,public_url&album_id=in.(" + encodeURIComponent(ids) + ")&order=created_at.asc", { headers });
+                if (photoResponse.ok) {
+                    const photoRows = await photoResponse.json();
+                    photoRows.forEach(photo => {
+                        if (!photosByAlbum[photo.album_id]) photosByAlbum[photo.album_id] = [];
+                        if (photo.public_url) photosByAlbum[photo.album_id].push(photo.public_url);
+                    });
+                }
+            }
+            remoteAlbums = rows.map(row => {
+                const covers = photosByAlbum[row.id] || [];
+                const date = row.event_date
+                    ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(row.event_date + "T00:00:00Z"))
+                    : "Tanggal belum ditentukan";
+                return {
+                    id: "supabase-" + row.id,
+                    title: row.title || "Album tanpa judul",
+                    category: row.category || "Lainnya",
+                    description: row.description || "",
+                    date,
+                    photos: Number(row.photo_count || 0),
+                    unlimited: false,
+                    featured: false,
+                    cover: row.cover_url || covers[0] || "",
+                    covers: covers.length ? covers : (row.cover_url ? [row.cover_url] : []),
+                    link: row.drive_url || "#",
+                    access: "public",
+                    source: "supabase"
+                };
+            });
+        } catch (error) {
+            console.warn("Album Supabase belum dapat dimuat. Album lokal tetap ditampilkan.", error);
         }
-        this.state.albums = [...albums];
-        this.state.filteredAlbums = [...albums];
+        this.state.albums = [...localAlbums, ...remoteAlbums];
+        this.state.filteredAlbums = [...this.state.albums];
     },
 
     render() {
