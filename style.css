@@ -2827,3 +2827,11 @@ body.light{
     }
 
 }
+
+/* Homepage visual layout editor */
+#homepageSections>[data-layout-section]{max-width:var(--section-width,1400px);width:calc(100% - 48px);margin-left:auto;margin-right:auto}
+#homepageSections>[data-layout-section][hidden]{display:none!important}
+#albumContainer{grid-template-columns:repeat(var(--layout-columns,3),minmax(0,1fr))}
+.featured-dashboard[data-featured-scale="compact"] .featured-card{transform:scale(.94);transform-origin:center}
+.featured-dashboard[data-featured-scale="large"] .featured-card{transform:scale(1.04);transform-origin:center}
+@media(max-width:768px){#albumContainer{grid-template-columns:1fr!important}#homepageSections>[data-layout-section]{width:calc(100% - 32px)}}
