@@ -17,6 +17,8 @@ const App = {
         this.renderCategories();
         this.bindEvents();
         this.render();
+        window.galaxxiAppInitialized = true;
+        window.dispatchEvent(new Event("galaxxi:app-ready"));
         this.initObserver();
         this.hideLoader();
         if (typeof lucide !== "undefined") lucide.createIcons();
