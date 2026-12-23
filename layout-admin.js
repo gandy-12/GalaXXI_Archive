@@ -1,7 +1,7 @@
 (function(){
 "use strict";
-const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","comments"],visible:{},width:"1400",columns:3,columnsTablet:2,columnsMobile:1,featuredAlbum:"",featuredScale:"normal",sectionWidths:{}};
-const labels={hero:"Hero",featured:"Featured Album",title:"Judul koleksi",search:"Pencarian",stats:"Statistik",categories:"Kategori",albums:"Galeri album",empty:"Pesan album kosong",comments:"Guestbook"};
+const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","memorywall","comments"],visible:{},width:"1400",columns:3,columnsTablet:2,columnsMobile:1,featuredAlbum:"",featuredScale:"normal",sectionWidths:{}};
+const labels={hero:"Hero",featured:"Featured Album",title:"Judul koleksi",search:"Pencarian",stats:"Statistik",categories:"Kategori",albums:"Galeri album",empty:"Pesan album kosong",memorywall:"The Hall of Memories",comments:"Guestbook"};
 let sortable=null,current={...DEFAULT};
 const $=id=>document.getElementById(id);
 
@@ -24,7 +24,7 @@ function readControls(){
  current.order=[...$("layoutSortList").children].map(n=>n.dataset.section);
  current.width=$("layoutWidth").value;current.columns=Number($("layoutColumns").value);current.columnsTablet=Number($("layoutColumnsTablet").value);current.columnsMobile=Number($("layoutColumnsMobile").value);
  current.featuredAlbum=$("featuredAlbum").value;current.featuredScale=$("featuredScale").value;
- current.sectionWidths={hero:$("widthHero").value,featured:$("widthFeatured").value,stats:$("widthStats").value,albums:$("widthAlbums").value,comments:$("widthComments").value};
+ current.sectionWidths={hero:$("widthHero").value,featured:$("widthFeatured").value,stats:$("widthStats").value,albums:$("widthAlbums").value,memorywall:$("widthMemorywall").value,comments:$("widthComments").value};
  current.visible={};
  document.querySelectorAll("[data-visible]").forEach(input=>{if(!input.checked)current.visible[input.dataset.visible]=false;});
 }
@@ -38,7 +38,7 @@ async function load(){
  $("layoutColumns").value=String(current.columns||3);$("layoutColumnsTablet").value=String(current.columnsTablet||2);$("layoutColumnsMobile").value=String(current.columnsMobile||1);
  $("featuredScale").value=current.featuredScale||"normal";
  $("featuredAlbum").value=current.featuredAlbum||"";
- $("widthHero").value=current.sectionWidths?.hero||"";$("widthFeatured").value=current.sectionWidths?.featured||"";$("widthStats").value=current.sectionWidths?.stats||"";$("widthAlbums").value=current.sectionWidths?.albums||"";$("widthComments").value=current.sectionWidths?.comments||"";
+ $("widthHero").value=current.sectionWidths?.hero||"";$("widthFeatured").value=current.sectionWidths?.featured||"";$("widthStats").value=current.sectionWidths?.stats||"";$("widthAlbums").value=current.sectionWidths?.albums||"";$("widthComments").value=current.sectionWidths?.comments||"";$("widthMemorywall").value=current.sectionWidths?.memorywall||"";
  document.querySelectorAll("[data-visible]").forEach(input=>{input.checked=current.visible[input.dataset.visible]!==false;});
 }
 async function fillAlbums(){
@@ -64,7 +64,7 @@ async function save(){
 async function reset(){
  if(!confirm("Pulihkan seluruh susunan dan pengaturan homepage ke default?"))return;
  current={...DEFAULT,order:[...DEFAULT.order],visible:{}};
- renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("layoutColumnsTablet").value="2";$("layoutColumnsMobile").value="1";$("featuredScale").value="normal";$("featuredAlbum").value="";["widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).value="");
+ renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("layoutColumnsTablet").value="2";$("layoutColumnsMobile").value="1";$("featuredScale").value="normal";$("featuredAlbum").value="";["widthHero","widthFeatured","widthStats","widthAlbums","widthMemorywall","widthComments"].forEach(id=>$(id).value="");
  document.querySelectorAll("[data-visible]").forEach(input=>input.checked=true);
  preview();await save();
 }
