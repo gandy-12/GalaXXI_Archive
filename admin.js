@@ -152,16 +152,16 @@ $("albumForm").addEventListener("submit",async event=>{
       if(files.length){
         status("formStatus","Menyimpan foto baru...");
         const rows=newPhotoRows.map(photo=>({...photo,album_id:editingAlbumId}));
-        const {data,error}=await db.from("archive_album_photos").insert(rows).select("id");
+        const {error}=await db.from("archive_album_photos").insert(rows);
         if(error) throw error;
-        insertedPhotoIds=(data||[]).map(row=>row.id);
         payload.cover_url=newPhotoRows[0].public_url;
       }
       status("formStatus","Memperbarui data album...");
       const {error:updateError}=await db.from("archive_albums").update(payload).eq("id",editingAlbumId);
       if(updateError) throw updateError;
       if(files.length){
-        const {error:deleteRowsError}=await db.from("archive_album_photos").delete().eq("album_id",editingAlbumId).not("id","in","("+insertedPhotoIds.join(",")+")");
+        const oldIds=editingPhotos.map(photo=>photo.id).filter(Boolean);
+        const {error:deleteRowsError}=oldIds.length?await db.from("archive_album_photos").delete().in("id",oldIds):{error:null};
         if(deleteRowsError) status("formStatus","Album tersimpan, tetapi foto lama belum terhapus: "+deleteRowsError.message,true);
         else {
           const oldPaths=editingPhotos.map(photo=>photo.storage_path).filter(Boolean);
@@ -216,10 +216,13 @@ async function deleteAlbum(album) {
     await verifyAdmin(user);
     const {data:photos,error:photoReadError}=await db.from("archive_album_photos").select("id,storage_path").eq("album_id",album.id);
     if(photoReadError) throw photoReadError;
-    const {error:albumError}=await db.from("archive_albums").delete().eq("id",album.id);
-    if(albumError) throw albumError;
     const {error:rowsError}=await db.from("archive_album_photos").delete().eq("album_id",album.id);
-    if(rowsError) throw new Error("Album terhapus, tetapi metadata foto belum bersih: "+rowsError.message);
+    if(rowsError) throw rowsError;
+    const {error:albumError}=await db.from("archive_albums").delete().eq("id",album.id);
+    if(albumError){
+      if((photos||[]).length) await db.from("archive_album_photos").insert(photos.map(({id,...photo})=>({...photo,album_id:album.id})));
+      throw albumError;
+    }
     const paths=(photos||[]).map(photo=>photo.storage_path).filter(Boolean);
     if(paths.length){
       const {error:storageError}=await db.storage.from(BUCKET).remove(paths);
