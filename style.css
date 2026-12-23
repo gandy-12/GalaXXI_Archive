@@ -2835,3 +2835,11 @@ body.light{
 .featured-dashboard[data-featured-scale="compact"] .featured-card{transform:scale(.94);transform-origin:center}
 .featured-dashboard[data-featured-scale="large"] .featured-card{transform:scale(1.04);transform-origin:center}
 @media(max-width:768px){#albumContainer{grid-template-columns:1fr!important}#homepageSections>[data-layout-section]{width:calc(100% - 32px)}}
+
+/* Responsive gallery columns configured from the visual homepage editor */
+@media (min-width:769px) and (max-width:992px){
+  #albumContainer{grid-template-columns:repeat(var(--layout-columns-tablet,2),minmax(0,1fr))!important}
+}
+@media (max-width:768px){
+  #albumContainer{grid-template-columns:repeat(var(--layout-columns-mobile,1),minmax(0,1fr))!important}
+}
