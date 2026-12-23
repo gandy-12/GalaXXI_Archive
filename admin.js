@@ -199,7 +199,7 @@ $("albumForm").addEventListener("submit",async event=>{
 });
 async function togglePublish(album) {
   const action=album.is_published?"menjadikan Draft":"menerbitkan";
-  if(!confirm("Yakin ingin "+action+" album ""+album.title+""?")) return;
+  if(!confirm("Yakin ingin "+action+" album \""+album.title+"\"?")) return;
   try {
     const {data:{user}}=await db.auth.getUser(); if(!user) throw new Error("Sesi login berakhir.");
     await verifyAdmin(user);
@@ -210,7 +210,7 @@ async function togglePublish(album) {
   } catch(error){status("formStatus",error.message||"Status album gagal diubah.",true);}
 }
 async function deleteAlbum(album) {
-  if(!confirm("Hapus album ""+album.title+"" beserta seluruh foto pratinjaunya? Tindakan ini tidak bisa dibatalkan.")) return;
+  if(!confirm("Hapus album \""+album.title+"\" beserta seluruh foto pratinjaunya? Tindakan ini tidak bisa dibatalkan.")) return;
   try {
     const {data:{user}}=await db.auth.getUser(); if(!user) throw new Error("Sesi login berakhir.");
     await verifyAdmin(user);
