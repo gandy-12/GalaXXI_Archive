@@ -67,7 +67,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 <div class="layout-sort-item" data-section="categories"><span class="drag-handle">⠿</span><strong>Kategori</strong><small>Filter kategori album</small></div>
 <div class="layout-sort-item" data-section="albums"><span class="drag-handle">⠿</span><strong>Galeri album</strong><small>Grid seluruh album</small></div>
 <div class="layout-sort-item" data-section="empty"><span class="drag-handle">⠿</span><strong>Pesan album kosong</strong><small>Pesan saat pencarian tidak menemukan album</small></div>
-<div class="layout-sort-item" data-section="comments"><span class="drag-handle">⠿</span><strong>Guestbook / Komentar</strong><small>Kolom jejak pengunjung</small></div>
+<div class="layout-sort-item" data-section="memorywall"><span class="drag-handle">⠿</span><strong>The Hall of Memories</strong><small>Galeri foto dan sticky notes</small></div>\n<div class="layout-sort-item" data-section="comments"><span class="drag-handle">⠿</span><strong>Guestbook / Komentar</strong><small>Kolom jejak pengunjung</small></div>
 </div>
 <h3 class="layout-subtitle">Kontrol tampilan</h3>
 <div class="grid">
@@ -83,11 +83,11 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 <div class="field"><label for="widthFeatured">Featured Album</label><select id="widthFeatured"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
 <div class="field"><label for="widthStats">Statistik</label><select id="widthStats"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
 <div class="field"><label for="widthAlbums">Galeri album</label><select id="widthAlbums"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
-<div class="field"><label for="widthComments">Guestbook</label><select id="widthComments"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
+<div class="field"><label for="widthMemorywall">The Hall of Memories</label><select id="widthMemorywall"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>\n<div class="field"><label for="widthComments">Guestbook</label><select id="widthComments"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
 </div>
 <h3 class="layout-subtitle">Tampilkan bagian</h3>
 <div id="layoutVisibility" class="layout-visibility">
-<label><input type="checkbox" data-visible="hero" checked> Hero</label><label><input type="checkbox" data-visible="featured" checked> Featured Album</label><label><input type="checkbox" data-visible="title" checked> Judul koleksi</label><label><input type="checkbox" data-visible="search" checked> Pencarian</label><label><input type="checkbox" data-visible="stats" checked> Statistik</label><label><input type="checkbox" data-visible="categories" checked> Kategori</label><label><input type="checkbox" data-visible="albums" checked> Galeri album</label><label><input type="checkbox" data-visible="empty" checked> Pesan album kosong</label><label><input type="checkbox" data-visible="comments" checked> Guestbook</label>
+<label><input type="checkbox" data-visible="hero" checked> Hero</label><label><input type="checkbox" data-visible="featured" checked> Featured Album</label><label><input type="checkbox" data-visible="title" checked> Judul koleksi</label><label><input type="checkbox" data-visible="search" checked> Pencarian</label><label><input type="checkbox" data-visible="stats" checked> Statistik</label><label><input type="checkbox" data-visible="categories" checked> Kategori</label><label><input type="checkbox" data-visible="albums" checked> Galeri album</label><label><input type="checkbox" data-visible="empty" checked> Pesan album kosong</label><label><input type="checkbox" data-visible="memorywall" checked> The Hall of Memories</label><label><input type="checkbox" data-visible="comments" checked> Guestbook</label>
 </div>
 <div class="actions"><button id="layoutSaveButton" type="button">Simpan tampilan</button><button id="layoutResetButton" type="button" class="secondary">Pulihkan default</button></div>
 <div id="layoutStatus" class="status" role="status"></div>
@@ -101,7 +101,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 </aside>
 </div>
 </section>
-<section class="panel"><div class="headrow"><h2 id="formHeading">Buat album baru</h2><button id="logoutButton" class="secondary" type="button">Keluar</button></div>
+<section class="panel" id="memoryModerationPanel"><div class="headrow"><div><h2>Memory Wall · Moderasi catatan</h2><p class="muted">Tinjau catatan pengunjung sebelum muncul di galeri.</p></div><button type="button" id="memoryRefresh" class="secondary">Muat ulang</button></div><div id="memoryAdminList" class="album-list">Memuat catatan...</div><div id="memoryAdminStatus" class="status" role="status"></div></section>\n<section class="panel"><div class="headrow"><h2 id="formHeading">Buat album baru</h2><button id="logoutButton" class="secondary" type="button">Keluar</button></div>
 <form id="albumForm" class="grid">
 <div class="field"><label for="title">Nama album *</label><input id="title" maxlength="120" required placeholder="Contoh: Class Meeting 2026"></div>
 <div class="field"><label for="category">Kategori *</label><input id="category" maxlength="50" required placeholder="Contoh: Sekolah"></div>
