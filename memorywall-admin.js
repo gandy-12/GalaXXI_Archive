@@ -25,7 +25,7 @@ function renderBoard(notes){
   let dragging=false,startX=0,startY=0,left=0,top=0;
   el.addEventListener("pointerdown",e=>{dragging=true;el.setPointerCapture(e.pointerId);startX=e.clientX;startY=e.clientY;left=parseFloat(el.style.left);top=parseFloat(el.style.top);});
   el.addEventListener("pointermove",e=>{if(!dragging)return;const rect=board.getBoundingClientRect();el.style.left=Math.max(0,Math.min(96,left+(e.clientX-startX)/rect.width*100))+"%";el.style.top=Math.max(0,Math.min(88,top+(e.clientY-startY)/rect.height*100))+"%";});
-  el.addEventListener("pointerup",async()=>{if(!dragging)return;dragging=false;try{const rect=board.getBoundingClientRect();const px=parseFloat(el.style.left)/100*3300,py=parseFloat(el.style.top)/100*1500;await savePosition(note.id,px,py);say("Posisi sticky note tersimpan.");}catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}});
+  el.addEventListener("pointerup",async()=>{if(!dragging)return;dragging=false;try{const rect=board.getBoundingClientRect();const px=parseFloat(el.style.left)/100*4200,py=parseFloat(el.style.top)/70*1000;await savePosition(note.id,px,py);say("Posisi sticky note tersimpan.");}catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}});
   board.append(el);
  });
 }
