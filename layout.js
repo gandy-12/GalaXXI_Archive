@@ -2,7 +2,7 @@
 "use strict";
 const API="https://jtrhxphcjkczrdsquycp.supabase.co/rest/v1";
 const KEY="sb_publishable_Y1m4gNHjiiS6SVwBVpfmng_NRA8uO_7";
-const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","memorywall","comments"],visible:{},width:"1400",columns:3,columnsTablet:2,columnsMobile:1,featuredAlbum:"",featuredScale:"normal",sectionWidths:{}};
+const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","comments"],visible:{},width:"1400",columns:3,columnsTablet:2,columnsMobile:1,featuredAlbum:"",featuredScale:"normal",sectionWidths:{}};
 function apply(config){
  const c={...DEFAULT,...(config||{}),visible:{...(config?.visible||{})}};
  const root=document.getElementById("homepageSections");
