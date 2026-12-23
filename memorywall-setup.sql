@@ -23,3 +23,9 @@ with check (exists (select 1 from public.archive_admins a where a.user_id = auth
 grant select, insert on public.archive_memory_notes to anon, authenticated;
 grant update, delete on public.archive_memory_notes to authenticated;
 grant usage, select on sequence public.archive_memory_notes_id_seq to anon, authenticated;
+
+-- Posisi sticky note dapat dikurasi admin dari dashboard.
+alter table public.archive_memory_notes
+  add column if not exists position_x integer,
+  add column if not exists position_y integer,
+  add column if not exists rotation numeric(5,2);
