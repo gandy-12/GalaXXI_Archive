@@ -375,6 +375,37 @@ var albums = [
             }
             ]
     },
+    {
+      id: 18,
+        title: "Last Classmeet Olahraga x MTG",
+        category: "Sekolah",
+        description: "Bringing the energy, the laughs, and the best memories to the court! 🏆🔥",
+        date: " Desember 2026",
+        photos: 348,
+        unlimited: false,
+        featured: false,
+        cover: "assets/covers/ol1.JPG",
+        covers: [
+            "assets/covers/ol1.JPG",
+            "assets/covers/mt1.JPG",
+            "assets/covers/ol2.JPG",
+            "assets/covers/mt2.JPG",
+            "assets/covers/ol3.JPG",
+            "assets/covers/mt3.JPG",
+            "assets/covers/ol4.JPG",
+            "assets/covers/mt4.JPG",
+            "assets/covers/ol5.JPG",
+            "assets/covers/mt5.JPG"
+             ],
+        links:[ 
+            {
+                title:"Olahraga",
+                link:"https://drive.google.com/drive/folders/1rrVse3MOzL0SWsEoAZwbV86wKfuaAiK4",
+            },
+            {
+                title:"Multi Talent Games",
+                link:"https://drive.google.com/drive/folders/15SxtIj7xzL8Epk9m8JKKFbTBXcuOpoEx",
+    },
     
 ];
 window.albums = albums;
