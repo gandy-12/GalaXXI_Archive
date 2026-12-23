@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","comments"],visible:{},width:"1400",columns:3,featuredAlbum:"",featuredScale:"normal"};
+const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","comments"],visible:{},width:"1400",columns:3,featuredAlbum:"",featuredScale:"normal",sectionWidths:{}};
 const labels={hero:"Hero",featured:"Featured Album",title:"Judul koleksi",search:"Pencarian",stats:"Statistik",categories:"Kategori",albums:"Galeri album",empty:"Pesan album kosong",comments:"Guestbook"};
 let sortable=null,current={...DEFAULT};
 const $=id=>document.getElementById(id);
@@ -13,7 +13,7 @@ function renderOrder(order){
 function readControls(){
  current.order=[...$("layoutSortList").children].map(n=>n.dataset.section);
  current.width=$("layoutWidth").value;current.columns=Number($("layoutColumns").value);
- current.featuredAlbum=$("featuredAlbum").value;current.featuredScale=$("featuredScale").value;
+ current.featuredAlbum=$("featuredAlbum").value;current.featuredScale=$("featuredScale").value;\n current.sectionWidths={hero:$("widthHero").value,featured:$("widthFeatured").value,stats:$("widthStats").value,albums:$("widthAlbums").value,comments:$("widthComments").value};
  current.visible={};
  document.querySelectorAll("[data-visible]").forEach(input=>{if(!input.checked)current.visible[input.dataset.visible]=false;});
 }
@@ -26,12 +26,12 @@ async function load(){
  $("layoutWidth").value=String(current.width||"1400");
  $("layoutColumns").value=String(current.columns||3);
  $("featuredScale").value=current.featuredScale||"normal";
- $("featuredAlbum").value=current.featuredAlbum||"";
+ $("featuredAlbum").value=current.featuredAlbum||"";\n $("widthHero").value=current.sectionWidths?.hero||"";$("widthFeatured").value=current.sectionWidths?.featured||"";$("widthStats").value=current.sectionWidths?.stats||"";$("widthAlbums").value=current.sectionWidths?.albums||"";$("widthComments").value=current.sectionWidths?.comments||"";
  document.querySelectorAll("[data-visible]").forEach(input=>{input.checked=current.visible[input.dataset.visible]!==false;});
 }
 async function fillAlbums(){
  const select=$("featuredAlbum");const keep=select.value;
- const {data,error}=await db.from("archive_albums").select("id,title,is_published").order("created_at",{ascending:false});
+ const {data,error}=await db.from("archive_albums").select("id,title,is_published").eq("is_published",true).order("created_at",{ascending:false});
  if(error)throw error;
  const local=Array.isArray(window.albums)?window.albums:[];
  const options=[{value:"",label:"Otomatis (album terbaru/unggulan)"},...local.map(a=>({value:String(a.id),label:a.title+" · Arsip lama"})),...(data||[]).map(a=>({value:"supabase-"+a.id,label:a.title+(a.is_published?" · Publik":" · Draft")}))];
@@ -52,7 +52,7 @@ async function save(){
 async function reset(){
  if(!confirm("Pulihkan seluruh susunan dan pengaturan homepage ke default?"))return;
  current={...DEFAULT,order:[...DEFAULT.order],visible:{}};
- renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("featuredScale").value="normal";$("featuredAlbum").value="";
+ renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("featuredScale").value="normal";$("featuredAlbum").value="";["widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).value="");
  document.querySelectorAll("[data-visible]").forEach(input=>input.checked=true);
  preview();await save();
 }
@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   if(window.Sortable)sortable=new Sortable($("layoutSortList"),{animation:180,handle:".drag-handle",ghostClass:"sortable-ghost",onEnd:preview});
   await Promise.all([load(),fillAlbums()]);
   $("homepagePreview").addEventListener("load",preview);
-  ["layoutWidth","layoutColumns","featuredAlbum","featuredScale"].forEach(id=>$(id).addEventListener("change",preview));
+  ["layoutWidth","layoutColumns","featuredAlbum","featuredScale","widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).addEventListener("change",preview));
   document.querySelectorAll("[data-visible]").forEach(input=>input.addEventListener("change",preview));
   $("layoutSaveButton").addEventListener("click",save);
   $("layoutResetButton").addEventListener("click",reset);
