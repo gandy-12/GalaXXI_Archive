@@ -17,6 +17,7 @@ function readControls(){
  current.visible={};
  document.querySelectorAll("[data-visible]").forEach(input=>{if(!input.checked)current.visible[input.dataset.visible]=false;});
 }
+function preview(){readControls();const frame=$("homepagePreview");if(frame?.contentWindow)frame.contentWindow.postMessage({type:"galaxxi-layout-preview",config:current},location.origin);}
 async function load(){
  const {data,error}=await db.from("archive_site_settings").select("config").eq("id","homepage").maybeSingle();
  if(error)throw error;
@@ -53,13 +54,16 @@ async function reset(){
  current={...DEFAULT,order:[...DEFAULT.order],visible:{}};
  renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("featuredScale").value="normal";$("featuredAlbum").value="";
  document.querySelectorAll("[data-visible]").forEach(input=>input.checked=true);
- await save();
+ preview();await save();
 }
 document.addEventListener("DOMContentLoaded",async()=>{
  if(!$("layoutEditorPanel"))return;
  try{
-  if(window.Sortable)sortable=new Sortable($("layoutSortList"),{animation:180,handle:".drag-handle",ghostClass:"sortable-ghost"});
+  if(window.Sortable)sortable=new Sortable($("layoutSortList"),{animation:180,handle:".drag-handle",ghostClass:"sortable-ghost",onEnd:preview});
   await Promise.all([load(),fillAlbums()]);
+  $("homepagePreview").addEventListener("load",preview);
+  ["layoutWidth","layoutColumns","featuredAlbum","featuredScale"].forEach(id=>$(id).addEventListener("change",preview));
+  document.querySelectorAll("[data-visible]").forEach(input=>input.addEventListener("change",preview));
   $("layoutSaveButton").addEventListener("click",save);
   $("layoutResetButton").addEventListener("click",reset);
  }catch(error){say("Editor tampilan belum siap: "+(error.message||"Periksa koneksi."),true);}
