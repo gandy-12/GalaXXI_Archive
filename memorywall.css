@@ -162,3 +162,29 @@
 .memory-floor-vase:before{content:"";position:absolute;left:19px;top:-42px;width:24px;height:48px;border-radius:45% 45% 8px 8px;background:linear-gradient(90deg,#496a42,#8ba36b,#304b35);transform:rotate(-10deg)}
 .memory-floor-vase:after{content:"✿";position:absolute;left:13px;top:-57px;color:#d9a7a4;font-size:25px;text-shadow:14px -9px #e4c28b,-8px -11px #b76c75}
 @media(max-width:650px){.memory-canvas{height:900px!important;min-height:900px!important;width:3000px;min-width:3000px}.memory-canvas:before{bottom:120px;height:56px}.memory-canvas:after{height:120px}.memory-photo{min-width:170px;max-width:260px}.memory-photo img{max-width:238px;max-height:190px}}
+
+
+/* Admin editor mirrors the visitor wall and makes photo drop-zones explicit */
+.memory-admin-board{height:440px!important;min-height:440px;position:relative;overflow:hidden;border-radius:14px;
+ background-color:#74151e;background-image:
+ radial-gradient(ellipse 8px 16px at 50% 23%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(ellipse 8px 16px at 50% 77%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(ellipse 16px 8px at 23% 50%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(ellipse 16px 8px at 77% 50%,rgba(244,199,164,.24) 0 44%,transparent 51%),
+ radial-gradient(circle at 50% 50%,rgba(244,199,164,.17) 0 3px,transparent 4px);
+ background-size:76px 76px}
+.memory-admin-board:before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:64px;height:36px;
+ background:linear-gradient(180deg,#fffaf0,#e9dfce 14%,#f8f1e5 48%,#d2c2a7);
+ border-top:4px solid #b59a72;border-bottom:5px double #9c825e}
+.memory-admin-board:after{content:"LANTAI KAYU";z-index:1;position:absolute;left:0;right:0;bottom:0;height:64px;
+ display:flex;align-items:center;justify-content:center;color:#f4dfc1;font:700 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.22em;
+ background-color:#70472f;background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(35,16,8,.72) 28px 30px),repeating-linear-gradient(90deg,#936443 0 90px,#68432c 91px 94px,#805536 95px 180px);
+ border-top:6px solid #d0b58a;pointer-events:none}
+.memory-admin-photo-slot{z-index:2;width:14%;height:28%;min-height:70px;border:2px dashed rgba(255,255,255,.7);
+ background:linear-gradient(145deg,rgba(0,0,0,.88),rgba(18,12,12,.72));color:#fff;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+ font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;text-shadow:0 2px 5px #000;
+ box-shadow:0 8px 16px #0007;pointer-events:none}
+.memory-admin-photo-slot:before{content:"▧";font-size:25px;line-height:1;color:#ffffffa8}
+.memory-admin-note{z-index:4;width:120px;min-height:90px}
+@media(max-width:650px){.memory-admin-board{height:390px!important;min-height:390px}}
