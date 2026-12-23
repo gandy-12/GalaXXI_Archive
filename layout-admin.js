@@ -1,10 +1,17 @@
 (function(){
 "use strict";
-const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","comments"],visible:{},width:"1400",columns:3,featuredAlbum:"",featuredScale:"normal",sectionWidths:{}};
+const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","comments"],visible:{},width:"1400",columns:3,columnsTablet:2,columnsMobile:1,featuredAlbum:"",featuredScale:"normal",sectionWidths:{}};
 const labels={hero:"Hero",featured:"Featured Album",title:"Judul koleksi",search:"Pencarian",stats:"Statistik",categories:"Kategori",albums:"Galeri album",empty:"Pesan album kosong",comments:"Guestbook"};
 let sortable=null,current={...DEFAULT};
 const $=id=>document.getElementById(id);
-function say(message,error=false){const el=$("layoutStatus");if(el){el.textContent=message;el.style.color=error?"#fca5a5":"#c4b5fd";}}
+
+function setPreviewDevice(device){
+ const frame=$("homepagePreview");if(!frame)return;
+ const widths={desktop:"100%",tablet:"768px",mobile:"390px"};
+ frame.style.width=widths[device]||"100%";
+ document.querySelectorAll("[data-preview-device]").forEach(button=>button.classList.toggle("active",button.dataset.previewDevice===device));
+}
+\nfunction say(message,error=false){const el=$("layoutStatus");if(el){el.textContent=message;el.style.color=error?"#fca5a5":"#c4b5fd";}}
 function renderOrder(order){
  const list=$("layoutSortList");if(!list)return;
  const nodes=[...list.children];const map=new Map(nodes.map(n=>[n.dataset.section,n]));
@@ -12,7 +19,7 @@ function renderOrder(order){
 }
 function readControls(){
  current.order=[...$("layoutSortList").children].map(n=>n.dataset.section);
- current.width=$("layoutWidth").value;current.columns=Number($("layoutColumns").value);
+ current.width=$("layoutWidth").value;current.columns=Number($("layoutColumns").value);current.columnsTablet=Number($("layoutColumnsTablet").value);current.columnsMobile=Number($("layoutColumnsMobile").value);
  current.featuredAlbum=$("featuredAlbum").value;current.featuredScale=$("featuredScale").value;
  current.sectionWidths={hero:$("widthHero").value,featured:$("widthFeatured").value,stats:$("widthStats").value,albums:$("widthAlbums").value,comments:$("widthComments").value};
  current.visible={};
@@ -25,7 +32,7 @@ async function load(){
  current={...DEFAULT,...(data?.config||{}),visible:{...(data?.config?.visible||{})}};
  renderOrder(current.order);
  $("layoutWidth").value=String(current.width||"1400");
- $("layoutColumns").value=String(current.columns||3);
+ $("layoutColumns").value=String(current.columns||3);$("layoutColumnsTablet").value=String(current.columnsTablet||2);$("layoutColumnsMobile").value=String(current.columnsMobile||1);
  $("featuredScale").value=current.featuredScale||"normal";
  $("featuredAlbum").value=current.featuredAlbum||"";
  $("widthHero").value=current.sectionWidths?.hero||"";$("widthFeatured").value=current.sectionWidths?.featured||"";$("widthStats").value=current.sectionWidths?.stats||"";$("widthAlbums").value=current.sectionWidths?.albums||"";$("widthComments").value=current.sectionWidths?.comments||"";
@@ -54,7 +61,7 @@ async function save(){
 async function reset(){
  if(!confirm("Pulihkan seluruh susunan dan pengaturan homepage ke default?"))return;
  current={...DEFAULT,order:[...DEFAULT.order],visible:{}};
- renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("featuredScale").value="normal";$("featuredAlbum").value="";["widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).value="");
+ renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("layoutColumnsTablet").value="2";$("layoutColumnsMobile").value="1";$("featuredScale").value="normal";$("featuredAlbum").value="";["widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).value="");
  document.querySelectorAll("[data-visible]").forEach(input=>input.checked=true);
  preview();await save();
 }
@@ -63,8 +70,8 @@ document.addEventListener("DOMContentLoaded",async()=>{
  try{
   if(window.Sortable)sortable=new Sortable($("layoutSortList"),{animation:180,handle:".drag-handle",ghostClass:"sortable-ghost",onEnd:preview});
   await Promise.all([load(),fillAlbums()]);
-  $("homepagePreview").addEventListener("load",preview);
-  ["layoutWidth","layoutColumns","featuredAlbum","featuredScale","widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).addEventListener("change",preview));
+  $("homepagePreview").addEventListener("load",()=>{preview();setPreviewDevice("desktop");});\n  document.querySelectorAll("[data-preview-device]").forEach(button=>button.addEventListener("click",()=>setPreviewDevice(button.dataset.previewDevice)));
+  ["layoutWidth","layoutColumns","layoutColumnsTablet","layoutColumnsMobile","featuredAlbum","featuredScale","widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).addEventListener("change",preview));
   document.querySelectorAll("[data-visible]").forEach(input=>input.addEventListener("change",preview));
   $("layoutSaveButton").addEventListener("click",save);
   $("layoutResetButton").addEventListener("click",reset);
