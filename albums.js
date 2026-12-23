@@ -405,8 +405,9 @@ var albums = [
             {
                 title:"Multi Talent Games",
                 link:"https://drive.google.com/drive/folders/15SxtIj7xzL8Epk9m8JKKFbTBXcuOpoEx",
-    },
-    
+            }
+        ]
+    }
 ];
 window.albums = albums;
 (function () {
