@@ -17,7 +17,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 .layout-preview-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#020617;margin:16px 0 22px}.layout-preview-head{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.layout-preview-wrap iframe{display:block;width:100%;height:620px;border:0;background:#020617}.layout-subtitle{font-size:1rem;margin:25px 0 12px}.layout-sort-list{display:grid;gap:9px}.layout-sort-item{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:2px 10px;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(2,6,23,.35);cursor:grab}.layout-sort-item strong{font-size:.9rem}.layout-sort-item small{grid-column:2;color:var(--muted)}.drag-handle{grid-row:1/3;font-size:1.4rem;color:#a5b4fc}.layout-sort-item.sortable-ghost{opacity:.3}.layout-visibility{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.layout-visibility label{display:flex;gap:9px;align-items:center;font-weight:500}.layout-visibility input{width:auto}.edit-note{padding:13px 15px;border-radius:13px;background:rgba(96,165,250,.1);color:#bfdbfe;font-size:.85rem;line-height:1.6;margin-bottom:18px}@media(max-width:650px){.layout-visibility{grid-template-columns:1fr}}
 /* Split-pane homepage editor */
 .layout-editor-panel{width:100%;max-width:none;padding:clamp(18px,2vw,30px)}
-.layout-workspace{display:grid;grid-template-columns:minmax(420px,.82fr) minmax(520px,1.18fr);gap:24px;align-items:start}
+.layout-workspace{display:grid;grid-template-columns:minmax(270px,300px) minmax(0,1fr);gap:18px;align-items:start;width:100%}
 .layout-controls{max-height:calc(100vh - 190px);overflow-y:auto;overscroll-behavior:contain;padding:0 10px 18px 0;scrollbar-width:thin}
 .layout-preview-column{position:sticky;top:14px;min-width:0}
 .layout-preview-wrap{margin:0;overflow:hidden}
@@ -28,7 +28,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 .device-button{padding:8px 10px;border-radius:9px;font-size:.72rem;background:rgba(148,163,184,.12);border:1px solid var(--line)}
 .device-button.active{background:rgba(99,102,241,.25);border-color:#818cf8;color:#e0e7ff}
 .layout-preview-hint{margin-top:10px}
-@media(max-width:1150px){.layout-workspace{grid-template-columns:minmax(330px,.9fr) minmax(400px,1.1fr);gap:14px}.layout-preview-stage{height:calc(100vh - 290px)}}
+@media(max-width:1150px){.layout-workspace{grid-template-columns:minmax(240px,270px) minmax(0,1fr);gap:14px}.layout-preview-stage{height:calc(100vh - 290px)}}
 @media(max-width:760px){.layout-workspace{grid-template-columns:1fr}.layout-controls{max-height:none;overflow:visible;padding-right:0}.layout-preview-column{position:relative;top:auto;order:-1}.layout-preview-stage{height:65vh;min-height:420px}.layout-preview-wrap iframe{height:100%}}
 
 </style>
