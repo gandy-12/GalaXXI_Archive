@@ -63,14 +63,42 @@
             if (Array.isArray(album.links) && album.links.length) return album.links[0].link || "#";
             return "#";
         }
-        if (Array.isArray(albums) && albums.length) {
-            [...albums].sort((a,b) => albumTime(a.date) - albumTime(b.date)).forEach((album, index) => {
-                const item = document.createElement("article");
-                item.className = "drive-item";
-                item.innerHTML = `<div class="drive-number">${String(index + 1).padStart(2, "0")}</div><div class="drive-info"><h2>${album.title}</h2><p>${album.category} • ${album.date}</p></div><a class="drive-open" href="${albumLink(album)}" target="_blank" rel="noopener noreferrer">Buka Drive <i data-lucide="external-link"></i></a>`;
-                list.appendChild(item);
-            });
-        } else { list.innerHTML = '<div class="drive-empty">Belum ada album Drive yang tersedia.</div>'; }
+        async function loadDriveAlbums() {
+            const combined = Array.isArray(albums) ? [...albums] : [];
+            try {
+                const base = "https://jtrhxphcjkczrdsquycp.supabase.co/rest/v1";
+                const key = "sb_publishable_Y1m4gNHjiiS6SVwBVpfmng_NRA8uO_7";
+                const response = await fetch(base + "/archive_albums?select=id,title,category,event_date,drive_url&is_published=eq.true&order=event_date.asc", {
+                    headers: { apikey: key, Authorization: "Bearer " + key }
+                });
+                if (!response.ok) throw new Error(await response.text());
+                const rows = await response.json();
+                rows.forEach(row => combined.push({
+                    title: row.title,
+                    category: row.category || "Lainnya",
+                    date: row.event_date ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(row.event_date + "T00:00:00Z")) : "Tanggal belum ditentukan",
+                    link: row.drive_url
+                }));
+            } catch (error) {
+                console.warn("Album Supabase tidak dapat dimuat pada halaman Drive.", error);
+            }
+            if (combined.length) {
+                combined.sort((a,b) => albumTime(a.date) - albumTime(b.date)).forEach((album, index) => {
+                    const item = document.createElement("article");
+                    item.className = "drive-item";
+                    const number = document.createElement("div"); number.className = "drive-number"; number.textContent = String(index + 1).padStart(2, "0");
+                    const info = document.createElement("div"); info.className = "drive-info";
+                    const title = document.createElement("h2"); title.textContent = album.title;
+                    const meta = document.createElement("p"); meta.textContent = (album.category || "Lainnya") + " • " + (album.date || "Tanggal belum ditentukan");
+                    info.append(title, meta);
+                    const link = document.createElement("a"); link.className = "drive-open"; link.href = albumLink(album); link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Buka Drive ";
+                    const icon = document.createElement("i"); icon.setAttribute("data-lucide", "external-link"); link.appendChild(icon);
+                    item.append(number, info, link); list.appendChild(item);
+                });
+            } else { list.innerHTML = '<div class="drive-empty">Belum ada album Drive yang tersedia.</div>'; }
+            if (window.lucide) lucide.createIcons();
+        }
+        loadDriveAlbums();
         const themeToggle = document.getElementById("themeToggle");
         themeToggle?.addEventListener("click", () => { document.body.classList.toggle("light"); localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark"); });
         if (localStorage.getItem("theme") === "light") document.body.classList.add("light");
