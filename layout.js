@@ -11,7 +11,8 @@ function apply(config){
  root.querySelectorAll("[data-layout-section]").forEach(node=>{
   const key=node.dataset.layoutSection;
   node.hidden=c.visible[key]===false;
-  node.style.setProperty("--section-width",c.width==="100%"?"100%":c.width+"px");\n  node.style.width=c.sectionWidths?.[key]||"";
+  node.style.setProperty("--section-width",c.width==="100%"?"100%":c.width+"px");
+  node.style.width=c.sectionWidths?.[key]||"";
   node.classList.toggle("layout-width-full",c.width==="100%");
  });
  const grid=document.getElementById("albumContainer");
