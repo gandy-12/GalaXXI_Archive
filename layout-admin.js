@@ -1,0 +1,67 @@
+(function(){
+"use strict";
+const DEFAULT={order:["hero","featured","title","search","stats","categories","albums","empty","comments"],visible:{},width:"1400",columns:3,featuredAlbum:"",featuredScale:"normal"};
+const labels={hero:"Hero",featured:"Featured Album",title:"Judul koleksi",search:"Pencarian",stats:"Statistik",categories:"Kategori",albums:"Galeri album",empty:"Pesan album kosong",comments:"Guestbook"};
+let sortable=null,current={...DEFAULT};
+const $=id=>document.getElementById(id);
+function say(message,error=false){const el=$("layoutStatus");if(el){el.textContent=message;el.style.color=error?"#fca5a5":"#c4b5fd";}}
+function renderOrder(order){
+ const list=$("layoutSortList");if(!list)return;
+ const nodes=[...list.children];const map=new Map(nodes.map(n=>[n.dataset.section,n]));
+ order.forEach(k=>{if(map.has(k))list.appendChild(map.get(k));});
+}
+function readControls(){
+ current.order=[...$("layoutSortList").children].map(n=>n.dataset.section);
+ current.width=$("layoutWidth").value;current.columns=Number($("layoutColumns").value);
+ current.featuredAlbum=$("featuredAlbum").value;current.featuredScale=$("featuredScale").value;
+ current.visible={};
+ document.querySelectorAll("[data-visible]").forEach(input=>{if(!input.checked)current.visible[input.dataset.visible]=false;});
+}
+async function load(){
+ const {data,error}=await db.from("archive_site_settings").select("config").eq("id","homepage").maybeSingle();
+ if(error)throw error;
+ current={...DEFAULT,...(data?.config||{}),visible:{...(data?.config?.visible||{})}};
+ renderOrder(current.order);
+ $("layoutWidth").value=String(current.width||"1400");
+ $("layoutColumns").value=String(current.columns||3);
+ $("featuredScale").value=current.featuredScale||"normal";
+ $("featuredAlbum").value=current.featuredAlbum||"";
+ document.querySelectorAll("[data-visible]").forEach(input=>{input.checked=current.visible[input.dataset.visible]!==false;});
+}
+async function fillAlbums(){
+ const select=$("featuredAlbum");const keep=select.value;
+ const {data,error}=await db.from("archive_albums").select("id,title,is_published").order("created_at",{ascending:false});
+ if(error)throw error;
+ const local=Array.isArray(window.albums)?window.albums:[];
+ const options=[{value:"",label:"Otomatis (album terbaru/unggulan)"},...local.map(a=>({value:String(a.id),label:a.title+" · Arsip lama"})),...(data||[]).map(a=>({value:"supabase-"+a.id,label:a.title+(a.is_published?" · Publik":" · Draft")}))];
+ select.innerHTML="";
+ options.forEach(o=>{const option=document.createElement("option");option.value=o.value;option.textContent=o.label;select.appendChild(option);});
+ select.value=keep||current.featuredAlbum||"";
+}
+async function save(){
+ readControls();const button=$("layoutSaveButton");button.disabled=true;say("Menyimpan pengaturan tampilan...");
+ try{
+  const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw new Error("Sesi login berakhir. Login kembali.");
+  await verifyAdmin(user);
+  const {error}=await db.from("archive_site_settings").upsert({id:"homepage",config:current,updated_at:new Date().toISOString()},{onConflict:"id"});
+  if(error)throw error;say("Tampilan homepage berhasil disimpan. Muat ulang website publik untuk melihat hasilnya.");
+ }catch(error){say(error.message||"Pengaturan gagal disimpan.",true);}
+ finally{button.disabled=false;}
+}
+async function reset(){
+ if(!confirm("Pulihkan seluruh susunan dan pengaturan homepage ke default?"))return;
+ current={...DEFAULT,order:[...DEFAULT.order],visible:{}};
+ renderOrder(current.order);$("layoutWidth").value="1400";$("layoutColumns").value="3";$("featuredScale").value="normal";$("featuredAlbum").value="";
+ document.querySelectorAll("[data-visible]").forEach(input=>input.checked=true);
+ await save();
+}
+document.addEventListener("DOMContentLoaded",async()=>{
+ if(!$("layoutEditorPanel"))return;
+ try{
+  if(window.Sortable)sortable=new Sortable($("layoutSortList"),{animation:180,handle:".drag-handle",ghostClass:"sortable-ghost"});
+  await Promise.all([load(),fillAlbums()]);
+  $("layoutSaveButton").addEventListener("click",save);
+  $("layoutResetButton").addEventListener("click",reset);
+ }catch(error){say("Editor tampilan belum siap: "+(error.message||"Periksa koneksi."),true);}
+});
+})();
