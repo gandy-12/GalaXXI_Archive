@@ -1,0 +1,68 @@
+(function(){
+"use strict";
+const API="https://jtrhxphcjkczrdsquycp.supabase.co/rest/v1";
+const KEY="sb_publishable_Y1m4gNHjiiS6SVwBVpfmng_NRA8uO_7";
+const root=document.getElementById("memoryWall");
+if(!root)return;
+const viewport=root.querySelector(".memory-viewport"),canvas=root.querySelector(".memory-canvas"),modal=root.querySelector(".memory-note-modal"),form=root.querySelector("#memoryNoteForm"),status=root.querySelector(".memory-note-status");
+const colors=["yellow","pink","blue","green","lilac"];
+const rand=(min,max)=>Math.round(min+Math.random()*(max-min));
+const shuffle=items=>items.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).map(v=>v.x);
+function makePhoto(album,index){
+ const fig=document.createElement("figure");fig.className="memory-photo";
+ const col=index%7,row=Math.floor(index/7);
+ fig.style.left=(105+col*350)+"px";fig.style.top=(115+row*255)+"px";fig.style.setProperty("--tilt",(Math.random()*3-1.5).toFixed(1)+"deg");
+ const light=document.createElement("i");light.className="memory-light";
+ const img=document.createElement("img");img.loading="lazy";img.src=album.src;img.alt=album.title;
+ const cap=document.createElement("figcaption");cap.textContent=album.title;
+ fig.append(light,img,cap);img.addEventListener("error",()=>fig.remove());return fig;
+}
+function makeNote(note,index){
+ const el=document.createElement("article");el.className="memory-note memory-note-"+(colors.includes(note.color)?note.color:"yellow");
+ const spots=[{x:285,y:420},{x:790,y:390},{x:1330,y:420},{x:1830,y:410},{x:2250,y:390},{x:620,y:165},{x:1690,y:160}];
+ const p=spots[index%spots.length];el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",rand(-5,5)+"deg");
+ const pin=document.createElement("i");pin.className="memory-note-pin";
+ const message=document.createElement("div");message.textContent=note.message||"";
+ const name=document.createElement("small");name.textContent="— "+(note.name||"Anonymous");
+ el.append(pin,message,name);return el;
+}
+async function loadPhotos(){
+ const items=[];
+ (Array.isArray(window.albums)?window.albums:[]).forEach(a=>(a.covers||[a.cover]).filter(Boolean).forEach(src=>{if(!/\.JPG$/.test(src)||src!=="assets/covers/.JPG")items.push({src,title:a.title});}));
+ try{
+  const res=await fetch(API+"/archive_albums?select=id,title,cover_url,is_published&id=not.is.null&is_published=eq.true",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+  if(res.ok){const albums=await res.json();for(const a of albums){if(a.cover_url)items.push({src:a.cover_url,title:a.title});}}
+ }catch(e){console.info("Memory Wall: album tambahan belum tersedia.");}
+ const unique=[...new Map(items.map(x=>[x.src,x])).values()];
+ return shuffle(unique).slice(0,14);
+}
+async function loadNotes(){
+ const res=await fetch(API+"/archive_memory_notes?select=id,name,message,color,created_at&status=eq.approved&order=created_at.desc&limit=40",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+ if(!res.ok)throw new Error("Catatan belum dapat dimuat. Pastikan SQL Memory Wall sudah dijalankan.");
+ return res.json();
+}
+async function render(){
+ canvas.querySelectorAll(".memory-photo,.memory-note").forEach(el=>el.remove());
+ const [photos,notes]=await Promise.all([loadPhotos(),loadNotes()]);
+ photos.forEach((p,i)=>canvas.appendChild(makePhoto(p,i)));
+ notes.forEach((n,i)=>canvas.appendChild(makeNote(n,i)));
+}
+root.querySelector("[data-memory-prev]").addEventListener("click",()=>viewport.scrollBy({left:-560,behavior:"smooth"}));
+root.querySelector("[data-memory-next]").addEventListener("click",()=>viewport.scrollBy({left:560,behavior:"smooth"}));
+root.querySelector("[data-memory-add]").addEventListener("click",()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");setTimeout(()=>form.elements.name.focus(),250);});
+root.querySelectorAll("[data-memory-close]").forEach(b=>b.addEventListener("click",closeModal));
+function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");status.textContent="";}
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+form.addEventListener("submit",async e=>{
+ e.preventDefault();const button=form.querySelector('[type="submit"]');const name=form.elements.name.value.trim().slice(0,40)||"Anonymous";const message=form.elements.message.value.trim();const color=form.elements.color.value;
+ if(!message){status.textContent="Tulis sedikit kenanganmu terlebih dahulu.";return;}
+ button.disabled=true;status.textContent="Menitipkan catatan ke dinding...";
+ try{
+  const res=await fetch(API+"/archive_memory_notes",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,message,color,status:"pending"})});
+  if(!res.ok)throw new Error("Catatan gagal dikirim. Periksa pengaturan database.");
+  form.reset();status.textContent="Catatan diterima! Setelah disetujui admin, ia akan muncul di dinding. ✨";
+ }catch(err){status.textContent=err.message||"Ada kendala saat mengirim catatan.";}
+ finally{button.disabled=false;}
+});
+render().catch(error=>{const p=document.createElement("p");p.className="memory-room-top";p.textContent=error.message;canvas.appendChild(p);});
+})();
