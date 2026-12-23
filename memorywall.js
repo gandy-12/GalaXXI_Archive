@@ -11,7 +11,7 @@ const shuffle=items=>items.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).ma
 function makePhoto(album,index){
  const fig=document.createElement("figure");fig.className="memory-photo";
  const col=index%4,row=Math.floor(index/4);
- fig.style.left=(150+col*760)+"px";fig.style.top=(145+row*420)+"px";fig.style.setProperty("--tilt",(Math.random()*3-1.5).toFixed(1)+"deg");
+ fig.style.left=(190+col*900)+"px";fig.style.top=(105+row*245)+"px";fig.style.setProperty("--tilt",(Math.random()*3-1.5).toFixed(1)+"deg");
  const light=document.createElement("i");light.className="memory-light";
  const img=document.createElement("img");img.loading="lazy";img.src=album.src;img.alt=album.title;
  const cap=document.createElement("figcaption");cap.textContent=album.title;
