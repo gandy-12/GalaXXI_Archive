@@ -19,8 +19,7 @@ function makePhoto(album,index){
 }
 function makeNote(note,index){
  const el=document.createElement("article");el.className="memory-note memory-note-"+(colors.includes(note.color)?note.color:"yellow");
- const spots=[{x:205,y:690},{x:655,y:690},{x:1105,y:690},{x:1555,y:690},{x:2005,y:690}];
- const p=spots[index%spots.length];el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",rand(-5,5)+"deg");
+ const p={x:Number(note.position_x??(205+(index%5)*455)),y:Number(note.position_y??690)};el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",Number(note.rotation??rand(-5,5))+"deg");
  const pin=document.createElement("i");pin.className="memory-note-pin";
  const message=document.createElement("div");message.textContent=note.message||"";
  const name=document.createElement("small");name.textContent="— "+(note.name||"Anonymous");
@@ -37,14 +36,16 @@ async function loadPhotos(){
  return shuffle(unique).slice(0,8);
 }
 async function loadNotes(){
- const res=await fetch(API+"/archive_memory_notes?select=id,name,message,color,created_at&status=eq.approved&order=created_at.desc&limit=40",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+ const res=await fetch(API+"/archive_memory_notes?select=id,name,message,color,created_at,position_x,position_y,rotation&status=eq.approved&order=created_at.desc&limit=40",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
  if(!res.ok)throw new Error("Catatan belum dapat dimuat. Pastikan SQL Memory Wall sudah dijalankan.");
  return res.json();
 }
 async function render(){
- canvas.querySelectorAll(".memory-photo,.memory-note").forEach(el=>el.remove());
+ canvas.querySelectorAll(".memory-photo,.memory-note,.memory-ornament").forEach(el=>el.remove());
  const [photos,notes]=await Promise.all([loadPhotos(),loadNotes()]);
  photos.forEach((p,i)=>canvas.appendChild(makePhoto(p,i)));
+ const decorations=[{kind:"crest",label:"GalaXXI",x:410,y:22,scale:1},{kind:"star",label:"✦",x:1220,y:35,scale:1.3},{kind:"orbit",label:"XXI",x:2050,y:18,scale:1}];
+ decorations.forEach(d=>{const el=document.createElement("div");el.className="memory-ornament memory-ornament-"+d.kind;el.style.left=d.x+"px";el.style.top=d.y+"px";el.style.setProperty("--ornament-scale",d.scale);el.textContent=d.label;canvas.appendChild(el);});
  notes.forEach((n,i)=>canvas.appendChild(makeNote(n,i)));
 }
 root.querySelector("[data-memory-prev]").addEventListener("click",()=>viewport.scrollBy({left:-560,behavior:"smooth"}));
