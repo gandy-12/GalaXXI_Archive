@@ -22,14 +22,23 @@ alter table public.archive_memory_notes alter column name drop default;
 alter table public.archive_memory_notes alter column status set default 'approved';
 
 alter table public.archive_memory_notes drop constraint if exists archive_memory_notes_color_check;
+-- Migrasikan warna dan status lama sebelum memasang aturan baru.
+update public.archive_memory_notes
+set color = case color
+  when 'yellow' then 'vanilla'
+  when 'pink' then 'strawberry'
+  when 'blue' then 'sky'
+  when 'green' then 'pistachio'
+  when 'lilac' then 'lavender'
+  else color
+end;
+update public.archive_memory_notes set status='approved' where status <> 'approved';
+
 alter table public.archive_memory_notes add constraint archive_memory_notes_color_check
   check (color in ('vanilla','strawberry','sky','pistachio','lavender','peach'));
 alter table public.archive_memory_notes drop constraint if exists archive_memory_notes_status_check;
 alter table public.archive_memory_notes add constraint archive_memory_notes_status_check
   check (status = 'approved');
-
--- Catatan lama yang sebelumnya menunggu moderasi ikut tampil; admin tetap dapat menghapusnya.
-update public.archive_memory_notes set status='approved' where status in ('pending','rejected');
 
 alter table public.archive_memory_notes enable row level security;
 drop policy if exists "Public can read approved memory notes" on public.archive_memory_notes;
