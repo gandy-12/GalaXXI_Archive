@@ -13,7 +13,8 @@ function renderOrder(order){
 function readControls(){
  current.order=[...$("layoutSortList").children].map(n=>n.dataset.section);
  current.width=$("layoutWidth").value;current.columns=Number($("layoutColumns").value);
- current.featuredAlbum=$("featuredAlbum").value;current.featuredScale=$("featuredScale").value;\n current.sectionWidths={hero:$("widthHero").value,featured:$("widthFeatured").value,stats:$("widthStats").value,albums:$("widthAlbums").value,comments:$("widthComments").value};
+ current.featuredAlbum=$("featuredAlbum").value;current.featuredScale=$("featuredScale").value;
+ current.sectionWidths={hero:$("widthHero").value,featured:$("widthFeatured").value,stats:$("widthStats").value,albums:$("widthAlbums").value,comments:$("widthComments").value};
  current.visible={};
  document.querySelectorAll("[data-visible]").forEach(input=>{if(!input.checked)current.visible[input.dataset.visible]=false;});
 }
@@ -26,7 +27,8 @@ async function load(){
  $("layoutWidth").value=String(current.width||"1400");
  $("layoutColumns").value=String(current.columns||3);
  $("featuredScale").value=current.featuredScale||"normal";
- $("featuredAlbum").value=current.featuredAlbum||"";\n $("widthHero").value=current.sectionWidths?.hero||"";$("widthFeatured").value=current.sectionWidths?.featured||"";$("widthStats").value=current.sectionWidths?.stats||"";$("widthAlbums").value=current.sectionWidths?.albums||"";$("widthComments").value=current.sectionWidths?.comments||"";
+ $("featuredAlbum").value=current.featuredAlbum||"";
+ $("widthHero").value=current.sectionWidths?.hero||"";$("widthFeatured").value=current.sectionWidths?.featured||"";$("widthStats").value=current.sectionWidths?.stats||"";$("widthAlbums").value=current.sectionWidths?.albums||"";$("widthComments").value=current.sectionWidths?.comments||"";
  document.querySelectorAll("[data-visible]").forEach(input=>{input.checked=current.visible[input.dataset.visible]!==false;});
 }
 async function fillAlbums(){
