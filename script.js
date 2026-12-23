@@ -67,13 +67,13 @@ const App = {
         const supabaseKey = "sb_publishable_Y1m4gNHjiiS6SVwBVpfmng_NRA8uO_7";
         try {
             const headers = { apikey: supabaseKey, Authorization: "Bearer " + supabaseKey };
-            const response = await fetch(supabaseUrl + "/archive_albums?select=id,title,category,description,event_date,photo_count,drive_url,cover_url,created_at&is_published=eq.true&order=event_date.desc.nullslast", { headers });
+            const response = await fetch(supabaseUrl + "/archive_albums?select=id,title,category,description,event_date,photo_count,drive_url,cover_url,created_at&is_published=eq.true&order=event_date.desc.nullslast", { headers, signal: AbortSignal.timeout(10000) });
             if (!response.ok) throw new Error(await response.text());
             const rows = await response.json();
             let photosByAlbum = {};
             if (rows.length) {
                 const ids = rows.map(row => row.id).join(",");
-                const photoResponse = await fetch(supabaseUrl + "/archive_album_photos?select=album_id,public_url&album_id=in.(" + encodeURIComponent(ids) + ")&order=created_at.asc", { headers });
+                const photoResponse = await fetch(supabaseUrl + "/archive_album_photos?select=album_id,public_url&album_id=in.(" + encodeURIComponent(ids) + ")&order=created_at.asc", { headers, signal: AbortSignal.timeout(10000) });
                 if (photoResponse.ok) {
                     const photoRows = await photoResponse.json();
                     photoRows.forEach(photo => {
@@ -120,7 +120,7 @@ const App = {
 
     hideLoader() {
         if (!this.dom.loader) return;
-        window.addEventListener("load", () => setTimeout(() => this.dom.loader.classList.add("hide"), 700));
+        setTimeout(() => this.dom.loader.classList.add("hide"), 500);
     },
 
     showToast(message) {
