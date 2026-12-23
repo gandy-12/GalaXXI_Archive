@@ -11,9 +11,9 @@ const shuffle=items=>items.map(x=>({x,k:Math.random()})).sort((a,b)=>a.k-b.k).ma
 function makePhoto(album,index){
  const fig=document.createElement("figure");fig.className="memory-photo";
  const col=index%4,row=Math.floor(index/4);
- fig.style.left=(190+col*900)+"px";fig.style.top=(105+row*245)+"px";fig.style.setProperty("--tilt",(Math.random()*3-1.5).toFixed(1)+"deg");
+ fig.style.left=(190+col*900)+"px";fig.style.top=(105+row*350)+"px";fig.style.setProperty("--tilt",(Math.random()*3-1.5).toFixed(1)+"deg");
  const light=document.createElement("i");light.className="memory-light";
- const img=document.createElement("img");img.loading="lazy";img.src=album.src;img.alt=album.title;
+ const img=document.createElement("img");img.loading="lazy";img.src=album.src;img.alt=album.title;img.addEventListener("load",()=>{const ratio=img.naturalWidth/Math.max(1,img.naturalHeight);const maxW=338,maxH=250;let w=Math.min(maxW,Math.max(188,maxH*ratio));let h=w/ratio;if(h>maxH){h=maxH;w=h*ratio;}fig.style.width=(w+22)+"px";img.style.width=w+"px";img.style.height=h+"px";});
  const cap=document.createElement("figcaption");cap.textContent=album.title;
  fig.append(light,img,cap);img.addEventListener("error",()=>fig.remove());return fig;
 }
@@ -44,7 +44,7 @@ async function render(){
  canvas.querySelectorAll(".memory-photo,.memory-note,.memory-ornament").forEach(el=>el.remove());
  const [photos,notes]=await Promise.all([loadPhotos(),loadNotes()]);
  photos.forEach((p,i)=>canvas.appendChild(makePhoto(p,i)));
- const decorations=[{kind:"crest",label:"GalaXXI",x:520,y:22,scale:1},{kind:"star",label:"✦",x:1640,y:35,scale:1.3},{kind:"orbit",label:"XXI",x:2780,y:18,scale:1}];
+ const decorations=[{kind:"crest",label:"GalaXXI",x:520,y:22,scale:1},{kind:"star",label:"✦",x:1640,y:35,scale:1.3},{kind:"orbit",label:"XXI",x:2780,y:18,scale:1}];\n [{x:760},{x:2050},{x:3500}].forEach(v=>{const vase=document.createElement("div");vase.className="memory-floor-vase";vase.style.left=v.x+"px";canvas.appendChild(vase);});
  decorations.forEach(d=>{const el=document.createElement("div");el.className="memory-ornament memory-ornament-"+d.kind;el.style.left=d.x+"px";el.style.top=d.y+"px";el.style.setProperty("--ornament-scale",d.scale);el.textContent=d.label;canvas.appendChild(el);});
  notes.forEach((n,i)=>canvas.appendChild(makeNote(n,i)));
 }
