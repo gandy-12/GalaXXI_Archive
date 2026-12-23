@@ -29,6 +29,7 @@ function apply(config){
  if(window.galaxxiAppInitialized)setFeatured();
  else window.addEventListener("galaxxi:app-ready",setFeatured,{once:true});
 }
+window.addEventListener("message",event=>{if(event.origin!==location.origin||event.data?.type!=="galaxxi-layout-preview")return;apply(event.data.config||{});});
 document.addEventListener("DOMContentLoaded",async()=>{
  try{
   const response=await fetch(API+"/archive_site_settings?id=eq.homepage&select=config",{headers:{apikey:KEY,Authorization:"Bearer "+KEY},signal:AbortSignal.timeout(7000)});
