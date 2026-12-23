@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
   await Promise.all([load(),fillAlbums()]);
   $("homepagePreview").addEventListener("load",()=>{preview();setPreviewDevice("desktop");});
   document.querySelectorAll("[data-preview-device]").forEach(button=>button.addEventListener("click",()=>setPreviewDevice(button.dataset.previewDevice)));
-  ["layoutWidth","layoutColumns","layoutColumnsTablet","layoutColumnsMobile","featuredAlbum","featuredScale","widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).addEventListener("change",preview));
+  ["layoutWidth","layoutColumns","layoutColumnsTablet","layoutColumnsMobile","featuredAlbum","featuredScale","widthHero","widthFeatured","widthStats","widthAlbums","widthMemorywall","widthComments"].forEach(id=>$(id).addEventListener("change",preview));
   document.querySelectorAll("[data-visible]").forEach(input=>input.addEventListener("change",preview));
   $("layoutSaveButton").addEventListener("click",save);
   $("layoutResetButton").addEventListener("click",reset);
