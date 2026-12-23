@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d27"><title>The Hall of Memories · GalaXXI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="memorywall.css">
+<style>
+body{background:#0b1714}.memory-page-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(18px,5vw,64px);position:relative;z-index:10}.memory-page-nav a{color:#f5eedf;text-decoration:none}.memory-page-nav .back{padding:10px 15px;border:1px solid #ffffff2b;border-radius:999px}.memory-wall-section{width:min(1600px,96%);margin:24px auto 70px}.memory-room{min-height:650px}.memory-canvas{height:1500px}
+</style>
+</head>
+<body>
+<nav class="memory-page-nav"><a href="index.html">← Kembali ke GalaXXI Archive</a><a class="back" href="index.html">Beranda</a></nav>
+<main>
+<section id="memoryWall" class="memory-wall-section">
+<div class="memory-wall-heading"><span class="eyebrow">GalaXXI · Memory Gallery</span><h2>The Hall of Memories</h2><p>Some moments deserve a frame. Some words deserve a place to stay.</p></div>
+<div class="memory-room"><div class="memory-room-top"><span>✦ The memory exhibition · Walk through our stories</span><div class="memory-room-actions"><button type="button" data-memory-prev aria-label="Geser ke kiri">←</button><button type="button" data-memory-next aria-label="Geser ke kanan">→</button></div></div><div class="memory-viewport" aria-label="Dinding galeri kenangan, geser ke kiri atau kanan"><div class="memory-canvas"><div class="memory-wall-label">GalaXXI · A Living Collection</div></div></div><button type="button" class="memory-add-note" data-memory-add>＋ Tinggalkan sticky note</button></div>
+<div class="memory-note-modal" aria-hidden="true"><form class="memory-note-paper" id="memoryNoteForm"><h3>Leave a little memory...</h3><input name="name" maxlength="40" placeholder="Namamu (opsional)" aria-label="Nama pengirim"><textarea name="message" maxlength="3000" required placeholder="Tuliskan kenangan atau pesanmu di sini..."></textarea>
+<div class="memory-color-picker" aria-label="Pilih warna kertas">
+<input type="radio" name="color" id="memory-vanilla" value="vanilla" checked><label for="memory-vanilla" style="background:#f7e7ad" title="Vanilla"></label>
+<input type="radio" name="color" id="memory-strawberry" value="strawberry"><label for="memory-strawberry" style="background:#f5cbd2" title="Strawberry"></label>
+<input type="radio" name="color" id="memory-sky" value="sky"><label for="memory-sky" style="background:#cfe6f4" title="Sky"></label>
+<input type="radio" name="color" id="memory-pistachio" value="pistachio"><label for="memory-pistachio" style="background:#d8e8c5" title="Pistachio"></label>
+<input type="radio" name="color" id="memory-lavender" value="lavender"><label for="memory-lavender" style="background:#ded2f0" title="Lavender"></label>
+<input type="radio" name="color" id="memory-peach" value="peach"><label for="memory-peach" style="background:#f8d7c0" title="Peach"></label>
+</div><div class="memory-form-actions"><button type="button" data-memory-close>Batal</button><button type="submit">Tempelkan</button></div><p class="memory-note-status" aria-live="polite"></p></form></div>
+</section>
+</main>
+<script src="albums.js"></script><script src="memorywall.js"></script>
+</body></html>
