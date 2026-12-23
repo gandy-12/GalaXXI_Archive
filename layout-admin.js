@@ -7,8 +7,9 @@ const $=id=>document.getElementById(id);
 
 function setPreviewDevice(device){
  const frame=$("homepagePreview");if(!frame)return;
- const widths={desktop:"100%",tablet:"768px",mobile:"390px"};
- frame.style.width=widths[device]||"100%";
+ const maxWidths={desktop:"none",tablet:"768px",mobile:"390px"};
+ frame.style.width="100%";
+ frame.style.maxWidth=maxWidths[device]||"none";
  document.querySelectorAll("[data-preview-device]").forEach(button=>button.classList.toggle("active",button.dataset.previewDevice===device));
 }
 
