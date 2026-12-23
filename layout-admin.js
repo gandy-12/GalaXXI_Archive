@@ -11,7 +11,8 @@ function setPreviewDevice(device){
  frame.style.width=widths[device]||"100%";
  document.querySelectorAll("[data-preview-device]").forEach(button=>button.classList.toggle("active",button.dataset.previewDevice===device));
 }
-\nfunction say(message,error=false){const el=$("layoutStatus");if(el){el.textContent=message;el.style.color=error?"#fca5a5":"#c4b5fd";}}
+
+function say(message,error=false){const el=$("layoutStatus");if(el){el.textContent=message;el.style.color=error?"#fca5a5":"#c4b5fd";}}
 function renderOrder(order){
  const list=$("layoutSortList");if(!list)return;
  const nodes=[...list.children];const map=new Map(nodes.map(n=>[n.dataset.section,n]));
@@ -70,7 +71,8 @@ document.addEventListener("DOMContentLoaded",async()=>{
  try{
   if(window.Sortable)sortable=new Sortable($("layoutSortList"),{animation:180,handle:".drag-handle",ghostClass:"sortable-ghost",onEnd:preview});
   await Promise.all([load(),fillAlbums()]);
-  $("homepagePreview").addEventListener("load",()=>{preview();setPreviewDevice("desktop");});\n  document.querySelectorAll("[data-preview-device]").forEach(button=>button.addEventListener("click",()=>setPreviewDevice(button.dataset.previewDevice)));
+  $("homepagePreview").addEventListener("load",()=>{preview();setPreviewDevice("desktop");});
+  document.querySelectorAll("[data-preview-device]").forEach(button=>button.addEventListener("click",()=>setPreviewDevice(button.dataset.previewDevice)));
   ["layoutWidth","layoutColumns","layoutColumnsTablet","layoutColumnsMobile","featuredAlbum","featuredScale","widthHero","widthFeatured","widthStats","widthAlbums","widthComments"].forEach(id=>$(id).addEventListener("change",preview));
   document.querySelectorAll("[data-visible]").forEach(input=>input.addEventListener("change",preview));
   $("layoutSaveButton").addEventListener("click",save);
