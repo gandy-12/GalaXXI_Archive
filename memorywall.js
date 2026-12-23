@@ -19,7 +19,7 @@ function makePhoto(album,index){
 }
 function makeNote(note,index){
  const el=document.createElement("article");el.className="memory-note memory-note-"+(colors.includes(note.color)?note.color:"yellow");
- const spots=[{x:205,y:565},{x:655,y:565},{x:1105,y:565},{x:1555,y:565},{x:2005,y:565}];
+ const spots=[{x:205,y:690},{x:655,y:690},{x:1105,y:690},{x:1555,y:690},{x:2005,y:690}];
  const p=spots[index%spots.length];el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",rand(-5,5)+"deg");
  const pin=document.createElement("i");pin.className="memory-note-pin";
  const message=document.createElement("div");message.textContent=note.message||"";
