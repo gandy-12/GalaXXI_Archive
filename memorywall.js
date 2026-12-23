@@ -19,7 +19,7 @@ function makePhoto(album,index){
 }
 function makeNote(note,index){
  const el=document.createElement("article");el.className="memory-note memory-note-"+(colors.includes(note.color)?note.color:"vanilla");
- const p={x:Number(note.position_x??(260+(index%4)*690)),y:Number(note.position_y??(700+Math.floor(index/4)*260))};el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",Number(note.rotation??rand(-5,5))+"deg");
+ const p={x:Number(note.position_x??(260+(index%4)*690)),y:Number(note.position_y??(420+Math.floor(index/6)*105))};el.style.left=p.x+"px";el.style.top=p.y+"px";el.style.setProperty("--tilt",Number(note.rotation??rand(-5,5))+"deg");
  const pin=document.createElement("i");pin.className="memory-note-pin";
  const message=document.createElement("div");message.textContent=note.message||"";
  const name=document.createElement("small");name.textContent=note.name?"— "+note.name:"";
