@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#020617"><title>Admin Dashboard • GalaXXI Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:dark;--bg:#020617;--panel:rgba(15,23,42,.78);--line:rgba(148,163,184,.17);--muted:#94a3b8;--text:#f8fafc;--blue:#60a5fa;--purple:#a78bfa}
@@ -46,7 +46,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 @media(max-width:650px){.layout-controls .grid{grid-template-columns:1fr 1fr}.layout-preview-stage{height:70vh;min-height:460px}.layout-preview-wrap iframe{min-height:460px}}
 
 
- .memory-position-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}.memory-position-controls label{display:grid;gap:4px;font-size:.72rem;color:#cbd5e1}.memory-position-controls input{width:88px;padding:7px 8px;font-size:.8rem}.memory-position-controls button{align-self:end;padding:8px 11px;font-size:.75rem}
+ .memory-admin-board{position:relative;width:100%;height:360px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#173c32,#102d27);margin:18px 0}.memory-admin-board:after{content:"Geser catatan untuk mengatur posisi";position:absolute;right:14px;bottom:10px;color:#ffffff70;font-size:11px;pointer-events:none}.memory-admin-note{position:absolute;width:120px;min-height:90px;padding:12px 9px 18px;color:#40392e;font:600 15px/1.1 Caveat,cursive;box-shadow:0 5px 14px #0006;cursor:grab;touch-action:none;overflow:hidden}.memory-admin-note:active{cursor:grabbing}.memory-admin-note small{position:absolute;right:6px;bottom:4px;color:#554b3e}.memory-position-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}.memory-position-controls label{display:grid;gap:4px;font-size:.72rem;color:#cbd5e1}.memory-position-controls input{width:88px;padding:7px 8px;font-size:.8rem}.memory-position-controls button{align-self:end;padding:8px 11px;font-size:.75rem}
 </style>
 </head>
 <body><main class="wrap">
@@ -68,7 +68,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 <div class="layout-sort-item" data-section="categories"><span class="drag-handle">⠿</span><strong>Kategori</strong><small>Filter kategori album</small></div>
 <div class="layout-sort-item" data-section="albums"><span class="drag-handle">⠿</span><strong>Galeri album</strong><small>Grid seluruh album</small></div>
 <div class="layout-sort-item" data-section="empty"><span class="drag-handle">⠿</span><strong>Pesan album kosong</strong><small>Pesan saat pencarian tidak menemukan album</small></div>
-<div class="layout-sort-item" data-section="memorywall"><span class="drag-handle">⠿</span><strong>The Hall of Memories</strong><small>Galeri foto dan sticky notes</small></div>
+
 <div class="layout-sort-item" data-section="comments"><span class="drag-handle">⠿</span><strong>Guestbook / Komentar</strong><small>Kolom jejak pengunjung</small></div>
 </div>
 <h3 class="layout-subtitle">Kontrol tampilan</h3>
@@ -85,12 +85,12 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 <div class="field"><label for="widthFeatured">Featured Album</label><select id="widthFeatured"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
 <div class="field"><label for="widthStats">Statistik</label><select id="widthStats"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
 <div class="field"><label for="widthAlbums">Galeri album</label><select id="widthAlbums"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
-<div class="field"><label for="widthMemorywall">The Hall of Memories</label><select id="widthMemorywall"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
+
 <div class="field"><label for="widthComments">Guestbook</label><select id="widthComments"><option value="">Ikuti lebar halaman</option><option value="75%">75% · Ramping</option><option value="85%">85% · Sedang</option><option value="100%">100% · Penuh</option></select></div>
 </div>
 <h3 class="layout-subtitle">Tampilkan bagian</h3>
 <div id="layoutVisibility" class="layout-visibility">
-<label><input type="checkbox" data-visible="hero" checked> Hero</label><label><input type="checkbox" data-visible="featured" checked> Featured Album</label><label><input type="checkbox" data-visible="title" checked> Judul koleksi</label><label><input type="checkbox" data-visible="search" checked> Pencarian</label><label><input type="checkbox" data-visible="stats" checked> Statistik</label><label><input type="checkbox" data-visible="categories" checked> Kategori</label><label><input type="checkbox" data-visible="albums" checked> Galeri album</label><label><input type="checkbox" data-visible="empty" checked> Pesan album kosong</label><label><input type="checkbox" data-visible="memorywall" checked> The Hall of Memories</label><label><input type="checkbox" data-visible="comments" checked> Guestbook</label>
+<label><input type="checkbox" data-visible="hero" checked> Hero</label><label><input type="checkbox" data-visible="featured" checked> Featured Album</label><label><input type="checkbox" data-visible="title" checked> Judul koleksi</label><label><input type="checkbox" data-visible="search" checked> Pencarian</label><label><input type="checkbox" data-visible="stats" checked> Statistik</label><label><input type="checkbox" data-visible="categories" checked> Kategori</label><label><input type="checkbox" data-visible="albums" checked> Galeri album</label><label><input type="checkbox" data-visible="empty" checked> Pesan album kosong</label><label><input type="checkbox" data-visible="comments" checked> Guestbook</label>
 </div>
 <div class="actions"><button id="layoutSaveButton" type="button">Simpan tampilan</button><button id="layoutResetButton" type="button" class="secondary">Pulihkan default</button></div>
 <div id="layoutStatus" class="status" role="status"></div>
@@ -104,7 +104,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 </aside>
 </div>
 </section>
-<section class="panel" id="memoryModerationPanel"><div class="headrow"><div><h2>Memory Wall · Moderasi catatan</h2><p class="muted">Tinjau catatan pengunjung sebelum muncul di galeri.</p></div><button type="button" id="memoryRefresh" class="secondary">Muat ulang</button></div><div id="memoryAdminList" class="album-list">Memuat catatan...</div><div id="memoryAdminStatus" class="status" role="status"></div></section>
+<section class="panel" id="memoryModerationPanel"><div class="headrow"><div><h2>The Hall of Memories · Kurasi sticky notes</h2><p class="muted">Geser sticky notes pada papan pratinjau untuk mengatur posisi. Catatan baru langsung tampil; admin dapat menghapus yang tidak layak.</p></div><button type="button" id="memoryRefresh" class="secondary">Muat ulang</button></div><div id="memoryAdminBoard" class="memory-admin-board" aria-label="Papan untuk mengatur posisi sticky notes"></div><div id="memoryAdminList" class="album-list">Memuat catatan...</div><div id="memoryAdminStatus" class="status" role="status"></div></section>
 <section class="panel"><div class="headrow"><h2 id="formHeading">Buat album baru</h2><button id="logoutButton" class="secondary" type="button">Keluar</button></div>
 <form id="albumForm" class="grid">
 <div class="field"><label for="title">Nama album *</label><input id="title" maxlength="120" required placeholder="Contoh: Class Meeting 2026"></div>
