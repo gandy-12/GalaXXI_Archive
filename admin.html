@@ -22,8 +22,8 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 .layout-preview-column{position:sticky;top:14px;min-width:0}
 .layout-preview-wrap{margin:0;overflow:hidden}
 .layout-preview-head{align-items:center;flex-wrap:wrap}
-.layout-preview-stage{height:calc(100vh - 270px);min-height:440px;max-height:820px;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px;background:#030817}
-.layout-preview-wrap iframe{height:100%;min-height:440px;width:100%;max-width:none;flex:0 0 auto;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:width .2s ease}
+.layout-preview-stage{height:calc(100vh - 270px);min-height:440px;max-height:820px;overflow-y:auto;overflow-x:hidden;display:flex;justify-content:center;align-items:flex-start;padding:12px;background:#030817;width:100%;min-width:0}
+.layout-preview-wrap iframe{display:block;height:100%;min-height:440px;width:100%;max-width:100%;min-width:0;flex:0 1 100%;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:max-width .2s ease}
 .device-switch{display:flex;gap:5px;flex-wrap:wrap}
 .device-button{padding:8px 10px;border-radius:9px;font-size:.72rem;background:rgba(148,163,184,.12);border:1px solid var(--line)}
 .device-button.active{background:rgba(99,102,241,.25);border-color:#818cf8;color:#e0e7ff}
