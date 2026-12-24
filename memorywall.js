@@ -19,15 +19,29 @@
 
   function loadPhotos() {
     const photos = [];
-    const sourceAlbums = Array.isArray(window.albums) ? window.albums : [];
+    const albumData = (typeof albums !== "undefined" && Array.isArray(albums))
+      ? albums
+      : (Array.isArray(window.albums) ? window.albums : []);
+    const sourceAlbums = albumData;
 
     sourceAlbums.forEach((album) => {
       const coverList = Array.isArray(album.covers) ? album.covers : [];
       const sources = [...new Set([album.cover, ...coverList].filter(Boolean))];
 
       sources.forEach((src) => {
-        if (/(?:^|\\/)\\.JPG$/i.test(src) || /(?:^|\\/)undefined$/i.test(src)) return;
-        photos.push({ src: new URL(src, document.baseURI).href, title: album.title || "GalaXXI" });
+        // Abaikan placeholder lama seperti ".JPG" dan path kosong/tidak valid.
+        const cleanSrc = String(src || "").trim();
+        const fileName = cleanSrc.split(/[?#]/, 1)[0].split("/").pop().toLowerCase();
+        if (!cleanSrc || fileName === ".jpg" || fileName === "undefined") return;
+
+        try {
+          photos.push({
+            src: new URL(cleanSrc, document.baseURI).href,
+            title: album.title || "GalaXXI"
+          });
+        } catch (error) {
+          console.warn("Sumber foto Memory Wall tidak valid:", cleanSrc, error);
+        }
       });
     });
 
@@ -146,8 +160,12 @@
     const response = await fetch(API + "/archive_memory_notes?select=id,name,message,color,created_at,position_x,position_y,rotation&status=eq.approved&order=created_at.desc&limit=40", {
       headers: { apikey: KEY, Authorization: "Bearer " + KEY }
     });
-    if (!response.ok) throw new Error("Catatan belum dapat dimuat. Periksa tabel Memory Wall di Supabase.");
-    return response.json();
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      throw new Error("Supabase menolak pemuatan catatan (" + response.status + "). " + detail.slice(0, 180));
+    }
+    const rows = await response.json();
+    return Array.isArray(rows) ? rows : [];
   }
 
   async function render() {
@@ -164,7 +182,7 @@
       console.warn(error);
       const warning = document.createElement("div");
       warning.className = "memory-load-warning";
-      warning.textContent = "Catatan belum dapat dimuat. Galeri foto tetap tersedia.";
+      warning.textContent = "Catatan belum dapat dimuat dari Supabase. Galeri foto tetap tersedia.";
       canvas.appendChild(warning);
     }
   }
@@ -226,7 +244,10 @@
           position_y: chosen.y + rand(-55, 55)
         })
       });
-      if (!response.ok) throw new Error("Catatan gagal dikirim. Periksa pengaturan database.");
+      if (!response.ok) {
+        const detail = await response.text().catch(() => "");
+        throw new Error("Catatan gagal dikirim (" + response.status + "). " + detail.slice(0, 180));
+      }
       form.reset();
       status.textContent = "Catatanmu sudah terpajang di dinding. Terima kasih! ✨";
       await render();
