@@ -51,7 +51,7 @@
     });
 
     const unique = [...new Map(photos.map((photo) => [photo.src, photo])).values()];
-    return shuffle(unique).slice(0, 14);
+    return unique.slice(0, 14);
   }
 
   // Dua baris dengan tujuh lajur menjaga foto tetap di dalam dinding.
@@ -60,7 +60,7 @@
   function createPhotoPositions(count) {
     const columns = 7;
     const laneWidth = 585;
-    const rowTops = [220, 440];
+    const rowTops = [190, 520];
     const positions = [];
     for (let i = 0; i < count; i++) {
       const column = i % columns;
@@ -128,7 +128,7 @@
     const x = Number(note.position_x ?? (360 + (index % 6) * 620));
     const y = Number(note.position_y ?? (340 + Math.floor(index / 6) * 130));
     el.style.left = x + "px";
-    el.style.top = Math.max(25, Math.min(500, y)) + "px";
+    el.style.top = Math.max(25, Math.min(760, y)) + "px";
     el.style.setProperty("--tilt", Number(note.rotation ?? rand(-5, 5)) + "deg");
     if (note.created_at && Date.now() - new Date(note.created_at).getTime() < 12000) el.classList.add("memory-note-pinned");
 
@@ -272,7 +272,7 @@
     const rect = canvas.getBoundingClientRect();
     const x = Math.round(event.clientX - rect.left);
     const y = Math.round(event.clientY - rect.top);
-    if (y < 25 || y > 500 || x < 0 || x > 4000) {
+    if (y < 25 || y > 760 || x < 0 || x > 4000) {
       status.textContent = "Pilih area dinding merah, bukan area lantai.";
       return;
     }
@@ -358,7 +358,7 @@
         body: JSON.stringify({
           name, message, color, status: "approved",
           position_x: Math.max(0, Math.min(4000, selectedWallPosition.x)),
-          position_y: Math.max(25, Math.min(500, selectedWallPosition.y))
+          position_y: Math.max(25, Math.min(760, selectedWallPosition.y))
         })
       });
       if (!response.ok) {
