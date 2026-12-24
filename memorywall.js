@@ -199,17 +199,28 @@
 
   root.querySelector("[data-memory-prev]").addEventListener("click", () => viewport.scrollBy({ left: -560, behavior: "smooth" }));
   root.querySelector("[data-memory-next]").addEventListener("click", () => viewport.scrollBy({ left: 560, behavior: "smooth" }));
-  root.querySelector("[data-memory-add]").addEventListener("click", () => {
+  const addNoteButton = root.querySelector("[data-memory-add]");
+
+  addNoteButton.addEventListener("click", () => {
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    setTimeout(() => form.elements.name.focus(), 250);
+    window.setTimeout(() => form.elements.name.focus(), 250);
   });
 
   function closeModal() {
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     status.textContent = "";
+    addNoteButton.focus();
   }
+
+  // Keyboard users can dismiss the dialog without needing the mouse.
+  modal.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("open")) {
+      event.preventDefault();
+      closeModal();
+    }
+  });
 
   root.querySelectorAll("[data-memory-close]").forEach((button) => button.addEventListener("click", closeModal));
   modal.addEventListener("click", (event) => {
