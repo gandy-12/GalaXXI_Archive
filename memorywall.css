@@ -188,3 +188,17 @@
 .memory-admin-photo-slot:before{content:"▧";font-size:25px;line-height:1;color:#ffffffa8}
 .memory-admin-note{z-index:4;width:120px;min-height:90px}
 @media(max-width:650px){.memory-admin-board{height:390px!important;min-height:390px}}
+
+
+/* Visibility correction: show the full facade, trim and timber floor */
+.memory-room{height:auto!important;min-height:0!important;max-height:none!important;display:flex;flex-direction:column;overflow:visible!important}
+.memory-viewport{height:1080px!important;min-height:1080px!important;max-height:none!important;flex:none!important;overflow-x:auto!important;overflow-y:hidden!important}
+.memory-canvas{height:1080px!important;min-height:1080px!important;width:4200px!important;min-width:4200px!important;overflow:hidden!important}
+.memory-canvas:before{bottom:150px!important;height:74px!important;z-index:3!important}
+.memory-canvas:after{height:150px!important;z-index:4!important}
+.memory-photo{z-index:6!important;box-sizing:content-box}
+.memory-photo img{display:block!important;width:auto!important;height:auto!important;max-width:338px!important;max-height:250px!important;object-fit:contain!important}
+.memory-note{z-index:7!important}
+.memory-floor-vase{z-index:6!important}
+.memory-load-warning{position:absolute;top:20px;right:25px;z-index:10;padding:8px 12px;background:#261713;color:#fff0d8;border-radius:8px;font:12px 'Plus Jakarta Sans',sans-serif}
+@media(max-width:650px){.memory-viewport{height:900px!important;min-height:900px!important}.memory-canvas{height:900px!important;min-height:900px!important;width:3000px!important;min-width:3000px!important}.memory-canvas:before{bottom:120px!important;height:56px!important}.memory-canvas:after{height:120px!important}}
