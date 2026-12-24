@@ -295,14 +295,19 @@
   root.querySelector("[data-memory-next]").addEventListener("click", () => viewport.scrollBy({ left: 560, behavior: "smooth" }));
   const addNoteButton = root.querySelector("[data-memory-add]");
 
-  addNoteButton.addEventListener("click", () => {
+  function openNoteForm() {
     selectedWallPosition = null;
     if (placementPreview) placementPreview.remove();
     placementPreview = null;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    status.textContent = "Isi pesan, lalu klik titik pada papan untuk memilih tempat kertas.";
+    status.textContent = "Isi pesan, lalu pilih titik penempelan pada dinding.";
     window.setTimeout(() => form.elements.name.focus(), 250);
+  }
+  if (addNoteButton) addNoteButton.addEventListener("click", openNoteForm);
+  canvas.addEventListener("click", event => {
+    if (isPickingPosition || event.target.closest(".memory-note")) return;
+    openNoteForm();
   });
 
   function updatePlacementPreview() {
@@ -341,8 +346,8 @@
       return;
     }
     const rect = canvas.getBoundingClientRect();
-    const x = Math.round(event.clientX - rect.left);
-    const y = Math.round(event.clientY - rect.top);
+    const x = Math.round((event.clientX - rect.left) * canvas.offsetWidth / rect.width);
+    const y = Math.round((event.clientY - rect.top) * canvas.offsetHeight / rect.height);
     if (y < 25 || y > 760 || x < 0 || x > 4000) {
       status.textContent = "Pilih area dinding merah, bukan area lantai.";
       return;
@@ -363,7 +368,7 @@
     placementPreview = null;
     selectedWallPosition = null;
     isPickingPosition = false;
-    addNoteButton.focus();
+    if (addNoteButton) addNoteButton.focus();
   }
 
   // Keyboard users can dismiss the dialog without needing the mouse.
