@@ -60,3 +60,24 @@ with check (exists (select 1 from public.archive_admins a where a.user_id=auth.u
 grant select, insert on public.archive_memory_notes to anon, authenticated;
 grant update, delete on public.archive_memory_notes to authenticated;
 grant usage, select on sequence public.archive_memory_notes_id_seq to anon, authenticated;
+
+-- Batasi koordinat agar catatan publik tidak dapat dipindahkan ke luar area dinding.
+update public.archive_memory_notes
+set position_x = case when position_x is null then null else greatest(0, least(4000, position_x)) end,
+    position_y = case when position_y is null then null else greatest(25, least(500, position_y)) end,
+    rotation = case when rotation is null then null else greatest(-10, least(10, rotation)) end;
+
+alter table public.archive_memory_notes drop constraint if exists archive_memory_notes_position_x_check;
+alter table public.archive_memory_notes add constraint archive_memory_notes_position_x_check
+  check (position_x is null or position_x between 0 and 4000);
+alter table public.archive_memory_notes drop constraint if exists archive_memory_notes_position_y_check;
+alter table public.archive_memory_notes add constraint archive_memory_notes_position_y_check
+  check (position_y is null or position_y between 25 and 500);
+alter table public.archive_memory_notes drop constraint if exists archive_memory_notes_rotation_check;
+alter table public.archive_memory_notes add constraint archive_memory_notes_rotation_check
+  check (rotation is null or rotation between -10 and 10);
+
+-- Pengunjung hanya boleh mengisi kolom yang dipakai formulir publik.
+revoke insert on public.archive_memory_notes from anon, authenticated;
+grant insert (name, message, color, status, position_x, position_y)
+  on public.archive_memory_notes to anon, authenticated;
