@@ -14,6 +14,7 @@
   const colors = ["vanilla", "strawberry", "sky", "pistachio", "lavender", "peach"];
   let activePhotoPositions = [];
   let selectedWallPosition = null;
+  let isPickingPosition = false;
   let placementPreview = null;
   let photoPositionMap = new Map();
 
@@ -250,8 +251,20 @@
   Array.from(form.querySelectorAll('input[name="color"]')).forEach(input => input.addEventListener("change", updatePlacementPreview));
   form.elements.message.addEventListener("input", updatePlacementPreview);
 
+  const pickPositionButton = form.querySelector("[data-memory-pick]");
+  if (pickPositionButton) pickPositionButton.addEventListener("click", () => {
+    if (!form.elements.message.value.trim()) {
+      status.textContent = "Tulis pesan terlebih dahulu sebelum memilih posisi.";
+      return;
+    }
+    isPickingPosition = true;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    status.textContent = "Klik titik yang kamu inginkan pada dinding.";
+  });
+
   canvas.addEventListener("click", event => {
-    if (!modal.classList.contains("open")) return;
+    if (!isPickingPosition) return;
     if (!form.elements.message.value.trim()) {
       status.textContent = "Tulis pesan terlebih dahulu, lalu pilih tempatnya di papan.";
       return;
@@ -264,6 +277,9 @@
       return;
     }
     selectedWallPosition = { x, y };
+    isPickingPosition = false;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
     updatePlacementPreview();
     status.textContent = "Titik dipilih (" + x + ", " + y + "). Tekan Tempelkan untuk menerbitkan.";
   });
@@ -275,6 +291,7 @@
     if (placementPreview) placementPreview.remove();
     placementPreview = null;
     selectedWallPosition = null;
+    isPickingPosition = false;
     addNoteButton.focus();
   }
 
