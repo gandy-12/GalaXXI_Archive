@@ -48,11 +48,11 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 
  .memory-admin-board{position:relative;width:100%;height:360px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#173c32,#102d27);margin:18px 0}.memory-admin-board:after{content:"Geser catatan untuk mengatur posisi";position:absolute;right:14px;bottom:10px;color:#ffffff70;font-size:11px;pointer-events:none}.memory-admin-note{position:absolute;width:120px;min-height:90px;padding:12px 9px 18px;color:#40392e;font:600 15px/1.1 Caveat,cursive;box-shadow:0 5px 14px #0006;cursor:grab;touch-action:none;overflow:hidden}.memory-admin-note:active{cursor:grabbing}.memory-admin-note small{position:absolute;right:6px;bottom:4px;color:#554b3e}.memory-position-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}.memory-position-controls label{display:grid;gap:4px;font-size:.72rem;color:#cbd5e1}.memory-position-controls input{width:88px;padding:7px 8px;font-size:.8rem}.memory-position-controls button{align-self:end;padding:8px 11px;font-size:.75rem}
 
-/* Memory Wall editor: panoramic room preview matching the public desktop wall */
+/* Memory Wall editor: taller preview so notes are easier to inspect and arrange */
 #memoryModerationPanel{width:100%;max-width:none}
 .memory-admin-board{
- width:100%;height:auto!important;min-height:0!important;aspect-ratio:3.89/1;
- max-height:460px;min-height:280px;overflow:hidden;border:1px solid #b99a70;
+ width:100%;height:auto!important;aspect-ratio:3.2/1;
+ min-height:380px;max-height:620px;overflow:hidden;border:1px solid #b99a70;
  border-radius:12px;background-color:#74151e;
  background-image:
  radial-gradient(ellipse 5px 9px at 50% 23%,rgba(247,207,177,.24) 0 42%,transparent 53%),
@@ -82,7 +82,7 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
  border:1px solid #d9c18d;border-radius:12px 12px 28px 28px;background:linear-gradient(145deg,#e0c995,#8b7047);
  color:#18372d;font:700 clamp(10px,1vw,17px) Georgia,serif;box-shadow:0 7px 16px #0008;pointer-events:none}
 .memory-admin-ornament:nth-last-child(2){border:0;background:transparent;color:#f0dcae;font-size:30px}
-@media(max-width:900px){.memory-admin-board{aspect-ratio:2.2/1;min-height:240px}.memory-admin-photo-slot{width:13%;height:27%}.memory-admin-note{width:15%;min-height:58px}}
+@media(max-width:900px){.memory-admin-board{aspect-ratio:1.6/1;min-height:500px;max-height:none}.memory-admin-photo-slot{width:13%;height:27%}.memory-admin-note{width:15%;min-height:58px}}
 
 
 /* Keep the admin document scrollable on desktop and mobile. */
