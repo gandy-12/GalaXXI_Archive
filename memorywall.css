@@ -792,3 +792,9 @@
   .memory-viewport { flex: 0 0 1080px !important; height: 1080px !important; min-height: 1080px !important; overflow-x: auto !important; overflow-y: hidden !important; }
   .memory-canvas { height: 1080px !important; min-height: 1080px !important; }
 }
+
+.memory-placement-instruction{margin:10px 0;color:#665b48;font:12px/1.5 'Plus Jakarta Sans',sans-serif}
+.memory-note-preview{z-index:30!important;pointer-events:none;opacity:.82;outline:2px dashed #4c765e;outline-offset:4px;overflow:hidden}
+.memory-note-pinned{animation:memory-paper-pin .72s cubic-bezier(.18,.8,.25,1) both;transform-origin:50% 12%}
+@keyframes memory-paper-pin{0%{opacity:0;transform:translateY(-95px) rotate(-12deg) scale(1.12);filter:blur(2px)}48%{opacity:1;transform:translateY(8px) rotate(4deg) scale(.97);filter:blur(0)}68%{transform:translateY(-3px) rotate(-2deg) scale(1.02)}84%{transform:translateY(1px) rotate(1deg) scale(1)}100%{opacity:1;transform:translateY(0) rotate(var(--tilt,1deg)) scale(1);filter:none}}
+@media(prefers-reduced-motion:reduce){.memory-note-pinned{animation:none}}
