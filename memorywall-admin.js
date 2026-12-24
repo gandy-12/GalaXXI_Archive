@@ -16,7 +16,7 @@ function renderBoard(notes){
  // Samakan posisi placeholder foto dengan algoritma di halaman publik.
  const photoSlots=Array.from({length:14},(_,i)=>({
   x:Math.max(55,Math.min(4200-405,70+(i%7)*585+Math.round(Math.random()*48-24))),
-  y:i<7?220:470
+  y:i<7?220:440
  }));
  photoSlots.forEach((p,i)=>{
   const slot=document.createElement("div");
