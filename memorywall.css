@@ -245,9 +245,8 @@
 }
 
 
-/* 2026 Hall polish: one-screen desktop composition, fine batik, no page scrollbar */
+/* Desktop Hall styling without locking the document scroll. */
 @media (min-width: 900px){
- html,body{height:100%;overflow:hidden!important}
  body{background:#100b0d!important}
  .memory-page-nav{height:48px;padding:7px 28px!important}
  .memory-wall-section{width:100%!important;max-width:none!important;margin:0!important;padding:4px 28px 10px!important}
@@ -269,13 +268,3 @@
   radial-gradient(circle at 50% 50%,rgba(247,207,177,.28) 0 1.5px,transparent 2.5px)!important}
 }
 
-
-/* Restore normal page scrolling; keep the gallery itself horizontally scrollable. */
-@media (min-width: 900px){
-  html, body{
-    height:auto!important;
-    min-height:100%!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-  }
-}
