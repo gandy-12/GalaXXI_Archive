@@ -16,7 +16,7 @@ function renderBoard(notes){
  // Samakan posisi placeholder foto dengan algoritma di halaman publik.
  const photoSlots=Array.from({length:14},(_,i)=>({
   x:Math.max(55,Math.min(4200-405,70+(i%7)*585+Math.round(Math.random()*48-24))),
-  y:i<7?220:500
+  y:i<7?220:470
  }));
  photoSlots.forEach((p,i)=>{
   const slot=document.createElement("div");
@@ -37,7 +37,7 @@ function renderBoard(notes){
   const el=document.createElement("div");el.className="memory-admin-note";
   el.style.background=colors[note.color]||colors.vanilla;
   const x=Number(note.position_x??(420+(i%6)*620)),y=Number(note.position_y??(340+Math.floor(i/6)*130));
-  el.style.left=(x/4200*100)+"%";el.style.top=(Math.max(0,Math.min(850,y))/1080*100)+"%";
+  el.style.left=(x/4200*100)+"%";el.style.top=(Math.max(25,Math.min(500,y))/1080*100)+"%";
   el.style.transform="rotate("+Number(note.rotation||0)+"deg)";
   const message=document.createElement("span");message.textContent=note.message;
   el.append(message);
@@ -55,8 +55,8 @@ function renderBoard(notes){
    if(!dragging)return;
    const rect=board.getBoundingClientRect();
    if(!rect.width||!rect.height)return;
-   el.style.left=Math.max(0,Math.min(96,left+(e.clientX-startX)/rect.width*100))+"%";
-   el.style.top=Math.max(0,Math.min(78,top+(e.clientY-startY)/rect.height*100))+"%";
+   el.style.left=Math.max(0,Math.min(84,left+(e.clientX-startX)/rect.width*100))+"%";
+   el.style.top=Math.max(0,Math.min(46.3,top+(e.clientY-startY)/rect.height*100))+"%";
   });
   const finishDrag=async()=>{
    if(!dragging)return;
