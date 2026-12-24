@@ -13,16 +13,12 @@ async function savePosition(id,x,y){
 }
 function renderBoard(notes){
  board.replaceChildren();
- const reserved=[{x:520,y:30,w:260,h:220},{x:1640,y:20,w:230,h:210},{x:2780,y:20,w:240,h:220}];
- const placed=[];
- for(let i=0;i<14;i++){
-  let p={x:180,y:120};
-  for(let attempt=0;attempt<180;attempt++){
-   const c={x:100+Math.random()*3720,y:90+Math.random()*560,w:390,h:330};
-   const hit=[...placed,...reserved].some(q=>c.x<q.x+q.w+45&&c.x+c.w+45>q.x&&c.y<q.y+q.h+35&&c.y+c.h+35>q.y);
-   if(!hit){p=c;break;}
-  }
-  placed.push(p);
+ // Samakan posisi placeholder foto dengan algoritma di halaman publik.
+ const photoSlots=Array.from({length:14},(_,i)=>({
+  x:Math.max(55,Math.min(4200-405,70+(i%7)*585+Math.round(Math.random()*48-24))),
+  y:i<7?220:500
+ }));
+ photoSlots.forEach((p,i)=>{
   const slot=document.createElement("div");
   slot.className="memory-admin-photo-slot";
   slot.style.left=(p.x/4200*100)+"%";
