@@ -49,25 +49,26 @@
     return shuffle(unique).slice(0, 14);
   }
 
-  const photoPositions = (() => {
-    const reserved = [{x:520,y:30,w:260,h:220},{x:1640,y:20,w:230,h:210},{x:2780,y:20,w:240,h:220}];
-    const placed = [];
-    for (let i = 0; i < 14; i++) {
-      let point = {x:180,y:120};
-      for (let attempt = 0; attempt < 180; attempt++) {
-        const candidate = {x:rand(100,3820),y:rand(90,650),w:390,h:330};
-        const overlaps = [...placed,...reserved].some(p =>
-          candidate.x < p.x+p.w+45 && candidate.x+candidate.w+45 > p.x &&
-          candidate.y < p.y+p.h+35 && candidate.y+candidate.h+35 > p.y
-        );
-        if (!overlaps) { point = candidate; break; }
-      }
-      placed.push(point);
+  // Dua baris dengan tujuh lajur menjaga foto tetap di dalam dinding.
+  // Jarak vertikal disesuaikan agar baris bawah tidak masuk ke area lantai,
+  // termasuk pada kanvas mobile yang lebih pendek.
+  function createPhotoPositions(count) {
+    const columns = 7;
+    const laneWidth = 585;
+    const rowTops = [220, 500];
+    const positions = [];
+    for (let i = 0; i < count; i++) {
+      const column = i % columns;
+      const row = Math.floor(i / columns);
+      positions.push({
+        x: Math.max(55, Math.min(4200 - 405, 70 + column * laneWidth + rand(-24, 24))),
+        y: rowTops[row] ?? 500
+      });
     }
-    return placed;
-  })();
+    return positions;
+  }
 
-  function makePhoto(album, index) {
+  function makePhoto(album, index, point) {
     const frame = document.createElement("figure");
     frame.className = "memory-photo";
     const img = document.createElement("img");
@@ -110,7 +111,6 @@
 
     frame.append(img, caption);
 
-    const point = photoPositions[index] || { x: 180 + index * 270, y: 120 + (index % 3) * 190 };
     frame.style.left = point.x + "px";
     frame.style.top = point.y + "px";
     frame.style.setProperty("--tilt", rand(-7, 7) + "deg");
@@ -181,7 +181,8 @@
     canvas.querySelectorAll(".memory-photo,.memory-note,.memory-ornament,.memory-floor-vase").forEach((item) => item.remove());
 
     const photos = loadPhotos();
-    photos.forEach((photo, index) => canvas.appendChild(makePhoto(photo, index)));
+    const photoPositions = createPhotoPositions(photos.length);
+    photos.forEach((photo, index) => canvas.appendChild(makePhoto(photo, index, photoPositions[index])));
     addRoomDecor();
 
     try {
