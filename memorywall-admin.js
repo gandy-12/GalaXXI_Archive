@@ -55,7 +55,7 @@ function renderBoard(notes){
    if(!dragging)return;
    const rect=board.getBoundingClientRect();
    if(!rect.width||!rect.height)return;
-   el.style.left=Math.max(0,Math.min(84,left+(e.clientX-startX)/rect.width*100))+"%";
+   el.style.left=Math.max(0,Math.min(90,left+(e.clientX-startX)/rect.width*100))+"%";
    el.style.top=Math.max(0,Math.min(46.3,top+(e.clientY-startY)/rect.height*100))+"%";
   });
   const finishDrag=async()=>{
