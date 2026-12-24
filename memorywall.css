@@ -330,3 +330,23 @@
     margin: 12px auto !important;
   }
 }
+
+
+/* Stage 1: keep the frame visible when its image cannot be loaded. */
+.memory-photo-unavailable {
+  background: linear-gradient(145deg, #f1eadb, #d8cfbb);
+}
+.memory-photo-fallback {
+  width: min(338px, 100%);
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(135deg, #e7decc 0 12px, #ddd2bd 12px 24px);
+  color: #665744;
+  border: 1px dashed #9b896c;
+  font: 700 11px/1.5 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: .12em;
+  text-align: center;
+}
