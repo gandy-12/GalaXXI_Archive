@@ -17,34 +17,19 @@
   const shuffle = (items) => items.map((item) => ({ item, sort: Math.random() }))
     .sort((a, b) => a.sort - b.sort).map((entry) => entry.item);
 
-  async function loadPhotos() {
+  function loadPhotos() {
     const photos = [];
+    const sourceAlbums = Array.isArray(window.albums) ? window.albums : [];
 
-    // Legacy albums are the primary source. Ignore only empty placeholder paths.
-    (Array.isArray(window.albums) ? window.albums : []).forEach((album) => {
-      const sources = [...new Set([album.cover, ...(album.covers || [])].filter(Boolean))];
+    sourceAlbums.forEach((album) => {
+      const coverList = Array.isArray(album.covers) ? album.covers : [];
+      const sources = [...new Set([album.cover, ...coverList].filter(Boolean))];
+
       sources.forEach((src) => {
-        if (!src || /(?:^|\/)\.JPG$/i.test(src) || /(?:^|\/)undefined$/i.test(src)) return;
-        photos.push({ src, title: album.title || "GalaXXI" });
+        if (/(?:^|\\/)\\.JPG$/i.test(src) || /(?:^|\\/)undefined$/i.test(src)) return;
+        photos.push({ src: new URL(src, document.baseURI).href, title: album.title || "GalaXXI" });
       });
     });
-
-    // Add published Supabase albums if available. A failure here must not hide legacy photos.
-    try {
-      const response = await fetch(API + "/archive_albums?select=id,title,cover_url,is_published&is_published=eq.true", {
-        headers: { apikey: KEY, Authorization: "Bearer " + KEY }
-      });
-      if (response.ok) {
-        const albums = await response.json();
-        albums.forEach((album) => {
-          if (album.cover_url && !/(?:^|\/)\.JPG$/i.test(album.cover_url)) {
-            photos.push({ src: album.cover_url, title: album.title || "GalaXXI" });
-          }
-        });
-      }
-    } catch (error) {
-      console.info("Memory Wall: memakai foto arsip lokal.", error);
-    }
 
     const unique = [...new Map(photos.map((photo) => [photo.src, photo])).values()];
     return shuffle(unique).slice(0, 14);
@@ -155,7 +140,7 @@
   async function render() {
     canvas.querySelectorAll(".memory-photo,.memory-note,.memory-ornament,.memory-floor-vase").forEach((item) => item.remove());
 
-    const photos = await loadPhotos();
+    const photos = loadPhotos();
     photos.forEach((photo, index) => canvas.appendChild(makePhoto(photo, index)));
     addRoomDecor();
 
