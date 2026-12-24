@@ -47,6 +47,43 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 
 
  .memory-admin-board{position:relative;width:100%;height:360px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#173c32,#102d27);margin:18px 0}.memory-admin-board:after{content:"Geser catatan untuk mengatur posisi";position:absolute;right:14px;bottom:10px;color:#ffffff70;font-size:11px;pointer-events:none}.memory-admin-note{position:absolute;width:120px;min-height:90px;padding:12px 9px 18px;color:#40392e;font:600 15px/1.1 Caveat,cursive;box-shadow:0 5px 14px #0006;cursor:grab;touch-action:none;overflow:hidden}.memory-admin-note:active{cursor:grabbing}.memory-admin-note small{position:absolute;right:6px;bottom:4px;color:#554b3e}.memory-position-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}.memory-position-controls label{display:grid;gap:4px;font-size:.72rem;color:#cbd5e1}.memory-position-controls input{width:88px;padding:7px 8px;font-size:.8rem}.memory-position-controls button{align-self:end;padding:8px 11px;font-size:.75rem}
+
+/* Memory Wall editor: panoramic room preview matching the public desktop wall */
+#memoryModerationPanel{width:100%;max-width:none}
+.memory-admin-board{
+ width:100%;height:auto!important;min-height:0!important;aspect-ratio:3.89/1;
+ max-height:460px;min-height:280px;overflow:hidden;border:1px solid #b99a70;
+ border-radius:12px;background-color:#74151e;
+ background-image:
+ radial-gradient(ellipse 5px 9px at 50% 23%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+ radial-gradient(ellipse 5px 9px at 50% 77%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+ radial-gradient(ellipse 9px 5px at 23% 50%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+ radial-gradient(ellipse 9px 5px at 77% 50%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+ radial-gradient(circle at 50% 50%,rgba(247,207,177,.28) 0 1.5px,transparent 2.5px);
+ background-size:36px 36px;box-shadow:inset 0 0 50px #21070b88,0 10px 30px #0004
+}
+.memory-admin-board:before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:13.9%;height:6.85%;
+ background:linear-gradient(180deg,#fffdf6,#e9dfcf 16%,#fbf5e9 52%,#d3c4aa);
+ border-top:4px solid #b69a72;border-bottom:5px double #9e8561;pointer-events:none}
+.memory-admin-board:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:13.9%;
+ display:flex;align-items:center;justify-content:center;color:#f4dfc1;font:700 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:.22em;
+ background-color:#70472f;background-image:
+ repeating-linear-gradient(0deg,transparent 0 27px,rgba(35,16,8,.72) 28px 30px),
+ repeating-linear-gradient(90deg,#936443 0 90px,#68432c 91px 94px,#805536 95px 180px);
+ border-top:6px solid #d0b58a;pointer-events:none}
+.memory-admin-photo-slot{z-index:2;width:9.3%;height:30%;min-height:0;border:2px dashed #ffffffb8;
+ background:linear-gradient(145deg,#171313eF,#090707d9);color:#fff;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:4px;font:800 clamp(8px,.7vw,12px) 'Plus Jakarta Sans',sans-serif;
+ letter-spacing:.12em;box-shadow:0 7px 18px #0008;pointer-events:none}
+.memory-admin-photo-slot b{font-size:clamp(16px,1.7vw,27px);color:#e7d7c0}
+.memory-admin-note{z-index:4;width:10%;min-height:70px;max-height:28%;padding:9px 8px 15px;font-size:clamp(11px,.95vw,16px)}
+.memory-admin-note span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.memory-admin-ornament{position:absolute;z-index:3;top:5%;width:7%;height:17%;display:grid;place-items:center;
+ border:1px solid #d9c18d;border-radius:12px 12px 28px 28px;background:linear-gradient(145deg,#e0c995,#8b7047);
+ color:#18372d;font:700 clamp(10px,1vw,17px) Georgia,serif;box-shadow:0 7px 16px #0008;pointer-events:none}
+.memory-admin-ornament:nth-last-child(2){border:0;background:transparent;color:#f0dcae;font-size:30px}
+@media(max-width:900px){.memory-admin-board{aspect-ratio:2.2/1;min-height:240px}.memory-admin-photo-slot{width:13%;height:27%}.memory-admin-note{width:15%;min-height:58px}}
+
 </style>
 </head>
 <body><main class="wrap">
