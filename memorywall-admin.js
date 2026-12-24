@@ -13,20 +13,44 @@ async function savePosition(id,x,y){
 }
 function renderBoard(notes){
  board.replaceChildren();
- [{x:5,y:13},{x:26,y:13},{x:47,y:13},{x:68,y:13},{x:15,y:47},{x:57,y:47}].forEach((p,i)=>{const slot=document.createElement("div");slot.className="memory-admin-photo-slot";slot.style.left=p.x+"%";slot.style.top=p.y+"%";slot.textContent="FOTO "+(i+1);board.append(slot);});
+ const reserved=[{x:520,y:30,w:260,h:220},{x:1640,y:20,w:230,h:210},{x:2780,y:20,w:240,h:220}];
+ const placed=[];
+ for(let i=0;i<14;i++){
+  let p={x:180,y:120};
+  for(let attempt=0;attempt<180;attempt++){
+   const c={x:100+Math.random()*3720,y:90+Math.random()*560,w:390,h:330};
+   const hit=[...placed,...reserved].some(q=>c.x<q.x+q.w+45&&c.x+c.w+45>q.x&&c.y<q.y+q.h+35&&c.y+c.h+35>q.y);
+   if(!hit){p=c;break;}
+  }
+  placed.push(p);
+  const slot=document.createElement("div");
+  slot.className="memory-admin-photo-slot";
+  slot.style.left=(p.x/4200*100)+"%";
+  slot.style.top=(p.y/1080*100)+"%";
+  slot.innerHTML="<b>▧</b><span>FOTO "+(i+1)+"</span>";
+  board.append(slot);
+ }
+ [{x:520,label:"GalaXXI"},{x:1640,label:"✦"},{x:2780,label:"XXI"}].forEach((p,i)=>{
+  const ornament=document.createElement("div");
+  ornament.className="memory-admin-ornament";
+  ornament.style.left=(p.x/4200*100)+"%";
+  ornament.textContent=p.label;
+  board.append(ornament);
+ });
  notes.filter(n=>n.status==="approved").forEach((note,i)=>{
   const el=document.createElement("div");el.className="memory-admin-note";
   el.style.background=colors[note.color]||colors.vanilla;
-  const x=Number(note.position_x??(420+(i%6)*620)),y=Number(note.position_y??(360+Math.floor(i/6)*110));
-  el.style.left=(x/4200*100)+"%";el.style.top=(Math.max(0,Math.min(1000,y))/1000*70)+"%";
+  const x=Number(note.position_x??(420+(i%6)*620)),y=Number(note.position_y??(340+Math.floor(i/6)*130));
+  el.style.left=(x/4200*100)+"%";el.style.top=(Math.max(0,Math.min(850,y))/1080*100)+"%";
   el.style.transform="rotate("+Number(note.rotation||0)+"deg)";
-  el.textContent=note.message;
+  const message=document.createElement("span");message.textContent=note.message;
+  el.append(message);
   if(note.name){const small=document.createElement("small");small.textContent="— "+note.name;el.append(small);}
   el.title="Tarik untuk mengatur posisi";
   let dragging=false,startX=0,startY=0,left=0,top=0;
   el.addEventListener("pointerdown",e=>{dragging=true;el.setPointerCapture(e.pointerId);startX=e.clientX;startY=e.clientY;left=parseFloat(el.style.left);top=parseFloat(el.style.top);});
-  el.addEventListener("pointermove",e=>{if(!dragging)return;const rect=board.getBoundingClientRect();el.style.left=Math.max(0,Math.min(96,left+(e.clientX-startX)/rect.width*100))+"%";el.style.top=Math.max(0,Math.min(88,top+(e.clientY-startY)/rect.height*100))+"%";});
-  el.addEventListener("pointerup",async()=>{if(!dragging)return;dragging=false;try{const rect=board.getBoundingClientRect();const px=parseFloat(el.style.left)/100*4200,py=parseFloat(el.style.top)/70*1000;await savePosition(note.id,px,py);say("Posisi sticky note tersimpan.");}catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}});
+  el.addEventListener("pointermove",e=>{if(!dragging)return;const rect=board.getBoundingClientRect();el.style.left=Math.max(0,Math.min(96,left+(e.clientX-startX)/rect.width*100))+"%";el.style.top=Math.max(0,Math.min(78,top+(e.clientY-startY)/rect.height*100))+"%";});
+  el.addEventListener("pointerup",async()=>{if(!dragging)return;dragging=false;try{const px=parseFloat(el.style.left)/100*4200,py=parseFloat(el.style.top)/100*1080;await savePosition(note.id,px,py);say("Posisi sticky note tersimpan.");}catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}});
   board.append(el);
  });
 }
