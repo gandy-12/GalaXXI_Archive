@@ -25,7 +25,7 @@ function renderBoard(notes){
   slot.style.top=(p.y/1080*100)+"%";
   slot.innerHTML="<b>▧</b><span>FOTO "+(i+1)+"</span>";
   board.append(slot);
- }
+ });
  [{x:520,label:"GalaXXI"},{x:1640,label:"✦"},{x:2780,label:"XXI"}].forEach((p,i)=>{
   const ornament=document.createElement("div");
   ornament.className="memory-admin-ornament";
