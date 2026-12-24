@@ -559,9 +559,9 @@
   position: absolute;
   z-index: 1;
   right: 0;
-  bottom: 64px;
+  bottom: 1.52cqw;
   left: 0;
-  height: 36px;
+  height: .86cqw;
   border-top: 4px solid #b59a72;
   border-bottom: 5px double #9c825e;
   background: linear-gradient(180deg, #fffaf0, #e9dfce 14%, #f8f1e5 48%, #d2c2a7);
@@ -576,14 +576,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 64px;
-  border-top: 6px solid #d0b58a;
+  height: 1.52cqw;
+  border-top: .14cqw solid #d0b58a;
   background-color: #70472f;
   background-image:
     repeating-linear-gradient(0deg, transparent 0 27px, rgba(35,16,8,.72) 28px 30px),
     repeating-linear-gradient(90deg, #936443 0 90px, #68432c 91px 94px, #805536 95px 180px);
   color: #f4dfc1;
-  font: 700 10px 'Plus Jakarta Sans', sans-serif;
+  font: 700 clamp(3px, .24cqw, 10px) 'Plus Jakarta Sans', sans-serif;
   letter-spacing: .22em;
   pointer-events: none;
 }
