@@ -11,6 +11,11 @@ async function savePosition(id,x,y){
  const {error}=await db.from("archive_memory_notes").update({position_x:Math.round(x),position_y:Math.round(y)}).eq("id",id);
  if(error)throw error;
 }
+async function savePhotoPosition(url,x,y,rotation){
+ await auth();
+ const {error}=await db.from("archive_memory_photo_positions").upsert({photo_url:url,position_x:Math.round(x),position_y:Math.round(y),rotation:Math.round(rotation*100)/100},{onConflict:"photo_url"});
+ if(error)throw error;
+}
 function getWallPhotos(){
  const source=Array.isArray(window.albums)?window.albums:(typeof albums!=="undefined"&&Array.isArray(albums)?albums:[]);
  const photos=[];
@@ -26,29 +31,49 @@ function getWallPhotos(){
  return [...new Map(photos.map(p=>[p.src,p])).values()]
   .sort(()=>Math.random()-.5).slice(0,14);
 }
-function renderBoard(notes){
+async function renderBoard(notes){
  board.replaceChildren();
  const photos=getWallPhotos();
- const positions=photos.map((_,i)=>({
-  x:Math.max(55,Math.min(4200-405,70+(i%7)*585+Math.round(Math.random()*48-24))),
-  y:i<7?220:440
- }));
+ let savedPositions=[];
+ try{
+  const {data,error}=await db.from("archive_memory_photo_positions").select("photo_url,position_x,position_y,rotation");
+  if(error)throw error;savedPositions=data||[];
+ }catch(error){say("Jalankan SQL posisi foto Memory Wall terlebih dahulu.",true);}
+ const savedMap=new Map(savedPositions.map(p=>[p.photo_url,p]));
+ const positions=photos.map((photo,i)=>{
+  const saved=savedMap.get(photo.src);
+  return saved?{x:Number(saved.position_x),y:Number(saved.position_y),rotation:Number(saved.rotation||0)}:{
+   x:Math.max(55,Math.min(3870,70+(i%7)*585+Math.round(Math.random()*48-24))),
+   y:i<7?220:440,rotation:Math.round(Math.random()*8)-4
+  };
+ });
  photos.forEach((photo,i)=>{
   const frame=document.createElement("figure");frame.className="memory-admin-photo";
   frame.style.left=positions[i].x+"px";frame.style.top=positions[i].y+"px";
-  frame.style.setProperty("--tilt",(Math.round(Math.random()*8)-4)+"deg");
+  frame.style.setProperty("--tilt",positions[i].rotation+"deg");
   const img=document.createElement("img");img.src=photo.src;img.alt=photo.title;img.loading="lazy";
   img.onerror=()=>{frame.remove();};
   const caption=document.createElement("figcaption");caption.textContent=photo.title;
   frame.append(img,caption);board.append(frame);
+  frame.title="Seret untuk mengatur posisi foto";
+  let dragging=false,startX=0,startY=0,left=0,top=0;
+  frame.addEventListener("pointerdown",e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   dragging=true;frame.setPointerCapture(e.pointerId);startX=e.clientX;startY=e.clientY;
+   left=parseFloat(frame.style.left);top=parseFloat(frame.style.top);
+  });
+  frame.addEventListener("pointermove",e=>{
+   if(!dragging)return;
+   frame.style.left=Math.max(0,Math.min(3870,left+e.clientX-startX))+"px";
+   frame.style.top=Math.max(0,Math.min(760,top+e.clientY-startY))+"px";
+  });
+  const finish=async()=>{
+   if(!dragging)return;dragging=false;
+   try{await savePhotoPosition(photo.src,parseFloat(frame.style.left),parseFloat(frame.style.top),positions[i].rotation);say("Posisi foto tersimpan.");}
+   catch(error){say(error.message||"Gagal menyimpan posisi foto.",true);}
+  };
+  frame.addEventListener("pointerup",finish);frame.addEventListener("pointercancel",finish);
  });
- // Slot hanya ditampilkan jika jumlah foto arsip kurang dari 14.
- for(let i=photos.length;i<14;i++){
-  const p={x:Math.max(55,Math.min(4200-405,70+(i%7)*585)),y:i<7?220:440};
-  const slot=document.createElement("div");slot.className="memory-admin-photo-slot";
-  slot.style.left=p.x+"px";slot.style.top=p.y+"px";
-  slot.innerHTML="<b>▧</b><span>FOTO "+(i+1)+"</span>";board.append(slot);
- }
  [{x:520,label:"GalaXXI"},{x:1640,label:"✦"},{x:2780,label:"XXI"}].forEach(p=>{
   const ornament=document.createElement("div");ornament.className="memory-admin-ornament";
   ornament.style.left=p.x+"px";ornament.textContent=p.label;board.append(ornament);
@@ -76,10 +101,8 @@ function renderBoard(notes){
   });
   const finishDrag=async()=>{
    if(!dragging)return;dragging=false;
-   try{
-    await savePosition(note.id,parseFloat(el.style.left)/100*4200,parseFloat(el.style.top)/100*1080);
-    say("Posisi sticky note tersimpan.");
-   }catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}
+   try{await savePosition(note.id,parseFloat(el.style.left)/100*4200,parseFloat(el.style.top)/100*1080);say("Posisi sticky note tersimpan.");}
+   catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}
   };
   el.addEventListener("pointerup",finishDrag);el.addEventListener("pointercancel",finishDrag);
   board.append(el);
