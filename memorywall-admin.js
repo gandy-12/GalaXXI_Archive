@@ -44,9 +44,35 @@ function renderBoard(notes){
   if(note.name){const small=document.createElement("small");small.textContent="— "+note.name;el.append(small);}
   el.title="Tarik untuk mengatur posisi";
   let dragging=false,startX=0,startY=0,left=0,top=0;
-  el.addEventListener("pointerdown",e=>{dragging=true;el.setPointerCapture(e.pointerId);startX=e.clientX;startY=e.clientY;left=parseFloat(el.style.left);top=parseFloat(el.style.top);});
-  el.addEventListener("pointermove",e=>{if(!dragging)return;const rect=board.getBoundingClientRect();el.style.left=Math.max(0,Math.min(96,left+(e.clientX-startX)/rect.width*100))+"%";el.style.top=Math.max(0,Math.min(78,top+(e.clientY-startY)/rect.height*100))+"%";});
-  el.addEventListener("pointerup",async()=>{if(!dragging)return;dragging=false;try{const px=parseFloat(el.style.left)/100*4200,py=parseFloat(el.style.top)/100*1080;await savePosition(note.id,px,py);say("Posisi sticky note tersimpan.");}catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}});
+  el.addEventListener("pointerdown",e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   dragging=true;
+   el.setPointerCapture(e.pointerId);
+   startX=e.clientX;startY=e.clientY;
+   left=parseFloat(el.style.left);top=parseFloat(el.style.top);
+  });
+  el.addEventListener("pointermove",e=>{
+   if(!dragging)return;
+   const rect=board.getBoundingClientRect();
+   if(!rect.width||!rect.height)return;
+   el.style.left=Math.max(0,Math.min(96,left+(e.clientX-startX)/rect.width*100))+"%";
+   el.style.top=Math.max(0,Math.min(78,top+(e.clientY-startY)/rect.height*100))+"%";
+  });
+  const finishDrag=async()=>{
+   if(!dragging)return;
+   dragging=false;
+   try{
+    const px=parseFloat(el.style.left)/100*4200;
+    const py=parseFloat(el.style.top)/100*1080;
+    await savePosition(note.id,px,py);
+    say("Posisi sticky note tersimpan.");
+   }catch(error){
+    say(error.message||"Gagal menyimpan posisi.",true);
+    await load();
+   }
+  };
+  el.addEventListener("pointerup",finishDrag);
+  el.addEventListener("pointercancel",finishDrag);
   board.append(el);
  });
 }
