@@ -11,27 +11,47 @@ async function savePosition(id,x,y){
  const {error}=await db.from("archive_memory_notes").update({position_x:Math.round(x),position_y:Math.round(y)}).eq("id",id);
  if(error)throw error;
 }
+function getWallPhotos(){
+ const source=Array.isArray(window.albums)?window.albums:(typeof albums!=="undefined"&&Array.isArray(albums)?albums:[]);
+ const photos=[];
+ source.forEach(album=>{
+  const candidates=[album.cover,...(Array.isArray(album.covers)?album.covers:[])].filter(Boolean);
+  candidates.forEach(src=>{
+   const clean=String(src).trim();
+   const file=clean.split(/[?#]/,1)[0].split("/").pop().toLowerCase();
+   if(!clean||file===".jpg"||file==="undefined")return;
+   try{photos.push({src:new URL(clean,document.baseURI).href,title:album.title||"GalaXXI"});}catch(_){}
+  });
+ });
+ return [...new Map(photos.map(p=>[p.src,p])).values()]
+  .sort(()=>Math.random()-.5).slice(0,14);
+}
 function renderBoard(notes){
  board.replaceChildren();
- // Samakan posisi placeholder foto dengan algoritma di halaman publik.
- const photoSlots=Array.from({length:14},(_,i)=>({
+ const photos=getWallPhotos();
+ const positions=photos.map((_,i)=>({
   x:Math.max(55,Math.min(4200-405,70+(i%7)*585+Math.round(Math.random()*48-24))),
   y:i<7?220:440
  }));
- photoSlots.forEach((p,i)=>{
-  const slot=document.createElement("div");
-  slot.className="memory-admin-photo-slot";
-  slot.style.left=(p.x/4200*100)+"%";
-  slot.style.top=(p.y/1080*100)+"%";
-  slot.innerHTML="<b>▧</b><span>FOTO "+(i+1)+"</span>";
-  board.append(slot);
+ photos.forEach((photo,i)=>{
+  const frame=document.createElement("figure");frame.className="memory-admin-photo";
+  frame.style.left=positions[i].x+"px";frame.style.top=positions[i].y+"px";
+  frame.style.setProperty("--tilt",(Math.round(Math.random()*8)-4)+"deg");
+  const img=document.createElement("img");img.src=photo.src;img.alt=photo.title;img.loading="lazy";
+  img.onerror=()=>{frame.remove();};
+  const caption=document.createElement("figcaption");caption.textContent=photo.title;
+  frame.append(img,caption);board.append(frame);
  });
- [{x:520,label:"GalaXXI"},{x:1640,label:"✦"},{x:2780,label:"XXI"}].forEach((p,i)=>{
-  const ornament=document.createElement("div");
-  ornament.className="memory-admin-ornament";
-  ornament.style.left=(p.x/4200*100)+"%";
-  ornament.textContent=p.label;
-  board.append(ornament);
+ // Slot hanya ditampilkan jika jumlah foto arsip kurang dari 14.
+ for(let i=photos.length;i<14;i++){
+  const p={x:Math.max(55,Math.min(4200-405,70+(i%7)*585)),y:i<7?220:440};
+  const slot=document.createElement("div");slot.className="memory-admin-photo-slot";
+  slot.style.left=p.x+"px";slot.style.top=p.y+"px";
+  slot.innerHTML="<b>▧</b><span>FOTO "+(i+1)+"</span>";board.append(slot);
+ }
+ [{x:520,label:"GalaXXI"},{x:1640,label:"✦"},{x:2780,label:"XXI"}].forEach(p=>{
+  const ornament=document.createElement("div");ornament.className="memory-admin-ornament";
+  ornament.style.left=p.x+"px";ornament.textContent=p.label;board.append(ornament);
  });
  notes.filter(n=>n.status==="approved").forEach((note,i)=>{
   const el=document.createElement("div");el.className="memory-admin-note";
@@ -39,40 +59,29 @@ function renderBoard(notes){
   const x=Number(note.position_x??(420+(i%6)*620)),y=Number(note.position_y??(340+Math.floor(i/6)*130));
   el.style.left=(x/4200*100)+"%";el.style.top=(Math.max(25,Math.min(500,y))/1080*100)+"%";
   el.style.transform="rotate("+Number(note.rotation||0)+"deg)";
-  const message=document.createElement("span");message.textContent=note.message;
-  el.append(message);
+  const message=document.createElement("span");message.textContent=note.message;el.append(message);
   if(note.name){const small=document.createElement("small");small.textContent="— "+note.name;el.append(small);}
   el.title="Tarik untuk mengatur posisi";
   let dragging=false,startX=0,startY=0,left=0,top=0;
   el.addEventListener("pointerdown",e=>{
    if(e.button!==undefined&&e.button!==0)return;
-   dragging=true;
-   el.setPointerCapture(e.pointerId);
-   startX=e.clientX;startY=e.clientY;
+   dragging=true;el.setPointerCapture(e.pointerId);startX=e.clientX;startY=e.clientY;
    left=parseFloat(el.style.left);top=parseFloat(el.style.top);
   });
   el.addEventListener("pointermove",e=>{
-   if(!dragging)return;
-   const rect=board.getBoundingClientRect();
+   if(!dragging)return;const rect=board.getBoundingClientRect();
    if(!rect.width||!rect.height)return;
-   el.style.left=Math.max(0,Math.min(90,left+(e.clientX-startX)/rect.width*100))+"%";
+   el.style.left=Math.max(0,Math.min(95,left+(e.clientX-startX)/rect.width*100))+"%";
    el.style.top=Math.max(0,Math.min(46.3,top+(e.clientY-startY)/rect.height*100))+"%";
   });
   const finishDrag=async()=>{
-   if(!dragging)return;
-   dragging=false;
+   if(!dragging)return;dragging=false;
    try{
-    const px=parseFloat(el.style.left)/100*4200;
-    const py=parseFloat(el.style.top)/100*1080;
-    await savePosition(note.id,px,py);
+    await savePosition(note.id,parseFloat(el.style.left)/100*4200,parseFloat(el.style.top)/100*1080);
     say("Posisi sticky note tersimpan.");
-   }catch(error){
-    say(error.message||"Gagal menyimpan posisi.",true);
-    await load();
-   }
+   }catch(error){say(error.message||"Gagal menyimpan posisi.",true);await load();}
   };
-  el.addEventListener("pointerup",finishDrag);
-  el.addEventListener("pointercancel",finishDrag);
+  el.addEventListener("pointerup",finishDrag);el.addEventListener("pointercancel",finishDrag);
   board.append(el);
  });
 }
