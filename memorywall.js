@@ -89,7 +89,7 @@
     const col = index % columns;
     const row = Math.floor(index / columns);
     const baseX = 160 + col * 790;
-    const baseY = 90 + row * 360;
+    const baseY = 90 + row * 260;
     frame.style.left = (baseX + rand(-110, 110)) + "px";
     frame.style.top = (baseY + rand(-35, 65)) + "px";
     frame.style.setProperty("--tilt", rand(-4, 4) + "deg");
