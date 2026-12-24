@@ -96,7 +96,16 @@
 
     img.addEventListener("error", () => {
       console.warn("Foto Memory Wall gagal dimuat:", album.src);
-      frame.remove();
+      if (frame.dataset.imageFallbackShown === "true") return;
+      frame.dataset.imageFallbackShown = "true";
+      frame.classList.add("memory-photo-unavailable");
+      img.hidden = true;
+      const fallback = document.createElement("div");
+      fallback.className = "memory-photo-fallback";
+      fallback.setAttribute("role", "img");
+      fallback.setAttribute("aria-label", "Foto tidak tersedia");
+      fallback.textContent = "FOTO TIDAK TERSEDIA";
+      frame.insertBefore(fallback, caption);
     });
 
     frame.append(img, caption);
