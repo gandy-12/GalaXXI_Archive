@@ -35,6 +35,24 @@
     return shuffle(unique).slice(0, 14);
   }
 
+  const photoPositions = (() => {
+    const reserved = [{x:520,y:30,w:260,h:220},{x:1640,y:20,w:230,h:210},{x:2780,y:20,w:240,h:220}];
+    const placed = [];
+    for (let i = 0; i < 14; i++) {
+      let point = {x:180,y:120};
+      for (let attempt = 0; attempt < 180; attempt++) {
+        const candidate = {x:rand(100,3820),y:rand(90,650),w:390,h:330};
+        const overlaps = [...placed,...reserved].some(p =>
+          candidate.x < p.x+p.w+45 && candidate.x+candidate.w+45 > p.x &&
+          candidate.y < p.y+p.h+35 && candidate.y+candidate.h+35 > p.y
+        );
+        if (!overlaps) { point = candidate; break; }
+      }
+      placed.push(point);
+    }
+    return placed;
+  })();
+
   function makePhoto(album, index) {
     const frame = document.createElement("figure");
     frame.className = "memory-photo";
@@ -69,15 +87,10 @@
 
     frame.append(img, caption);
 
-    // Randomized wall positions, with a safe margin above the cream trim.
-    const columns = 5;
-    const col = index % columns;
-    const row = Math.floor(index / columns);
-    const baseX = 160 + col * 790;
-    const baseY = 90 + row * 260;
-    frame.style.left = (baseX + rand(-110, 110)) + "px";
-    frame.style.top = (baseY + rand(-35, 65)) + "px";
-    frame.style.setProperty("--tilt", rand(-4, 4) + "deg");
+    const point = photoPositions[index] || { x: 180 + index * 270, y: 120 + (index % 3) * 190 };
+    frame.style.left = point.x + "px";
+    frame.style.top = point.y + "px";
+    frame.style.setProperty("--tilt", rand(-7, 7) + "deg");
     return frame;
   }
 
