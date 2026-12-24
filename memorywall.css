@@ -243,3 +243,28 @@
   .memory-canvas:before{bottom:120px!important;height:56px!important}
   .memory-canvas:after{height:120px!important}
 }
+
+
+/* 2026 Hall polish: one-screen desktop composition, fine batik, no page scrollbar */
+@media (min-width: 900px){
+ html,body{height:100%;overflow:hidden!important}
+ body{background:#100b0d!important}
+ .memory-page-nav{height:48px;padding:7px 28px!important}
+ .memory-wall-section{width:100%!important;max-width:none!important;margin:0!important;padding:4px 28px 10px!important}
+ .memory-wall-heading{height:62px;margin:0!important;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:18px;align-content:center}
+ .memory-wall-heading .eyebrow{grid-row:1/3;align-self:center;color:#d6b77d;letter-spacing:.16em}
+ .memory-wall-heading h2{font-size:clamp(22px,2vw,32px)!important;margin:0!important;line-height:1.05}
+ .memory-wall-heading p{font-size:12px;margin:3px 0 0!important;color:#d9c9bd}
+ .memory-room{height:calc(100svh - 166px)!important;min-height:0!important;max-height:none!important;border:1px solid #b18b50!important;box-shadow:0 14px 42px #0009!important}
+ .memory-room-top{flex-basis:38px!important;min-height:38px!important;padding:5px 16px!important}
+ .memory-viewport{height:auto!important;min-height:0!important;flex:1!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+ .memory-viewport::-webkit-scrollbar{display:none!important}
+ .memory-canvas{height:100%!important;min-height:0!important;width:4200px!important;min-width:4200px!important}
+ .memory-add-note{position:static!important;align-self:center;margin:8px auto 0!important;padding:9px 18px!important}
+ .memory-canvas{background-size:36px 36px!important;background-image:
+  radial-gradient(ellipse 5px 9px at 50% 23%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+  radial-gradient(ellipse 5px 9px at 50% 77%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+  radial-gradient(ellipse 9px 5px at 23% 50%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+  radial-gradient(ellipse 9px 5px at 77% 50%,rgba(247,207,177,.24) 0 42%,transparent 53%),
+  radial-gradient(circle at 50% 50%,rgba(247,207,177,.28) 0 1.5px,transparent 2.5px)!important}
+}
