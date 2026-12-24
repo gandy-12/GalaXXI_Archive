@@ -2,6 +2,8 @@
 -- Jalankan sekali di Supabase SQL Editor. Tidak menyentuh tabel comments/Guestbook.
 create extension if not exists pgcrypto with schema extensions;
 alter table public.archive_memory_notes add column if not exists owner_token_hash text;
+alter table public.archive_memory_notes drop constraint if exists archive_memory_notes_position_y_check;
+alter table public.archive_memory_notes add constraint archive_memory_notes_position_y_check check (position_y is null or position_y between 25 and 760);
 create or replace function public.create_memory_note(p_name text,p_message text,p_color text,p_owner_token text,p_x integer,p_y integer) returns bigint language plpgsql security definer set search_path=public,extensions as $$ declare new_id bigint; begin
 if length(coalesce(p_owner_token,'')) < 32 then raise exception 'Invalid owner token'; end if;
 if length(trim(coalesce(p_message,''))) < 1 or length(p_message) > 3000 then raise exception 'Invalid message'; end if;
