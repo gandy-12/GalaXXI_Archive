@@ -13,6 +13,9 @@
   const status = root.querySelector(".memory-note-status");
   const colors = ["vanilla", "strawberry", "sky", "pistachio", "lavender", "peach"];
   let activePhotoPositions = [];
+  let selectedWallPosition = null;
+  let placementPreview = null;
+  let photoPositionMap = new Map();
 
   const rand = (min, max) => Math.round(min + Math.random() * (max - min));
   const shuffle = (items) => items.map((item) => ({ item, sort: Math.random() }))
@@ -114,46 +117,8 @@
 
     frame.style.left = point.x + "px";
     frame.style.top = point.y + "px";
-    frame.style.setProperty("--tilt", rand(-7, 7) + "deg");
+    frame.style.setProperty("--tilt", Number(point.rotation ?? rand(-7, 7)) + "deg");
     return frame;
-  }
-
-  function chooseNotePosition(preferred, existingNotes) {
-    const noteWidth = 215;
-    const noteHeight = 245;
-    const photoWidth = 390;
-    const photoHeight = 315;
-    const obstacles = activePhotoPositions.map((p) => ({
-      x: p.x - 18, y: p.y - 18, w: photoWidth, h: photoHeight
-    }));
-    (existingNotes || []).forEach((note, index) => {
-      obstacles.push({
-        x: Number(note.position_x ?? (360 + (index % 6) * 620)),
-        y: Number(note.position_y ?? (340 + Math.floor(index / 6) * 130)),
-        w: noteWidth, h: noteHeight
-      });
-    });
-    const candidates = [];
-    for (let y = 25; y <= 500; y += 125) {
-      for (let x = 20; x <= 3980; x += 230) {
-        candidates.push({ x, y });
-      }
-    }
-    candidates.sort((a, b) =>
-      Math.hypot(a.x - preferred.x, a.y - preferred.y) -
-      Math.hypot(b.x - preferred.x, b.y - preferred.y)
-    );
-    const overlaps = (p, r) =>
-      p.x < r.x + r.w + 18 && p.x + noteWidth + 18 > r.x &&
-      p.y < r.y + r.h + 18 && p.y + noteHeight + 18 > r.y;
-    const free = candidates.find((p) => !obstacles.some((r) => overlaps(p, r)));
-    if (free) return free;
-    const score = (p) => obstacles.reduce((sum, r) => {
-      const dx = Math.max(0, Math.min(p.x + noteWidth, r.x + r.w) - Math.max(p.x, r.x));
-      const dy = Math.max(0, Math.min(p.y + noteHeight, r.y + r.h) - Math.max(p.y, r.y));
-      return sum + dx * dy;
-    }, 0);
-    return candidates.sort((a, b) => score(a) - score(b))[0] || preferred;
   }
 
   function makeNote(note, index) {
@@ -164,6 +129,7 @@
     el.style.left = x + "px";
     el.style.top = Math.max(25, Math.min(500, y)) + "px";
     el.style.setProperty("--tilt", Number(note.rotation ?? rand(-5, 5)) + "deg");
+    if (note.created_at && Date.now() - new Date(note.created_at).getTime() < 12000) el.classList.add("memory-note-pinned");
 
     const pin = document.createElement("i");
     pin.className = "memory-note-pin";
@@ -220,9 +186,25 @@
     canvas.querySelectorAll(".memory-photo,.memory-note,.memory-ornament,.memory-floor-vase").forEach((item) => item.remove());
 
     const photos = loadPhotos();
-    const photoPositions = createPhotoPositions(photos.length);
+    try {
+      const response = await fetch(API + "/archive_memory_photo_positions?select=photo_url,position_x,position_y,rotation", { headers: { apikey: KEY, Authorization: "Bearer " + KEY } });
+      if (response.ok) {
+        const rows = await response.json();
+        photoPositionMap = new Map((rows || []).map(row => [row.photo_url, row]));
+      }
+    } catch (error) { console.warn("Posisi foto belum dapat dimuat:", error); }
+    const defaults = createPhotoPositions(photos.length);
+    const photoPositions = photos.map((photo, index) => {
+      const saved = photoPositionMap.get(photo.src);
+      return saved ? { x: Number(saved.position_x), y: Number(saved.position_y), rotation: Number(saved.rotation || 0) } : { ...defaults[index], rotation: rand(-7, 7) };
+    });
     activePhotoPositions = photoPositions;
-    photos.forEach((photo, index) => canvas.appendChild(makePhoto(photo, index, photoPositions[index])));
+    photos.forEach((photo, index) => {
+      const frame = makePhoto(photo, index, photoPositions[index]);
+      const saved = photoPositionMap.get(photo.src);
+      if (saved) frame.style.setProperty("--tilt", Number(saved.rotation || 0) + "deg");
+      canvas.appendChild(frame);
+    });
     addRoomDecor();
 
     try {
@@ -242,15 +224,57 @@
   const addNoteButton = root.querySelector("[data-memory-add]");
 
   addNoteButton.addEventListener("click", () => {
+    selectedWallPosition = null;
+    if (placementPreview) placementPreview.remove();
+    placementPreview = null;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    status.textContent = "Isi pesan, lalu klik titik pada papan untuk memilih tempat kertas.";
     window.setTimeout(() => form.elements.name.focus(), 250);
+  });
+
+  function updatePlacementPreview() {
+    if (!selectedWallPosition) return;
+    if (!placementPreview) {
+      placementPreview = document.createElement("article");
+      placementPreview.className = "memory-note memory-note-preview";
+      canvas.appendChild(placementPreview);
+    }
+    const color = form.elements.color.value;
+    placementPreview.className = "memory-note memory-note-" + color + " memory-note-preview";
+    placementPreview.style.left = selectedWallPosition.x + "px";
+    placementPreview.style.top = selectedWallPosition.y + "px";
+    placementPreview.style.setProperty("--tilt", "-2deg");
+    placementPreview.textContent = form.elements.message.value.trim() || "Pratinjau kenanganmu";
+  }
+  Array.from(form.querySelectorAll('input[name="color"]')).forEach(input => input.addEventListener("change", updatePlacementPreview));
+  form.elements.message.addEventListener("input", updatePlacementPreview);
+
+  canvas.addEventListener("click", event => {
+    if (!modal.classList.contains("open")) return;
+    if (!form.elements.message.value.trim()) {
+      status.textContent = "Tulis pesan terlebih dahulu, lalu pilih tempatnya di papan.";
+      return;
+    }
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.round(event.clientX - rect.left);
+    const y = Math.round(event.clientY - rect.top);
+    if (y < 25 || y > 500 || x < 0 || x > 4000) {
+      status.textContent = "Pilih area dinding merah, bukan area lantai.";
+      return;
+    }
+    selectedWallPosition = { x, y };
+    updatePlacementPreview();
+    status.textContent = "Titik dipilih (" + x + ", " + y + "). Tekan Tempelkan untuk menerbitkan.";
   });
 
   function closeModal() {
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     status.textContent = "";
+    if (placementPreview) placementPreview.remove();
+    placementPreview = null;
+    selectedWallPosition = null;
     addNoteButton.focus();
   }
 
@@ -294,26 +318,18 @@
     const name = form.elements.name.value.trim().slice(0, 40) || null;
     const message = form.elements.message.value.trim();
     const color = form.elements.color.value;
-    const placement = form.elements.placement.value;
-    const positions = {
-      left: { x: 420, y: 410 },
-      center: { x: 1900, y: 410 },
-      right: { x: 3300, y: 410 },
-      upper: { x: 1900, y: 170 },
-      lower: { x: 1900, y: 500 }
-    };
-    const chosen = positions[placement] || positions.center;
-
     if (!message) {
       status.textContent = "Tulis sedikit kenanganmu terlebih dahulu.";
       return;
     }
 
+    if (!selectedWallPosition) {
+      status.textContent = "Klik titik penempelan pada papan terlebih dahulu.";
+      return;
+    }
     button.disabled = true;
-    status.textContent = "Menerbitkan catatan...";
+    status.textContent = "Menempelkan kenangan...";
     try {
-      const existingNotes = await loadNotes();
-      const chosenPosition = chooseNotePosition(chosen, existingNotes);
       const response = await fetch(API + "/archive_memory_notes", {
         method: "POST",
         headers: {
@@ -324,8 +340,8 @@
         },
         body: JSON.stringify({
           name, message, color, status: "approved",
-          position_x: Math.max(0, Math.min(4000, chosenPosition.x)),
-          position_y: Math.max(25, Math.min(500, chosenPosition.y))
+          position_x: Math.max(0, Math.min(4000, selectedWallPosition.x)),
+          position_y: Math.max(25, Math.min(500, selectedWallPosition.y))
         })
       });
       if (!response.ok) {
@@ -333,7 +349,10 @@
         throw new Error("Catatan gagal dikirim (" + response.status + "). " + detail.slice(0, 180));
       }
       form.reset();
-      status.textContent = "Catatanmu sudah terpajang di dinding. Terima kasih! ✨";
+      if (placementPreview) placementPreview.remove();
+      placementPreview = null;
+      selectedWallPosition = null;
+      status.textContent = "Kenanganmu berhasil ditempel di dinding. Terima kasih! ✨";
       await render();
     } catch (error) {
       status.textContent = error.message || "Ada kendala saat mengirim catatan.";
