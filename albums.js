@@ -188,7 +188,7 @@ var albums = [
             "assets/covers/lb1.JPG",
             "assets/covers/lb2.JPG",
             "assets/covers/lb3.JPG",
-            "assets/covers/lb4.JPG",
+            "assets/covers/lb4.jpg",
             "assets/covers/lb5.JPG",
             "assets/covers/lb6.JPG",
             "assets/covers/lb7.JPG",
@@ -256,7 +256,7 @@ var albums = [
             "assets/covers/mn7.JPG",
             "assets/covers/mn8.JPG",
             "assets/covers/mn9.JPG",
-            "assets/covers/mn10.JPG",
+            "assets/covers/mn10.jpg",
             "assets/covers/mn11.JPG",
             "assets/covers/mn12.JPG"
         ],
@@ -296,7 +296,7 @@ var albums = [
         covers: [
             "assets/covers/ss1.JPG",
             "assets/covers/ss2.JPG",
-            "assets/covers/ss3.JPG",
+            "assets/covers/ss3.jpg",
             "assets/covers/ss4.JPG",
             "assets/covers/.JPG"
         ],
