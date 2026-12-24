@@ -268,3 +268,65 @@
   radial-gradient(circle at 50% 50%,rgba(247,207,177,.28) 0 1.5px,transparent 2.5px)!important}
 }
 
+
+
+/* Memory Wall runtime/layout repair */
+.memory-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+.memory-canvas {
+  width: 4200px !important;
+  min-width: 4200px !important;
+  position: relative;
+}
+.memory-photo,
+.memory-note {
+  box-sizing: border-box;
+}
+.memory-load-warning {
+  position: sticky;
+  left: 18px;
+  top: 18px;
+  width: max-content;
+  max-width: min(520px, calc(100vw - 56px));
+  white-space: normal;
+}
+.memory-room-actions button {
+  min-width: 42px;
+  min-height: 42px;
+  touch-action: manipulation;
+}
+.memory-add-note {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+@media (max-width: 899px) {
+  .memory-wall-section { width: 96% !important; }
+  .memory-viewport {
+    height: 900px !important;
+    min-height: 900px !important;
+  }
+  .memory-canvas {
+    width: 4200px !important;
+    min-width: 4200px !important;
+    height: 900px !important;
+    min-height: 900px !important;
+  }
+  .memory-room {
+    overflow: hidden !important;
+  }
+  .memory-add-note {
+    position: sticky !important;
+    left: 50%;
+    bottom: auto !important;
+    transform: none !important;
+    align-self: center;
+    margin: 12px auto !important;
+  }
+}
