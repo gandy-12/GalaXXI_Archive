@@ -12,6 +12,7 @@
   const form = root.querySelector("#memoryNoteForm");
   const status = root.querySelector(".memory-note-status");
   const colors = ["vanilla", "strawberry", "sky", "pistachio", "lavender", "peach"];
+  let activePhotoPositions = [];
 
   const rand = (min, max) => Math.round(min + Math.random() * (max - min));
   const shuffle = (items) => items.map((item) => ({ item, sort: Math.random() }))
@@ -117,6 +118,44 @@
     return frame;
   }
 
+  function chooseNotePosition(preferred, existingNotes) {
+    const noteWidth = 215;
+    const noteHeight = 245;
+    const photoWidth = 390;
+    const photoHeight = 315;
+    const obstacles = activePhotoPositions.map((p) => ({
+      x: p.x - 18, y: p.y - 18, w: photoWidth, h: photoHeight
+    }));
+    (existingNotes || []).forEach((note, index) => {
+      obstacles.push({
+        x: Number(note.position_x ?? (360 + (index % 6) * 620)),
+        y: Number(note.position_y ?? (340 + Math.floor(index / 6) * 130)),
+        w: noteWidth, h: noteHeight
+      });
+    });
+    const candidates = [];
+    for (let y = 25; y <= 500; y += 125) {
+      for (let x = 20; x <= 3980; x += 230) {
+        candidates.push({ x, y });
+      }
+    }
+    candidates.sort((a, b) =>
+      Math.hypot(a.x - preferred.x, a.y - preferred.y) -
+      Math.hypot(b.x - preferred.x, b.y - preferred.y)
+    );
+    const overlaps = (p, r) =>
+      p.x < r.x + r.w + 18 && p.x + noteWidth + 18 > r.x &&
+      p.y < r.y + r.h + 18 && p.y + noteHeight + 18 > r.y;
+    const free = candidates.find((p) => !obstacles.some((r) => overlaps(p, r)));
+    if (free) return free;
+    const score = (p) => obstacles.reduce((sum, r) => {
+      const dx = Math.max(0, Math.min(p.x + noteWidth, r.x + r.w) - Math.max(p.x, r.x));
+      const dy = Math.max(0, Math.min(p.y + noteHeight, r.y + r.h) - Math.max(p.y, r.y));
+      return sum + dx * dy;
+    }, 0);
+    return candidates.sort((a, b) => score(a) - score(b))[0] || preferred;
+  }
+
   function makeNote(note, index) {
     const el = document.createElement("article");
     el.className = "memory-note memory-note-" + (colors.includes(note.color) ? note.color : "vanilla");
@@ -182,6 +221,7 @@
 
     const photos = loadPhotos();
     const photoPositions = createPhotoPositions(photos.length);
+    activePhotoPositions = photoPositions;
     photos.forEach((photo, index) => canvas.appendChild(makePhoto(photo, index, photoPositions[index])));
     addRoomDecor();
 
@@ -272,6 +312,8 @@
     button.disabled = true;
     status.textContent = "Menerbitkan catatan...";
     try {
+      const existingNotes = await loadNotes();
+      const chosenPosition = chooseNotePosition(chosen, existingNotes);
       const response = await fetch(API + "/archive_memory_notes", {
         method: "POST",
         headers: {
@@ -282,8 +324,8 @@
         },
         body: JSON.stringify({
           name, message, color, status: "approved",
-          position_x: Math.max(0, Math.min(4000, chosen.x + rand(-140, 140))),
-          position_y: Math.max(25, Math.min(500, chosen.y + rand(-55, 55)))
+          position_x: Math.max(0, Math.min(4000, chosenPosition.x)),
+          position_y: Math.max(25, Math.min(500, chosenPosition.y))
         })
       });
       if (!response.ok) {
