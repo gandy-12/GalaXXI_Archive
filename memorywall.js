@@ -260,7 +260,7 @@
       center: { x: 1900, y: 410 },
       right: { x: 3300, y: 410 },
       upper: { x: 1900, y: 170 },
-      lower: { x: 1900, y: 690 }
+      lower: { x: 1900, y: 500 }
     };
     const chosen = positions[placement] || positions.center;
 
@@ -282,8 +282,8 @@
         },
         body: JSON.stringify({
           name, message, color, status: "approved",
-          position_x: chosen.x + rand(-140, 140),
-          position_y: chosen.y + rand(-55, 55)
+          position_x: Math.max(0, Math.min(4000, chosen.x + rand(-140, 140))),
+          position_y: Math.max(25, Math.min(500, chosen.y + rand(-55, 55)))
         })
       });
       if (!response.ok) {
