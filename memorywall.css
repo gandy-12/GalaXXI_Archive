@@ -538,8 +538,11 @@
 /* Admin editor: matching wall and photo placeholders */
 .memory-admin-board {
   position: relative;
-  height: 440px !important;
-  min-height: 440px;
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  aspect-ratio: 4200 / 1080;
+  container-type: inline-size;
   overflow: hidden;
   border-radius: 14px;
   background-color: #74151e;
@@ -588,9 +591,8 @@
   position: absolute;
   z-index: 2;
   display: flex;
-  width: 14%;
+  width: 8.6%;
   height: 28%;
-  min-height: 70px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -598,7 +600,7 @@
   border: 2px dashed rgba(255,255,255,.7);
   background: linear-gradient(145deg, rgba(0,0,0,.88), rgba(18,12,12,.72));
   color: #fff;
-  font: 800 12px 'Plus Jakarta Sans', sans-serif;
+  font: 800 clamp(4px, .29cqw, 12px) 'Plus Jakarta Sans', sans-serif;
   letter-spacing: .13em;
   text-align: center;
   text-shadow: 0 2px 5px #000;
@@ -608,14 +610,27 @@
 .memory-admin-photo-slot:before {
   content: "▧";
   color: #ffffffa8;
-  font-size: 25px;
+  font-size: clamp(8px, .6cqw, 25px);
   line-height: 1;
 }
 .memory-admin-note {
+  position: absolute;
   z-index: 4;
-  width: 120px;
-  min-height: 90px;
-  max-width: 16%;
+  box-sizing: border-box;
+  width: 4.4%;
+  min-height: 14.8%;
+  max-height: 20.4%;
+  overflow: hidden;
+  padding: .4cqw .36cqw .65cqw;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  box-shadow: 0 5px 10px #0005;
+  font: 600 clamp(5px, .5cqw, 21px)/1.08 'Caveat', cursive;
+}
+.memory-admin-note small {
+  display: block;
+  margin-top: .25cqw;
+  font-size: .62em;
 }
 
 /* Desktop layout. Document scrolling remains enabled. */
@@ -765,8 +780,8 @@
     font-size: .9rem;
   }
   .memory-admin-board {
-    height: 390px !important;
-    min-height: 390px;
+    height: auto !important;
+    min-height: 0;
   }
 }
 
