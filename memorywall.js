@@ -55,7 +55,7 @@
   function createPhotoPositions(count) {
     const columns = 7;
     const laneWidth = 585;
-    const rowTops = [220, 500];
+    const rowTops = [220, 470];
     const positions = [];
     for (let i = 0; i < count; i++) {
       const column = i % columns;
@@ -123,7 +123,7 @@
     const x = Number(note.position_x ?? (360 + (index % 6) * 620));
     const y = Number(note.position_y ?? (340 + Math.floor(index / 6) * 130));
     el.style.left = x + "px";
-    el.style.top = Math.max(25, Math.min(760, y)) + "px";
+    el.style.top = Math.max(25, Math.min(500, y)) + "px";
     el.style.setProperty("--tilt", Number(note.rotation ?? rand(-5, 5)) + "deg");
 
     const pin = document.createElement("i");
