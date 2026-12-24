@@ -202,3 +202,44 @@
 .memory-floor-vase{z-index:6!important}
 .memory-load-warning{position:absolute;top:20px;right:25px;z-index:10;padding:8px 12px;background:#261713;color:#fff0d8;border-radius:8px;font:12px 'Plus Jakarta Sans',sans-serif}
 @media(max-width:650px){.memory-viewport{height:900px!important;min-height:900px!important}.memory-canvas{height:900px!important;min-height:900px!important;width:3000px!important;min-width:3000px!important}.memory-canvas:before{bottom:120px!important;height:56px!important}.memory-canvas:after{height:120px!important}}
+
+
+/* Final visual tuning: dense, small batik repeat; visible cream rail and timber floor */
+.memory-canvas{
+  background-size:48px 48px,48px 48px,48px 48px!important;
+  background-image:
+    radial-gradient(ellipse 7px 13px at 50% 23%,rgba(247,207,177,.25) 0 42%,transparent 52%),
+    radial-gradient(ellipse 7px 13px at 50% 77%,rgba(247,207,177,.25) 0 42%,transparent 52%),
+    radial-gradient(ellipse 13px 7px at 23% 50%,rgba(247,207,177,.25) 0 42%,transparent 52%),
+    radial-gradient(ellipse 13px 7px at 77% 50%,rgba(247,207,177,.25) 0 42%,transparent 52%),
+    radial-gradient(circle at 50% 50%,rgba(247,207,177,.3) 0 2px,transparent 3px)!important;
+  background-color:#74151e!important;
+}
+.memory-viewport{height:1080px!important;min-height:1080px!important;overflow-y:hidden!important}
+.memory-canvas{height:1080px!important;min-height:1080px!important}
+.memory-canvas:before{
+  left:0!important;right:0!important;top:auto!important;bottom:150px!important;
+  width:auto!important;height:74px!important;z-index:5!important;
+  background:linear-gradient(180deg,#fffdf6 0%,#e9dfcf 16%,#fbf5e9 52%,#d3c4aa 100%)!important;
+  border-top:6px solid #b69a72!important;border-bottom:8px double #9e8561!important;
+  box-shadow:0 -4px 12px #18070788,0 5px 14px #18070799!important;
+}
+.memory-canvas:after{
+  left:0!important;right:0!important;bottom:0!important;height:150px!important;z-index:4!important;
+  background-color:#70472f!important;
+  background-image:
+    linear-gradient(90deg,transparent 0 98%,rgba(24,10,5,.5) 98% 100%),
+    repeating-linear-gradient(0deg,transparent 0 70px,rgba(30,13,7,.72) 71px 74px),
+    repeating-linear-gradient(90deg,#936443 0 174px,#68432c 175px 178px,#805536 179px 348px)!important;
+  background-size:350px 100%,100% 74px,350px 100%!important;
+  border-top:10px solid #d0b68c!important;
+}
+.memory-photo{z-index:6!important}
+.memory-note{z-index:7!important}
+.memory-floor-vase{z-index:6!important}
+@media(max-width:650px){
+  .memory-viewport{height:900px!important;min-height:900px!important}
+  .memory-canvas{height:900px!important;min-height:900px!important}
+  .memory-canvas:before{bottom:120px!important;height:56px!important}
+  .memory-canvas:after{height:120px!important}
+}
