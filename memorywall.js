@@ -418,24 +418,21 @@
     button.disabled = true;
     status.textContent = "Menempelkan kenangan...";
     try {
-      const response = await fetch(API + "/archive_memory_notes", {
+      const ownerToken = createOwnerToken();
+      const response = await fetch(API + "/rpc/create_memory_note", {
         method: "POST",
-        headers: {
-          apikey: KEY,
-          Authorization: "Bearer " + KEY,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        },
-        body: JSON.stringify({
-          name, message, color, status: "approved",
-          position_x: Math.max(0, Math.min(4000, selectedWallPosition.x)),
-          position_y: Math.max(25, Math.min(760, selectedWallPosition.y))
-        })
+        headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_name: name, p_message: message, p_color: color, p_owner_token: ownerToken,
+          p_x: Math.max(0, Math.min(4000, selectedWallPosition.x)),
+          p_y: Math.max(25, Math.min(760, selectedWallPosition.y)) })
       });
       if (!response.ok) {
         const detail = await response.text().catch(() => "");
         throw new Error("Catatan gagal dikirim (" + response.status + "). " + detail.slice(0, 180));
       }
+      const createdId = await response.json();
+      ownerTokens[String(createdId)] = ownerToken;
+      saveOwnerTokens();
       form.reset();
       if (placementPreview) placementPreview.remove();
       placementPreview = null;
