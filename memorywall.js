@@ -21,6 +21,16 @@
   const rand = (min, max) => Math.round(min + Math.random() * (max - min));
   const shuffle = (items) => items.map((item) => ({ item, sort: Math.random() }))
     .sort((a, b) => a.sort - b.sort).map((entry) => entry.item);
+  const OWNER_KEY = "galaxxi-memorywall-owner-tokens";
+  const navType = performance.getEntriesByType("navigation")[0]?.type;
+  if (navType !== "reload") sessionStorage.removeItem(OWNER_KEY);
+  let ownerTokens = {};
+  try { ownerTokens = JSON.parse(sessionStorage.getItem(OWNER_KEY) || "{}"); } catch (_) {}
+  const saveOwnerTokens = () => sessionStorage.setItem(OWNER_KEY, JSON.stringify(ownerTokens));
+  function createOwnerToken() {
+    const bytes = new Uint8Array(32); crypto.getRandomValues(bytes);
+    return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+  }
 
   function loadPhotos() {
     const photos = [];
