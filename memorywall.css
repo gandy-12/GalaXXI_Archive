@@ -798,3 +798,15 @@
 .memory-note-pinned{animation:memory-paper-pin .72s cubic-bezier(.18,.8,.25,1) both;transform-origin:50% 12%}
 @keyframes memory-paper-pin{0%{opacity:0;transform:translateY(-95px) rotate(-12deg) scale(1.12);filter:blur(2px)}48%{opacity:1;transform:translateY(8px) rotate(4deg) scale(.97);filter:blur(0)}68%{transform:translateY(-3px) rotate(-2deg) scale(1.02)}84%{transform:translateY(1px) rotate(1deg) scale(1)}100%{opacity:1;transform:translateY(0) rotate(var(--tilt,1deg)) scale(1);filter:none}}
 @media(prefers-reduced-motion:reduce){.memory-note-pinned{animation:none}}
+
+/* Memory Wall visitor interaction and realistic paper pinning */
+.memory-wall-announcement{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;background:#211713;border-top:1px solid #b18b50;color:#e8d5ad;font:600 12px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;text-align:center;pointer-events:none;user-select:none}
+.memory-note-owner{cursor:grab;touch-action:none}
+.memory-note-owner.memory-note-dragging{cursor:grabbing;z-index:40!important;transition:none;box-shadow:0 22px 35px #0008}
+.memory-note-owner-actions{position:absolute;right:-9px;top:-10px;z-index:5}
+.memory-note-delete{width:25px;height:25px;border:1px solid #fff9;border-radius:50%;background:#8e2c2c;color:#fff;font:700 17px/1 sans-serif;cursor:pointer;box-shadow:0 2px 7px #0005}
+.memory-note-pinned{animation:memory-paper-pin-real 1.05s cubic-bezier(.2,.78,.18,1) both;transform-origin:50% 8%}
+@keyframes memory-paper-pin-real{0%{opacity:0;transform:translateY(-125px) rotate(-15deg) scale(1.08);filter:drop-shadow(0 18px 9px #0005)}38%{opacity:1;transform:translateY(7px) rotate(5deg) scale(.985);filter:drop-shadow(0 11px 7px #0006)}55%{transform:translateY(-4px) rotate(-3deg) scale(1.015)}68%{transform:translateY(2px) rotate(1.8deg) scale(.995)}82%{transform:translateY(-1px) rotate(-.7deg) scale(1)}100%{opacity:1;transform:rotate(var(--tilt,1deg)) scale(1);filter:drop-shadow(0 12px 12px #0005)}}
+.memory-note-pinned:after{animation:memory-paper-fold .9s .12s ease-out both}
+@keyframes memory-paper-fold{0%{transform:scale(.15) rotate(24deg);transform-origin:100% 100%;opacity:.2}45%{transform:scale(1.22) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.memory-note-pinned,.memory-note-pinned:after{animation:none}}
