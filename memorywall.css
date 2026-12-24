@@ -769,3 +769,11 @@
     min-height: 390px;
   }
 }
+
+
+/* Stage 6: keep the complete 1080px room visible on desktop. */
+@media (min-width: 900px) {
+  .memory-room { height: auto !important; min-height: 0 !important; }
+  .memory-viewport { flex: 0 0 1080px !important; height: 1080px !important; min-height: 1080px !important; overflow-x: auto !important; overflow-y: hidden !important; }
+  .memory-canvas { height: 1080px !important; min-height: 1080px !important; }
+}
