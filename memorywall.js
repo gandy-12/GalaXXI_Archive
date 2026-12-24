@@ -32,7 +32,7 @@ async function loadPhotos(){
   const res=await fetch(API+"/archive_albums?select=id,title,cover_url,is_published&id=not.is.null&is_published=eq.true",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
   if(res.ok){const albums=await res.json();for(const a of albums){if(a.cover_url)items.push({src:a.cover_url,title:a.title});}}
  }catch(e){console.info("Memory Wall: album tambahan belum tersedia.");}
- const unique=[...new Map(items.filter(x=>x.src&&!/\\.JPG$/i.test(x.src.replace(/\\.JPG$/i,".JPG"))?true:!x.src.endsWith("/.JPG")).map(x=>[x.src,x])).values()];
+ const unique=[...new Map(items.filter(x=>x.src&&!/(^|\\/)\\.JPG$/i.test(x.src)).map(x=>[x.src,x])).values()];
  return shuffle(unique).slice(0,8);
 }
 async function loadNotes(){
