@@ -147,6 +147,67 @@
     const message = document.createElement("div");
     message.textContent = note.message || "";
     el.append(pin, message);
+    const ownerToken = ownerTokens[String(note.id)];
+    if (ownerToken) {
+      el.classList.add("memory-note-owner");
+      const controls = document.createElement("div");
+      controls.className = "memory-note-owner-actions";
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "memory-note-delete";
+      remove.textContent = "×";
+      remove.title = "Hapus sticky note ini";
+      remove.addEventListener("click", async event => {
+        event.stopPropagation();
+        if (!confirm("Hapus sticky note milikmu?")) return;
+        remove.disabled = true;
+        try {
+          const response = await fetch(API + "/rpc/delete_own_memory_note", {
+            method: "POST",
+            headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ p_id: note.id, p_owner_token: ownerToken })
+          });
+          if (!response.ok) throw new Error("Catatan gagal dihapus.");
+          delete ownerTokens[String(note.id)];
+          saveOwnerTokens();
+          await render();
+        } catch (error) { remove.disabled = false; alert(error.message); }
+      });
+      controls.append(remove);
+      el.append(controls);
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      el.addEventListener("pointerdown", event => {
+        if (event.target.closest("button") || (event.button !== undefined && event.button !== 0)) return;
+        dragging = true;
+        el.setPointerCapture(event.pointerId);
+        sx = event.clientX; sy = event.clientY;
+        ox = Number(note.position_x ?? x); oy = Number(note.position_y ?? y);
+        el.classList.add("memory-note-dragging");
+      });
+      el.addEventListener("pointermove", event => {
+        if (!dragging) return;
+        const rect = canvas.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(4000, ox + (event.clientX - sx) * canvas.offsetWidth / rect.width));
+        const ny = Math.max(25, Math.min(760, oy + (event.clientY - sy) * canvas.offsetHeight / rect.height));
+        el.style.left = nx + "px"; el.style.top = ny + "px";
+      });
+      const finish = async () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove("memory-note-dragging");
+        try {
+          const response = await fetch(API + "/rpc/move_own_memory_note", {
+            method: "POST",
+            headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ p_id: note.id, p_owner_token: ownerToken,
+              p_x: Math.round(parseFloat(el.style.left)), p_y: Math.round(parseFloat(el.style.top)) })
+          });
+          if (!response.ok) throw new Error("Posisi sticky note gagal disimpan.");
+        } catch (error) { alert(error.message); await render(); }
+      };
+      el.addEventListener("pointerup", finish);
+      el.addEventListener("pointercancel", finish);
+    }
 
     if (note.name) {
       const name = document.createElement("small");
