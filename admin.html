@@ -84,6 +84,11 @@ button,.btn{border:0;border-radius:13px;padding:13px 18px;background:linear-grad
 .memory-admin-ornament:nth-last-child(2){border:0;background:transparent;color:#f0dcae;font-size:30px}
 @media(max-width:900px){.memory-admin-board{aspect-ratio:2.2/1;min-height:240px}.memory-admin-photo-slot{width:13%;height:27%}.memory-admin-note{width:15%;min-height:58px}}
 
+
+/* Keep the admin document scrollable on desktop and mobile. */
+html{height:auto!important;min-height:100%;overflow-y:auto!important;}
+body{height:auto!important;min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important;}
+.wrap{height:auto!important;min-height:100vh!important;overflow:visible!important;}
 </style>
 </head>
 <body><main class="wrap">
