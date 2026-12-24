@@ -268,3 +268,14 @@
   radial-gradient(ellipse 9px 5px at 77% 50%,rgba(247,207,177,.24) 0 42%,transparent 53%),
   radial-gradient(circle at 50% 50%,rgba(247,207,177,.28) 0 1.5px,transparent 2.5px)!important}
 }
+
+
+/* Restore normal page scrolling; keep the gallery itself horizontally scrollable. */
+@media (min-width: 900px){
+  html, body{
+    height:auto!important;
+    min-height:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+}
