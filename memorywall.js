@@ -224,8 +224,19 @@
     return el;
   }
 
+  function addGalleryBarrier() {
+    const barrier = document.createElement("div");
+    barrier.className = "memory-gallery-barrier";
+    const posts = [];
+    for (let x = 0; x <= 4200; x += 250) {
+      posts.push(`<g transform="translate(${x},0)"><ellipse cx="0" cy="150" rx="34" ry="8" fill="#000" opacity=".18"/><path d="M-12 145 L-8 20 Q0 8 8 20 L12 145Z" fill="url(#gold)" stroke="#8e6a35" stroke-width="2"/><ellipse cy="145" rx="29" ry="7" fill="url(#gold)"/><path d="M-8 18 Q0 -3 8 18Z" fill="url(#gold)" stroke="#8e6a35" stroke-width="1.5"/><circle cy="8" r="8" fill="url(#gold)" stroke="#8e6a35" stroke-width="1.5"/></g>`);
+    }
+    barrier.innerHTML = `<svg viewBox="0 0 4200 165" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gold" x1="0" x2="1"><stop stop-color="#805b2e"/><stop offset=".35" stop-color="#f5d58b"/><stop offset=".62" stop-color="#c29345"/><stop offset="1" stop-color="#76512b"/></linearGradient><linearGradient id="rope" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7770"/><stop offset=".45" stop-color="#c40016"/><stop offset="1" stop-color="#78000b"/></linearGradient></defs><g fill="none" stroke="url(#rope)" stroke-width="11" stroke-linecap="round">${Array.from({length:17},(_,i)=>{const x=i*250;return `<path d="M ${x} 28 Q ${x+125} 92 ${x+250} 28"/>`}).join("")}</g>${posts.join("")}</svg>`;
+    canvas.appendChild(barrier);
+  }
+
   function addRoomDecor() {
-    const hero = document.createElement("div");
+    addGalleryBarrier();\n    const hero = document.createElement("div");
     hero.className = "memory-wall-hero-title";
     hero.innerHTML = '<span>THE GALAXXI MEMORY WALL</span><strong>Where Every Moment<br>Becomes a Memory</strong><i>✦ &nbsp; EST. 2025 &nbsp; ✦</i>';
     canvas.appendChild(hero);
@@ -270,7 +281,7 @@
   }
 
   async function render() {
-    canvas.querySelectorAll(".memory-photo,.memory-note,.memory-ornament,.memory-floor-vase").forEach((item) => item.remove());
+    canvas.querySelectorAll(".memory-photo,.memory-note,.memory-ornament,.memory-floor-vase,.memory-gallery-barrier").forEach((item) => item.remove());
 
     const photos = loadPhotos();
     try {
