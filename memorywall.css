@@ -971,3 +971,30 @@
 @media(max-width:899px) {
   .memory-gallery-barrier { bottom:120px; height:145px; }
 }
+
+
+/* Fit the complete gallery backdrop to the reference image's 2048:681 ratio.
+   Keep the inner canvas larger in CSS coordinates so photos and notes remain draggable. */
+.memory-viewport {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  cursor: grab;
+  scrollbar-width: thin;
+}
+.memory-viewport:active { cursor: grabbing; }
+.memory-canvas {
+  zoom: .487619 !important;
+  width: 4200px !important;
+  min-width: 4200px !important;
+  height: 1397px !important;
+  min-height: 1397px !important;
+}
+@media (max-width: 899px) {
+  .memory-canvas {
+    zoom: .487619 !important;
+    width: 4200px !important;
+    min-width: 4200px !important;
+    height: 1397px !important;
+    min-height: 1397px !important;
+  }
+}
