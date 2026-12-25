@@ -26,6 +26,7 @@ async function showDashboard(user) {
   await verifyAdmin(user);
   loginPanel.classList.add("hidden"); dashboard.classList.remove("hidden");
   await loadAdminAlbums();
+  window.dispatchEvent(new Event("galaxxi-admin-ready"));
 }
 async function loadAdminAlbums() {
   const list=$("albumList"); list.textContent="Memuat album...";
