@@ -175,20 +175,27 @@
       });
       controls.append(remove);
       el.append(controls);
-      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      let dragging = false, grabX = 0, grabY = 0;
       el.addEventListener("pointerdown", event => {
         if (event.target.closest("button") || (event.button !== undefined && event.button !== 0)) return;
+        const wallRect = canvas.getBoundingClientRect();
+        const scaleX = canvas.offsetWidth / wallRect.width;
+        const scaleY = canvas.offsetHeight / wallRect.height;
+        const noteRect = el.getBoundingClientRect();
         dragging = true;
+        grabX = (event.clientX - noteRect.left) * scaleX;
+        grabY = (event.clientY - noteRect.top) * scaleY;
         el.setPointerCapture(event.pointerId);
-        sx = event.clientX; sy = event.clientY;
-        ox = Number(note.position_x ?? x); oy = Number(note.position_y ?? y);
         el.classList.add("memory-note-dragging");
+        event.preventDefault();
       });
       el.addEventListener("pointermove", event => {
         if (!dragging) return;
         const rect = canvas.getBoundingClientRect();
-        const nx = Math.max(0, Math.min(4000, ox + (event.clientX - sx) * canvas.offsetWidth / rect.width));
-        const ny = Math.max(25, Math.min(760, oy + (event.clientY - sy) * canvas.offsetHeight / rect.height));
+        const scaleX = canvas.offsetWidth / rect.width;
+        const scaleY = canvas.offsetHeight / rect.height;
+        const nx = Math.max(0, Math.min(4000, (event.clientX - rect.left) * scaleX - grabX));
+        const ny = Math.max(25, Math.min(760, (event.clientY - rect.top) * scaleY - grabY));
         el.style.left = nx + "px"; el.style.top = ny + "px";
       });
       const finish = async () => {
@@ -319,6 +326,12 @@
     openNoteForm({ x, y });
   });
 
+  const colorPreview = form.querySelector(".memory-note-color-preview");
+  Array.from(form.querySelectorAll('input[name="color"]')).forEach(input => input.addEventListener("change", () => {
+    if (!colorPreview) return;
+    colorPreview.className = "memory-note-color-preview memory-note-" + input.value;
+    colorPreview.textContent = "Pratinjau warna sticky note";
+  }));
   function closeModal() {
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
