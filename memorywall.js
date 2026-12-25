@@ -61,7 +61,7 @@
     });
 
     const unique = [...new Map(photos.map((photo) => [photo.src, photo])).values()];
-    return unique.slice(0, 14);
+    return shuffle(unique).slice(0, 14);
   }
 
   // Dua baris dengan tujuh lajur menjaga foto tetap di dalam dinding.
@@ -225,10 +225,18 @@
   }
 
   function addRoomDecor() {
+    const hero = document.createElement("div");
+    hero.className = "memory-wall-hero-title";
+    hero.innerHTML = '<span>THE GALAXXI MEMORY WALL</span><strong>Where Every Moment<br>Becomes a Memory</strong><i>✦ &nbsp; EST. 2025 &nbsp; ✦</i>';
+    canvas.appendChild(hero);
+
     const decorations = [
       { kind: "crest", label: "GalaXXI", x: 520, y: 22, scale: 1 },
-      { kind: "star", label: "✦", x: 1640, y: 35, scale: 1.3 },
-      { kind: "orbit", label: "XXI", x: 2780, y: 18, scale: 1 }
+      { kind: "star", label: "✦", x: 1120, y: 12, scale: .9 },
+      { kind: "star", label: "✧", x: 1640, y: 22, scale: 1.1 },
+      { kind: "orbit", label: "XXI", x: 2780, y: 18, scale: 1 },
+      { kind: "star", label: "✦", x: 3460, y: 16, scale: 1.2 },
+      { kind: "star", label: "✧", x: 3900, y: 34, scale: .8 }
     ];
 
     [760, 2050, 3500].forEach((x) => {
