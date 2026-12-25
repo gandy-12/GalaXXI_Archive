@@ -94,7 +94,7 @@ async function load(){
    const info=document.createElement("div");info.className="album-main";
    const title=document.createElement("strong");title.textContent=(note.name||"Anonim")+" · "+new Date(note.created_at).toLocaleString("id-ID");
    const body=document.createElement("p");body.textContent=note.message;body.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd5e1;margin:7px 0";
-   const meta=document.createElement("span");meta.textContent="Warna "+note.color+" · Posisi "+(note.position_x??"otomatis")+", "+(note.position_y??"otomatis)";
+   const meta=document.createElement("span");meta.textContent="Warna "+note.color+" · Posisi "+(note.position_x??"otomatis")+", "+(note.position_y??"otomatis");
    info.append(title,body,meta);const actions=document.createElement("div");actions.className="album-actions";
    const del=document.createElement("button");del.className="danger";del.textContent="Hapus";del.onclick=()=>remove(note.id);actions.append(del);
    item.append(info,actions);list.append(item);
