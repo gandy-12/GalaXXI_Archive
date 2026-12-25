@@ -236,7 +236,7 @@
   }
 
   function addRoomDecor() {
-    addGalleryBarrier();\n    const hero = document.createElement("div");
+    const hero = document.createElement("div");
     hero.className = "memory-wall-hero-title";
     hero.innerHTML = '<span>THE GALAXXI MEMORY WALL</span><strong>Where Every Moment<br>Becomes a Memory</strong><i>✦ &nbsp; EST. 2025 &nbsp; ✦</i>';
     canvas.appendChild(hero);
