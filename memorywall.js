@@ -342,6 +342,10 @@
     const x = Math.round((event.clientX - rect.left) * canvas.offsetWidth / rect.width);
     const y = Math.round((event.clientY - rect.top) * canvas.offsetHeight / rect.height);
     if (y < 25 || y > 760 || x < 0 || x > 4000) return;
+    // Sisakan area plakat bagian atas-tengah agar foto/catatan tidak menimpanya.
+    const plaqueLeft = (canvas.offsetWidth - 760) / 2;
+    const plaqueRight = (canvas.offsetWidth + 760) / 2;
+    if (x >= plaqueLeft && x <= plaqueRight && y <= 160) return;
     openNoteForm({ x, y });
   });
 
