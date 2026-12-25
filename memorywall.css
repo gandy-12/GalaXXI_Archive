@@ -819,3 +819,9 @@
 .memory-note-pinned{animation:memory-paper-pin-real .48s cubic-bezier(.2,.78,.18,1) both}
 .memory-note-pinned:after{animation:memory-paper-fold .42s .06s ease-out both}
 @media(prefers-reduced-motion:reduce){.memory-note-pinned,.memory-note-pinned:after{animation:none}}
+
+/* Stable drag anchoring: the note stays attached to the exact grabbed point. */
+.memory-note-owner{touch-action:none;user-select:none}
+.memory-note-owner.memory-note-dragging{transition:none!important;transform:rotate(var(--tilt,1deg))!important;will-change:left,top}
+.memory-note-color-preview{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 6px;padding:10px 16px 14px;border-radius:2px;box-shadow:0 4px 10px #0002;color:#433a2e;font:600 18px/1.1 'Caveat',cursive;transition:background-color .16s ease}
+.memory-note-color-preview:after{content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;background:linear-gradient(135deg,rgba(0,0,0,.12),rgba(255,255,255,.8));clip-path:polygon(0 0,100% 100%,100% 0)}
