@@ -34,24 +34,62 @@
 <script>
 (function(){
 'use strict';
-const list=typeof albums!=='undefined'&&Array.isArray(albums)?albums:[];
+const API='https://jtrhxphcjkczrdsquycp.supabase.co/rest/v1';
+const KEY='sb_publishable_Y1m4gNHjiiS6SVwBVpfmng_NRA8uO_7';
 const fmt=n=>new Intl.NumberFormat('id-ID').format(n);
-const albumTotal=document.getElementById('albumTotal');
-const categoryTotal=document.getElementById('categoryTotal');
-const visitTotal=document.getElementById('visitTotal');
-const albumTable=document.getElementById('albumTable');
-const categoryTable=document.getElementById('categoryTable');
-const lastVisit=document.getElementById('lastVisit');
-const categories=[...new Set(list.map(a=>a.category).filter(Boolean))];
-albumTotal.textContent=fmt(list.length);
-categoryTotal.textContent=fmt(categories.length);
-try{visitTotal.textContent=fmt(Number(localStorage.getItem('galaxxiVisits')||0));const last=localStorage.getItem('galaxxiLastVisit');if(last){const date=new Date(last);lastVisit.textContent=date.toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'});}}catch(error){visitTotal.textContent='0';}
-if(!list.length){albumTable.innerHTML='<div class="empty">Data album belum tersedia.</div>';categoryTable.innerHTML='<div class="empty">Data kategori belum tersedia.</div>';return;}
-albumTable.innerHTML='<div class="row head"><span>Album</span><span>Kategori</span><span>Foto</span><span>Tanggal</span></div>'+list.map(a=>'<div class="row"><strong>'+escapeHtml(a.title||'Tanpa Judul')+'</strong><span class="badge">'+escapeHtml(a.category||'-')+'</span><span>'+(a.unlimited?'∞':fmt(Number(a.photos||0)))+'</span><span class="muted">'+escapeHtml(a.date||'-')+'</span></div>').join('');
-const counts={};list.forEach(a=>{if(a.category)counts[a.category]=(counts[a.category]||0)+1;});
-const values=Object.values(counts);const max=values.length?Math.max(...values):1;
-categoryTable.innerHTML=Object.entries(counts).map(([name,count])=>'<div class="row" style="grid-template-columns:1fr 80px"><strong>'+escapeHtml(name)+'</strong><strong>'+count+'</strong><div style="grid-column:1/-1" class="bar"><i style="width:'+(count/max*100)+'%"></i></div></div>').join('');
-function escapeHtml(value){return String(value).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+const $=id=>document.getElementById(id);
+const albumTotal=$('albumTotal'),categoryTotal=$('categoryTotal'),visitTotal=$('visitTotal');
+const albumTable=$('albumTable'),categoryTable=$('categoryTable'),lastVisit=$('lastVisit');
+function escapeHtml(value){return String(value??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function localDate(value){
+ if(!value)return 'Tanggal belum ditentukan';
+ const date=new Date(value+'T00:00:00Z');
+ return Number.isNaN(date.getTime())?'Tanggal belum ditentukan':new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(date);
+}
+function showVisits(){
+ try{
+  visitTotal.textContent=fmt(Number(localStorage.getItem('galaxxiVisits')||0));
+  const last=localStorage.getItem('galaxxiLastVisit');
+  if(last){const date=new Date(last);lastVisit.textContent=Number.isNaN(date.getTime())?'Belum ada data':date.toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'});}
+ }catch(error){visitTotal.textContent='0';lastVisit.textContent='Data browser tidak tersedia';}
+}
+function render(albums){
+ const categories=[...new Set(albums.map(a=>a.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+ albumTotal.textContent=fmt(albums.length);
+ categoryTotal.textContent=fmt(categories.length);
+ if(!albums.length){
+  albumTable.innerHTML='<div class="row"><span>Data album belum tersedia.</span></div>';
+  categoryTable.innerHTML='<div class="row"><span>Data kategori belum tersedia.</span></div>';
+  return;
+ }
+ const sorted=[...albums].sort((a,b)=>(b.sortDate||'').localeCompare(a.sortDate||''));
+ albumTable.innerHTML='<div class="row head"><span>Album</span><span>Kategori</span><span>Foto</span><span>Tanggal</span></div>'+sorted.map(a=>'<div class="row"><strong>'+escapeHtml(a.title||'Tanpa Judul')+'</strong><span class="badge">'+escapeHtml(a.category||'-')+'</span><span>'+(a.unlimited?'∞':fmt(Number(a.photos||0)))+'</span><span class="muted">'+escapeHtml(a.date||'-')+'</span></div>').join('');
+ const counts={};albums.forEach(a=>{if(a.category)counts[a.category]=(counts[a.category]||0)+1;});
+ const max=Math.max(1,...Object.values(counts));
+ categoryTable.innerHTML=Object.entries(counts).sort((a,b)=>a[0].localeCompare(b[0],'id')).map(([name,count])=>'<div class="row" style="grid-template-columns:1fr 80px"><strong>'+escapeHtml(name)+'</strong><strong>'+fmt(count)+'</strong><div style="grid-column:1/-1" class="bar"><i style="width:'+(count/max*100)+'%"></i></div></div>').join('');
+}
+async function loadAlbums(){
+ const local=typeof albums!=='undefined'&&Array.isArray(albums)?albums.map(a=>({...a,sortDate:a.sortDate||''})):[];
+ try{
+  const headers={apikey:KEY,Authorization:'Bearer '+KEY};
+  const response=await fetch(API+'/archive_albums?select=id,title,category,description,event_date,photo_count,drive_url,cover_url,created_at&is_published=eq.true&order=event_date.desc.nullslast',{headers,signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw new Error('Supabase '+response.status);
+  const rows=await response.json();
+  const remote=rows.map(row=>({
+   id:'supabase-'+row.id,title:row.title||'Album tanpa judul',category:row.category||'Lainnya',
+   description:row.description||'',date:localDate(row.event_date),photos:Number(row.photo_count||0),
+   unlimited:false,sortDate:row.event_date||row.created_at||'',source:'supabase'
+  }));
+  render([...local,...remote]);
+ }catch(error){
+  console.warn('Album Supabase belum dapat dimuat; statistik menampilkan album lokal.',error);
+  render(local);
+  const note=document.createElement('p');note.className='note';note.textContent='Sebagian data album dari server belum dapat dimuat. Angka saat ini hanya mencakup arsip lokal.';
+  albumTable.insertAdjacentElement('afterend',note);
+ }
+}
+showVisits();
+loadAlbums();
 if(typeof lucide!=='undefined')lucide.createIcons();
 })();
 </script>
