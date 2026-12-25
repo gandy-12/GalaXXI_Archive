@@ -927,3 +927,47 @@
   .memory-canvas:before { bottom:120px !important; height:225px !important; }
   .memory-canvas:after { height:120px !important; }
 }
+
+
+/* Gold stanchions and red velvet rope from the supplied gallery reference. */
+.memory-gallery-barrier {
+  position:absolute;
+  z-index:5;
+  left:0;
+  right:0;
+  bottom:120px;
+  height:165px;
+  pointer-events:none;
+}
+.memory-gallery-barrier svg { display:block; width:100%; height:100%; overflow:visible; }
+.memory-floor-vase {
+  z-index:6 !important;
+  width:72px !important;
+  height:70px !important;
+  bottom:15px !important;
+  border-radius:8px 8px 24px 24px !important;
+  background:linear-gradient(90deg,#8c542f,#d6a66a 45%,#a66d3e) !important;
+}
+.memory-floor-vase:before {
+  top:-78px !important;
+  left:50% !important;
+  width:8px !important;
+  height:86px !important;
+  border-radius:100% !important;
+  background:linear-gradient(90deg,#24482e,#73965a,#29452b) !important;
+  transform:translateX(-50%) rotate(-8deg) !important;
+  box-shadow:-24px 14px 0 -1px #41683c,22px 7px 0 -1px #527b43,-14px -10px 0 -2px #76945a,18px -18px 0 -2px #3b6038;
+}
+.memory-floor-vase:after {
+  content:"✿  ✿  ✿" !important;
+  top:-91px !important;
+  left:-10px !important;
+  width:90px !important;
+  color:#f4d35e !important;
+  font-size:23px !important;
+  letter-spacing:1px;
+  text-shadow:12px -13px #f5df76,-15px -7px #f6d65b,27px 4px #fff0a0 !important;
+}
+@media(max-width:899px) {
+  .memory-gallery-barrier { bottom:120px; height:145px; }
+}
