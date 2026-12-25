@@ -1002,7 +1002,7 @@
 
 /* Supplied image is the complete wall, trim, rope and floor in one layer. */
 .memory-canvas {
-  background: #07152b url("assets/memorywall-wall.webp.png") center center / 100% 100% no-repeat !important;
+  background: #07152b url("assets/memorywall-wall.webp") center center / 100% 100% no-repeat !important;
 }
 .memory-canvas::before,
 .memory-canvas::after,
