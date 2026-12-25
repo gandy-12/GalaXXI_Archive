@@ -17,14 +17,14 @@ body{background:#0b1714}.memory-page-nav{display:flex;justify-content:space-betw
 <div class="memory-wall-heading"><span class="eyebrow">GalaXXI · Memory Gallery</span><h2>The Hall of Memories</h2><p>Some moments deserve a frame. Some words deserve a place to stay.</p></div>
 <div class="memory-room"><div class="memory-room-top"><span>✦ The memory exhibition · Walk through our stories</span><div class="memory-room-actions"><button type="button" data-memory-prev aria-label="Geser ke kiri">←</button><button type="button" data-memory-next aria-label="Geser ke kanan">→</button></div></div><div class="memory-viewport" aria-label="Dinding galeri kenangan, geser ke kiri atau kanan"><div class="memory-canvas"><div class="memory-wall-label">GalaXXI · A Living Collection</div></div></div><div class="memory-wall-announcement" role="note">✦ Klik di mana saja pada dinding untuk menambahkan sticky notes ✦</div></div>
 <div class="memory-note-modal" role="dialog" aria-modal="true" aria-labelledby="memoryNoteTitle" aria-hidden="true"><form class="memory-note-paper" id="memoryNoteForm"><h3 id="memoryNoteTitle">Leave a little memory...</h3><input name="name" maxlength="40" placeholder="Namamu (opsional)" aria-label="Nama pengirim"><textarea name="message" maxlength="3000" required placeholder="Tuliskan kenangan atau pesanmu di sini..."></textarea>
-<p class="memory-placement-instruction">Setelah menulis pesan, klik langsung titik pada dinding tempat kamu ingin menempelkan kertas. Kertas boleh saling bertumpuk.</p><div class="memory-color-picker" aria-label="Pilih warna kertas">
+<p class="memory-placement-instruction">Sticky notes bisa digeser dan dihapus setelah ditempel.</p><div class="memory-color-picker" aria-label="Pilih warna kertas">
 <input type="radio" name="color" id="memory-vanilla" value="vanilla" aria-label="Vanilla" checked><label for="memory-vanilla" style="background:#f7e7ad" title="Vanilla"></label>
 <input type="radio" name="color" id="memory-strawberry" value="strawberry" aria-label="Strawberry"><label for="memory-strawberry" style="background:#f5cbd2" title="Strawberry"></label>
 <input type="radio" name="color" id="memory-sky" value="sky" aria-label="Sky"><label for="memory-sky" style="background:#cfe6f4" title="Sky"></label>
 <input type="radio" name="color" id="memory-pistachio" value="pistachio" aria-label="Pistachio"><label for="memory-pistachio" style="background:#d8e8c5" title="Pistachio"></label>
 <input type="radio" name="color" id="memory-lavender" value="lavender" aria-label="Lavender"><label for="memory-lavender" style="background:#ded2f0" title="Lavender"></label>
 <input type="radio" name="color" id="memory-peach" value="peach" aria-label="Peach"><label for="memory-peach" style="background:#f8d7c0" title="Peach"></label>
-</div><div class="memory-form-actions"><button type="button" data-memory-close>Batal</button><button type="button" data-memory-pick>Pilih titik di papan</button><button type="submit">Tempelkan</button></div><p class="memory-note-status" aria-live="polite"></p></form></div>
+</div><div class="memory-form-actions"><button type="button" data-memory-close>Batal</button><button type="submit">Tempelkan</button></div><p class="memory-note-status" aria-live="polite"></p></form></div>
 </section>
 </main>
 <script src="albums.js"></script><script src="memorywall.js"></script>
