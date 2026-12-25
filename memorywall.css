@@ -1049,3 +1049,42 @@
     max-height:88px !important;
   }
 }
+
+
+/* Match the viewport to the scaled 2048:681 reference artwork.
+   The previous 900/1080px viewport exposed the burgundy room background below it. */
+.memory-room {
+  background: transparent !important;
+}
+.memory-viewport {
+  flex: 0 0 681.4px !important;
+  height: 681.4px !important;
+  min-height: 681.4px !important;
+  max-height: 681.4px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+.memory-canvas {
+  zoom: .487619 !important;
+  width: 4200px !important;
+  min-width: 4200px !important;
+  height: 1397px !important;
+  min-height: 1397px !important;
+  max-height: 1397px !important;
+}
+@media (max-width: 899px) {
+  .memory-viewport {
+    flex: 0 0 681.4px !important;
+    height: 681.4px !important;
+    min-height: 681.4px !important;
+    max-height: 681.4px !important;
+  }
+  .memory-canvas {
+    zoom: .487619 !important;
+    width: 4200px !important;
+    min-width: 4200px !important;
+    height: 1397px !important;
+    min-height: 1397px !important;
+    max-height: 1397px !important;
+  }
+}
