@@ -865,3 +865,65 @@
   .memory-wall-hero-title strong{font-size:25px}
   .memory-wall-hero-title span{font-size:8px}
 }
+
+
+/* Reference recreation: navy gallery wall, cream paneling, velvet rope and timber floor. */
+.memory-canvas {
+  background-color: #08172f !important;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(112,139,174,.12), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23536b8c' stroke-opacity='.28' stroke-width='1.15'%3E%3Cpath d='M90 8 C75 25 75 40 90 52 C105 40 105 25 90 8Z M90 52 C70 65 70 82 90 94 C110 82 110 65 90 52Z M90 94 C75 108 75 126 90 140 C105 126 105 108 90 94Z M90 140 C78 150 80 165 90 174 C100 165 102 150 90 140Z'/%3E%3Cpath d='M8 90 C25 75 40 75 52 90 C40 105 25 105 8 90Z M52 90 C65 70 82 70 94 90 C82 110 65 110 52 90Z M94 90 C108 75 126 75 140 90 C126 105 108 105 94 90Z M140 90 C150 78 165 80 174 90 C165 100 150 102 140 90Z'/%3E%3Cpath d='M28 28 Q45 12 62 28 Q45 44 28 28Z M118 28 Q135 12 152 28 Q135 44 118 28Z M28 118 Q45 102 62 118 Q45 134 28 118Z M118 118 Q135 102 152 118 Q135 134 118 118Z'/%3E%3Ccircle cx='90' cy='90' r='13'/%3E%3Cpath d='M90 70 Q105 82 90 90 Q75 82 90 70 M110 90 Q98 105 90 90 Q98 75 110 90 M90 110 Q75 98 90 90 Q105 98 90 110 M70 90 Q82 75 90 90 Q82 105 70 90'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 180px 180px !important;
+}
+.memory-canvas:before {
+  bottom: 120px !important;
+  height: 225px !important;
+  border: 0 !important;
+  background-color: #eee9df !important;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(157,139,111,.9) 119px 122px, transparent 123px 126px),
+    repeating-linear-gradient(90deg, transparent 0 112px, rgba(255,255,255,.95) 113px 115px, transparent 116px 126px),
+    linear-gradient(180deg,#f8f4eb,#e8e1d5 100%) !important;
+  box-shadow: inset 0 9px 0 #c4b79f, inset 0 14px 0 #fffaf0, 0 -2px 7px #0005 !important;
+}
+.memory-canvas:after {
+  height: 120px !important;
+  border-top: 8px solid #b69a72 !important;
+  background-color: #986b45 !important;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 2px, rgba(65,39,23,.35) 3px 4px, transparent 5px 118px),
+    repeating-linear-gradient(0deg, transparent 0 28px, rgba(57,34,21,.28) 29px 31px),
+    repeating-linear-gradient(90deg,#bd8b5c 0 118px,#a4774d 119px 121px,#c29260 122px 238px) !important;
+  background-size: 100% 100%,100% 31px,238px 100% !important;
+}
+/* Repeating gold stanchions and the continuous red velvet rope. */
+.memory-canvas {
+  background-image:
+    linear-gradient(to bottom, transparent 0 66.2%, #eee9df 66.2% 87.2%, transparent 87.2%),
+    radial-gradient(ellipse at 50% 50%, rgba(112,139,174,.12), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23536b8c' stroke-opacity='.28' stroke-width='1.15'%3E%3Cpath d='M90 8Q60 35 90 52Q120 35 90 8ZM90 52Q55 80 90 94Q125 80 90 52ZM90 94Q60 120 90 140Q120 120 90 94ZM8 90Q35 60 52 90Q35 120 8 90ZM52 90Q80 55 94 90Q80 125 52 90ZM94 90Q120 60 140 90Q120 120 94 90Z'/%3E%3Cpath d='M28 28Q45 12 62 28Q45 44 28 28ZM118 28Q135 12 152 28Q135 44 118 28ZM28 118Q45 102 62 118Q45 134 28 118ZM118 118Q135 102 152 118Q135 134 118 118Z'/%3E%3Ccircle cx='90' cy='90' r='13'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%,100% 100%,180px 180px !important;
+}
+.memory-canvas:before {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 116px, #a88a5d 117px 120px, transparent 121px 124px),
+    repeating-linear-gradient(90deg, transparent 0 111px, rgba(255,255,255,.8) 112px 114px, transparent 115px 124px),
+    linear-gradient(180deg,#f8f4eb,#e8e1d5) !important;
+}
+.memory-canvas:before {
+  box-shadow: inset 0 9px 0 #c4b79f, inset 0 14px 0 #fffaf0 !important;
+}
+/* Velvet rope and stanchion hardware sit over the lower wall trim. */
+.memory-canvas .memory-reference-rope { display:none; }
+.memory-wall-label, .memory-wall-hero-title, .memory-ornament { display:none !important; }
+.memory-floor-vase {
+  bottom: 20px !important;
+  width: 68px !important;
+  height: 82px !important;
+  background: linear-gradient(90deg,#8a5835,#d6b17a 48%,#8a5835) !important;
+}
+@media (min-width: 900px) {
+  .memory-canvas { height:1080px !important; min-height:1080px !important; }
+  .memory-canvas:before { bottom:120px !important; height:225px !important; }
+  .memory-canvas:after { height:120px !important; }
+}
