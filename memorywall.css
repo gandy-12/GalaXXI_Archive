@@ -240,8 +240,8 @@
 .memory-note {
   position: absolute;
   z-index: 7 !important;
-  width: 185px;
-  min-height: 160px;
+  width: 176px;
+  min-height: 176px;
   overflow: visible;
   padding: 17px 15px 27px;
   color: #433a2e;
@@ -617,8 +617,8 @@
   position: absolute;
   z-index: 4;
   box-sizing: border-box;
-  width: 4.4%;
-  min-height: 14.8%;
+  width: 4.1%;
+  min-height: 15.2%;
   max-height: 20.4%;
   overflow: hidden;
   padding: .4cqw .36cqw .65cqw;
@@ -825,3 +825,43 @@
 .memory-note-owner.memory-note-dragging{transition:none!important;transform:rotate(var(--tilt,1deg))!important;will-change:left,top}
 .memory-note-color-preview{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 6px;padding:10px 16px 14px;border-radius:2px;box-shadow:0 4px 10px #0002;color:#433a2e;font:600 18px/1.1 'Caveat',cursive;transition:background-color .16s ease}
 .memory-note-color-preview:after{content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;background:linear-gradient(135deg,rgba(0,0,0,.12),rgba(255,255,255,.8));clip-path:polygon(0 0,100% 100%,100% 0)}
+
+
+/* Central exhibition title and richer celestial ceiling details */
+.memory-wall-hero-title{
+  position:absolute;z-index:3;top:52px;left:50%;width:760px;min-height:112px;
+  box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:13px 28px 12px;transform:translateX(-50%);text-align:center;
+  border:1px solid rgba(225,196,139,.78);
+  outline:1px solid rgba(225,196,139,.28);outline-offset:6px;
+  background:linear-gradient(110deg,rgba(36,13,15,.94),rgba(89,25,31,.94),rgba(36,13,15,.94));
+  box-shadow:0 12px 30px #16050788,inset 0 0 24px #d4b47a18;
+  pointer-events:none;
+}
+.memory-wall-hero-title:before,.memory-wall-hero-title:after{
+  content:"✦";position:absolute;top:50%;color:#e6c98f;font-size:20px;
+  transform:translateY(-50%);text-shadow:0 0 12px #f4d99b88;
+}
+.memory-wall-hero-title:before{left:17px}.memory-wall-hero-title:after{right:17px}
+.memory-wall-hero-title span{
+  color:#d9bd83;font:700 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:.32em;
+}
+.memory-wall-hero-title strong{
+  margin:5px 0 3px;color:#fff0d7;
+  font:clamp(23px,2.1vw,34px)/.98 'DM Serif Display',serif;
+  letter-spacing:.025em;text-shadow:0 3px 12px #0009;
+}
+.memory-wall-hero-title i{
+  color:#d8c39a;font:normal 8px 'Plus Jakarta Sans',sans-serif;letter-spacing:.28em;
+}
+.memory-ornament-star{filter:drop-shadow(0 0 9px rgba(239,211,151,.35))}
+.memory-ornament-crest,.memory-ornament-orbit{filter:drop-shadow(0 7px 12px #0006)}
+.memory-note{
+  border:1px solid rgba(92,72,43,.13);
+  box-shadow:0 13px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.38);
+}
+@media(max-width:700px){
+  .memory-wall-hero-title{top:58px;width:520px;min-height:94px;padding:10px 24px}
+  .memory-wall-hero-title strong{font-size:25px}
+  .memory-wall-hero-title span{font-size:8px}
+}
