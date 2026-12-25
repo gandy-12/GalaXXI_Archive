@@ -810,3 +810,12 @@
 .memory-note-pinned:after{animation:memory-paper-fold .9s .12s ease-out both}
 @keyframes memory-paper-fold{0%{transform:scale(.15) rotate(24deg);transform-origin:100% 100%;opacity:.2}45%{transform:scale(1.22) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.memory-note-pinned,.memory-note-pinned:after{animation:none}}
+
+/* Compact owner delete control, visually fitted to the sticky note. */
+.memory-note-owner-actions{right:7px;top:7px}
+.memory-note-delete{width:22px;height:22px;min-width:22px;padding:0;border:0;border-radius:5px;background:#68433b;color:#fff;font:14px/22px sans-serif;display:grid;place-items:center;box-shadow:0 1px 4px #0003}
+.memory-note-delete:hover{background:#4d2d28;transform:scale(1.05)}
+.memory-note-delete:disabled{opacity:.55;cursor:wait}
+.memory-note-pinned{animation:memory-paper-pin-real .48s cubic-bezier(.2,.78,.18,1) both}
+.memory-note-pinned:after{animation:memory-paper-fold .42s .06s ease-out both}
+@media(prefers-reduced-motion:reduce){.memory-note-pinned,.memory-note-pinned:after{animation:none}}
