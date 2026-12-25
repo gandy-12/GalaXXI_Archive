@@ -998,3 +998,31 @@
     min-height: 1397px !important;
   }
 }
+
+
+/* Supplied image is the complete wall, trim, rope and floor in one layer. */
+.memory-canvas {
+  background: #07152b url("assets/memorywall-wall.webp.png") center center / 100% 100% no-repeat !important;
+}
+.memory-canvas::before,
+.memory-canvas::after,
+.memory-gallery-barrier,
+.memory-floor-vase {
+  display: none !important;
+}
+.memory-wall-hero-title {
+  display: flex !important;
+  top: 31% !important;
+  left: 50% !important;
+  width: min(760px, 70%) !important;
+  min-height: 112px !important;
+  border-color: rgba(206,190,160,.72) !important;
+  background: linear-gradient(110deg,rgba(5,17,39,.88),rgba(15,35,65,.82),rgba(5,17,39,.88)) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3),inset 0 0 24px rgba(185,205,232,.1) !important;
+}
+.memory-wall-hero-title span,
+.memory-wall-hero-title i { color: #d7c9a9 !important; }
+.memory-wall-hero-title strong { color: #f5f0e6 !important; }
+@media (max-width:700px) {
+  .memory-wall-hero-title { top:29% !important; width:76% !important; min-height:90px !important; }
+}
