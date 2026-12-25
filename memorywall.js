@@ -155,7 +155,7 @@
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "memory-note-delete";
-      remove.textContent = "×";
+      remove.textContent = "🗑";
       remove.title = "Hapus sticky note ini";
       remove.addEventListener("click", async event => {
         event.stopPropagation();
@@ -295,69 +295,28 @@
   root.querySelector("[data-memory-next]").addEventListener("click", () => viewport.scrollBy({ left: 560, behavior: "smooth" }));
   const addNoteButton = root.querySelector("[data-memory-add]");
 
-  function openNoteForm() {
-    selectedWallPosition = null;
+  function openNoteForm(position) {
+    selectedWallPosition = position;
     if (placementPreview) placementPreview.remove();
     placementPreview = null;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    status.textContent = "Isi pesan, lalu pilih titik penempelan pada dinding.";
-    window.setTimeout(() => form.elements.name.focus(), 250);
+    status.textContent = "Sticky notes bisa digeser dan dihapus setelah ditempel.";
+    window.setTimeout(() => form.elements.name.focus(), 120);
   }
-  if (addNoteButton) addNoteButton.addEventListener("click", openNoteForm);
-  canvas.addEventListener("click", event => {
-    if (isPickingPosition || event.target.closest(".memory-note")) return;
-    openNoteForm();
-  });
-
-  function updatePlacementPreview() {
-    if (!selectedWallPosition) return;
-    if (!placementPreview) {
-      placementPreview = document.createElement("article");
-      placementPreview.className = "memory-note memory-note-preview";
-      canvas.appendChild(placementPreview);
-    }
-    const color = form.elements.color.value;
-    placementPreview.className = "memory-note memory-note-" + color + " memory-note-preview";
-    placementPreview.style.left = selectedWallPosition.x + "px";
-    placementPreview.style.top = selectedWallPosition.y + "px";
-    placementPreview.style.setProperty("--tilt", "-2deg");
-    placementPreview.textContent = form.elements.message.value.trim() || "Pratinjau kenanganmu";
-  }
-  Array.from(form.querySelectorAll('input[name="color"]')).forEach(input => input.addEventListener("change", updatePlacementPreview));
-  form.elements.message.addEventListener("input", updatePlacementPreview);
-
-  const pickPositionButton = form.querySelector("[data-memory-pick]");
-  if (pickPositionButton) pickPositionButton.addEventListener("click", () => {
-    if (!form.elements.message.value.trim()) {
-      status.textContent = "Tulis pesan terlebih dahulu sebelum memilih posisi.";
-      return;
-    }
-    isPickingPosition = true;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    status.textContent = "Klik titik yang kamu inginkan pada dinding.";
+  if (addNoteButton) addNoteButton.addEventListener("click", () => {
+    status.textContent = "Klik area dinding untuk memilih tempat sticky note.";
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
   });
 
   canvas.addEventListener("click", event => {
-    if (!isPickingPosition) return;
-    if (!form.elements.message.value.trim()) {
-      status.textContent = "Tulis pesan terlebih dahulu, lalu pilih tempatnya di papan.";
-      return;
-    }
+    if (event.target.closest(".memory-note")) return;
     const rect = canvas.getBoundingClientRect();
     const x = Math.round((event.clientX - rect.left) * canvas.offsetWidth / rect.width);
     const y = Math.round((event.clientY - rect.top) * canvas.offsetHeight / rect.height);
-    if (y < 25 || y > 760 || x < 0 || x > 4000) {
-      status.textContent = "Pilih area dinding merah, bukan area lantai.";
-      return;
-    }
-    selectedWallPosition = { x, y };
-    isPickingPosition = false;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    updatePlacementPreview();
-    status.textContent = "Titik dipilih (" + x + ", " + y + "). Tekan Tempelkan untuk menerbitkan.";
+    if (y < 25 || y > 760 || x < 0 || x > 4000) return;
+    openNoteForm({ x, y });
   });
 
   function closeModal() {
@@ -416,10 +375,6 @@
       return;
     }
 
-    if (!selectedWallPosition) {
-      status.textContent = "Klik titik penempelan pada papan terlebih dahulu.";
-      return;
-    }
     button.disabled = true;
     status.textContent = "Menempelkan kenangan...";
     try {
@@ -438,12 +393,17 @@
       const createdId = await response.json();
       ownerTokens[String(createdId)] = ownerToken;
       saveOwnerTokens();
+      const newNote = {
+        id: createdId, name, message, color, created_at: new Date().toISOString(),
+        position_x: selectedWallPosition.x, position_y: selectedWallPosition.y, rotation: rand(-3, 3)
+      };
+      canvas.appendChild(makeNote(newNote, 0));
       form.reset();
       if (placementPreview) placementPreview.remove();
       placementPreview = null;
       selectedWallPosition = null;
       status.textContent = "Kenanganmu berhasil ditempel di dinding. Terima kasih! ✨";
-      await render();
+      window.setTimeout(() => { closeModal(); }, 650);
     } catch (error) {
       status.textContent = error.message || "Ada kendala saat mengirim catatan.";
     } finally {
